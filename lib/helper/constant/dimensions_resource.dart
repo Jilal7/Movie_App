@@ -1,0 +1,73 @@
+
+
+class DimensionsResources{
+  static const double D_0 = 0.0;
+  static const double D_1 = 1.0;
+  static const double D_2 = 2.0;
+  static const double D_3 = 3.0;
+  static const double D_4 = 4.0;
+  static const double D_5 = 5.0;
+  static const double D_6 = 6.0;
+  static const double D_7 = 7.0;
+  static const double D_8 = 8.0;
+  static const double D_9 = 9.0;
+  static const double D_10 = 10.0;
+  static const double D_11 = 11.0;
+  static const double D_12 = 12.0;
+  static const double D_13 = 13.0;
+  static const double D_14 = 14.0;
+  static const double D_15 = 15.0;
+  static const double D_16 = 16.0;
+  static const double D_17 = 17.0;
+  static const double D_18 = 18.0;
+  static const double D_19 = 19.0;
+  static const double D_20 = 20.0;
+  static const double D_25 = 25.0;
+  static const double D_40 = 40.0;
+  static const double D_50 = 50.0;
+  static const double D_52 = 52.0;
+  static const double D_56 = 56.0;
+  static const double D_60= 60.0;
+  static const double D_80 = 80.0;
+  static const double D_143 = 143.0;
+  static const double D_203 = 203.0;
+  static const double D_209 = 209.0;
+  static const double D_343= 343.0;
+  static const double D_350 = 350.0;
+  static const double D_360 = 360.0;
+  static const double D_400 = 400.0;
+  static const double D_420 = 420.0;
+  static const double D_690 = 690.0;
+  static const double D_1_2 = 1.2;
+
+
+  static const int INT_0 = 0;
+  static const int INT_1 = 1;
+  static const int INT_2 = 2;
+  static const int INT_3 = 3;
+  static const int INT_4 = 4;
+  static const int INT_5 = 5;
+
+  static const int INT_10 = 10;
+  static const int INT_11 = 11;
+  static const int INT_100 = 100;
+  static const int INT_1000 = 1000;
+  static const int INT_2026 = 2026;
+
+  static const double FONT_SIZE_4X_EXTRA_SMALL = 8;
+  static const double FONT_SIZE_3X_EXTRA_SMALL = 10;
+  static const double FONT_SIZE_2X_EXTRA_SMALL = 11;
+  static const double FONT_SIZE_1X_EXTRA_SMALL = 12;
+  static const double FONT_SIZE_SMALL = 14;
+  static const double FONT_SIZE_MEDIUM = 16;
+  static const double FONT_SIZE_1X_EXTRA_MEDIUM = 18;
+  static const double FONT_SIZE_2X_EXTRA_MEDIUM = 20;
+  static const double FONT_SIZE_10X_EXTRA_MEDIUM = 100;
+
+  static const double RADIUS_SMALL = 8.0;
+  static const double RADIUS_DEFAULT = 10.0;
+  static const double RADIUS_LARGE = 15.0;
+  static const double RADIUS_EXTRA_LARGE = 20.0;
+
+
+}
