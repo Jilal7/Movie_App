@@ -5,5 +5,6 @@ class ColorsResource{
  static Color White_Color=Color.fromRGBO(255, 255, 255, 1);
  static Color Secondary_Color=Color.fromRGBO(255, 101, 101, 1);
  static Color Transparent_Color=Color.fromRGBO(0, 0, 0, 0);
+ static Color Dark_Grey=Color.fromRGBO(83, 83, 83, 1);
 
 }

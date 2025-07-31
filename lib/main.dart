@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:task11/helper/constant/colors_resource.dart';
+import 'package:task11/helper/theme/fonts_family.dart';
 import 'package:task11/presentation/screens/splash_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  var mySystemTheme = SystemUiOverlayStyle.light.copyWith(
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.light,
+    statusBarColor: ColorsResource.Primary_Color,
+    systemNavigationBarColor:ColorsResource.Primary_Color,
+    systemNavigationBarIconBrightness: Brightness.light,
+  );
+
+  SystemChrome.setSystemUIOverlayStyle(mySystemTheme);
   runApp(const MyApp());
 }
 
@@ -21,7 +31,7 @@ class MyApp extends StatelessWidget {
         builder: (_ , child){
          return MaterialApp(
               theme: ThemeData(
-                colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+                fontFamily: AppFontFamily.FontFamily_Poppins,
               ),
               debugShowCheckedModeBanner: false,
               home: SplashScreen()

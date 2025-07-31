@@ -73,6 +73,16 @@ class AppButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          SizedBox(width: isIcon == null ? DimensionsResources.D_0.sp : DimensionsResources.D_10.sp),
+          isIcon == null
+              ? const SizedBox()
+              : InkWell(
+            onTap: onclickCal,
+            child: Padding(
+              padding: EdgeInsets.all(DimensionsResources.D_5.sp),
+              child: Image.asset(isIcon!, height: DimensionsResources.D_24.h, width: DimensionsResources.D_24.w),
+            ),
+          ),
           if (leftIcon != null) leftIcon!,
           SizedBox(width: DimensionsResources.D_5.w),
           textWidget ??
@@ -88,16 +98,7 @@ class AppButton extends StatelessWidget {
                     ),
               ),
 
-          SizedBox(width: isIcon == null ? DimensionsResources.D_0.sp : DimensionsResources.D_10.sp),
-          isIcon == null
-              ? const SizedBox()
-              : InkWell(
-            onTap: onclickCal,
-            child: Padding(
-              padding: EdgeInsets.all(DimensionsResources.D_5.sp),
-              child: Image.asset(isIcon!, height: DimensionsResources.D_25.h, width: DimensionsResources.D_25.w),
-            ),
-          ),
+
         ],
       ),
     );
