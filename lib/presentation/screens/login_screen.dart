@@ -23,6 +23,14 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   bool _obscurePassword = true;
   bool _isChecked = false;
+  TextEditingController emailController=TextEditingController();
+  TextEditingController passwordController=TextEditingController();
+
+  @override
+  void dispose(){
+    emailController.dispose();
+    passwordController.dispose();
+  }
   Widget build(BuildContext context) {
 
     return Scaffold(
@@ -89,11 +97,13 @@ class _LoginScreenState extends State<LoginScreen> {
                    SizedBox(height: DimensionsResources.D_8.h,),
                    AppTextField(
                      hintText: "ali@gmail.com",
+                     controller: emailController,
                      prefixIconPath: IconResource.Icon_Email,
                    ),
                    SizedBox(height: DimensionsResources.D_8.sp),
                    AppTextField(
                      hintText: "1234",
+                     controller: passwordController,
                      prefixIconPath: IconResource.Icon_Lock,
                      isPassword: true,
                      obscureText: _obscurePassword,

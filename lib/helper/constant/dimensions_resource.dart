@@ -29,11 +29,15 @@ class DimensionsResources{
   static const double D_50 = 50.0;
   static const double D_52 = 52.0;
   static const double D_56 = 56.0;
+  static const double D_58 = 58.0;
   static const double D_60= 60.0;
+  static const double D_68 = 68.0;
   static const double D_74 = 74.0;
   static const double D_79 = 79.0;
   static const double D_80 = 80.0;
   static const double D_86= 86.0;
+  static const double D_90= 90.0;
+  static const double D_120= 120.0;
   static const double D_143 = 143.0;
   static const double D_203 = 203.0;
   static const double D_209 = 209.0;
@@ -56,6 +60,7 @@ class DimensionsResources{
   static const int INT_3 = 3;
   static const int INT_4 = 4;
   static const int INT_5 = 5;
+  static const int INT_6 = 6;
 
   static const int INT_10 = 10;
   static const int INT_11 = 11;
@@ -71,7 +76,8 @@ class DimensionsResources{
   static const double FONT_SIZE_MEDIUM = 16;
   static const double FONT_SIZE_1X_EXTRA_MEDIUM = 18;
   static const double FONT_SIZE_2X_EXTRA_MEDIUM = 20;
-  static const double FONT_SIZE_10X_EXTRA_MEDIUM = 100;
+  static const double FONT_SIZE_LARGE = 22;
+  static const double FONT_SIZE_EXTRA_LARGE = 24;
 
   static const double RADIUS_SMALL = 8.0;
   static const double RADIUS_DEFAULT = 10.0;

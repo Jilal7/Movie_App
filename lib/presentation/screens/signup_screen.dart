@@ -21,6 +21,16 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   @override
   bool _obscurePassword = true;
+  TextEditingController emailController=TextEditingController();
+  TextEditingController passwordController=TextEditingController();
+  TextEditingController nameController=TextEditingController();
+
+  @override
+  void dispose(){
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+  }
 
   Widget build(BuildContext context) {
     return Scaffold(
@@ -87,15 +97,18 @@ class _SignupScreenState extends State<SignupScreen> {
                     SizedBox(height: DimensionsResources.D_8.h,),
                     AppTextField(
                       hintText: "ali",
+                      controller: nameController,
                       prefixIconPath: IconResource.Icon_Username,
                     ),
                     SizedBox(height: DimensionsResources.D_8.h,),
                     AppTextField(
                       hintText: "ali@gmail.com",
+                      controller: emailController,
                       prefixIconPath: IconResource.Icon_Email,
                     ),
                     SizedBox(height: DimensionsResources.D_8.sp),
                     AppTextField(
+                      controller: passwordController,
                       hintText: "1234",
                       prefixIconPath: IconResource.Icon_Lock,
                       isPassword: true,

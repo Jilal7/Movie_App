@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,8 +6,13 @@ import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/theme/fonts_family.dart';
 import 'package:task11/presentation/screens/splash_screen.dart';
 
-void main() {
+import 'firebase_options.dart';
+
+void main() async{
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   var mySystemTheme = SystemUiOverlayStyle.light.copyWith(
     statusBarIconBrightness: Brightness.light,
     statusBarBrightness: Brightness.light,

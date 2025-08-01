@@ -7,6 +7,7 @@ import 'package:task11/helper/constant/icons_resource.dart';
 import '../../helper/theme/fonts_family.dart';
 
 class AppTextField extends StatelessWidget {
+  final TextEditingController controller;
   final String hintText;
   final String? prefixIconPath;
   final bool isPassword;
@@ -15,6 +16,7 @@ class AppTextField extends StatelessWidget {
 
   const AppTextField({
     super.key,
+    required this.controller,
     required this.hintText,
     this.prefixIconPath,
     this.isPassword = false,
@@ -35,6 +37,7 @@ class AppTextField extends StatelessWidget {
         ),
       ),
       child: TextField(
+        controller:controller,
         obscureText: isPassword ? obscureText : false,
         style: TextStyle(
           fontSize: DimensionsResources.FONT_SIZE_MEDIUM.r,
