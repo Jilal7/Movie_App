@@ -21,16 +21,16 @@ class OtpVerificationScreen extends StatelessWidget {
     body:Stack(
       children: [
         Padding(
-          padding: EdgeInsets.only(top: DimensionsResources.D_56,
-            left: DimensionsResources.D_12.sp,
-            right:DimensionsResources.D_12.sp,
+          padding: EdgeInsets.only(
+              top: DimensionsResources.D_56.sp,
+              left:DimensionsResources.D_15.sp
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: DimensionsResources.D_79,
-                height: DimensionsResources.D_74,
+                width: DimensionsResources.D_79.w,
+                height: DimensionsResources.D_74.h,
                 child: Image.asset(
                   ImageResource.Image_Logo,
                   fit: BoxFit.cover,
@@ -49,13 +49,13 @@ class OtpVerificationScreen extends StatelessWidget {
               ),
               SizedBox(height: DimensionsResources.D_30.h),
               Container(
-                width: DimensionsResources.D_343,
-                height: DimensionsResources.D_60,
+                width: DimensionsResources.D_343.w,
+                height: DimensionsResources.D_60.h,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      StringResources.  STR_ENTER_VERIFICATION_CODE,
+                      StringResources.STR_OTP_VERIFICATION_DESCRIBTION,
                       style: TextStyle(
                         fontFamily: AppFontFamily.FontFamily_Poppins,
                         fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
@@ -63,15 +63,7 @@ class OtpVerificationScreen extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Text(
-                      StringResources.STR_SENT_YOUR_EMAIL,
-                      style: TextStyle(
-                        fontFamily: AppFontFamily.FontFamily_Poppins,
-                        fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
-                        color: ColorsResource.White_Color,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+
                   ],
                 ),
               ),
@@ -88,10 +80,10 @@ class OtpVerificationScreen extends StatelessWidget {
               ),
               SizedBox(height: DimensionsResources.D_15.h),
               AppButton(
-                maximumBtnWith: DimensionsResources.D_343,
-                minimumBtnWidth: DimensionsResources.D_343,
-                maxBtnHeight: DimensionsResources.D_50,
-                minBtnHeight: DimensionsResources.D_50,
+                maximumBtnWith: DimensionsResources.D_343.w,
+                minimumBtnWidth: DimensionsResources.D_343.w,
+                maxBtnHeight: DimensionsResources.D_50.h,
+                minBtnHeight: DimensionsResources.D_50.h,
                 onClick: () {
                   Navigator.push(context,
                       MaterialPageRoute(builder: (_)=>NewPasswordScreen()));
@@ -106,7 +98,7 @@ class OtpVerificationScreen extends StatelessWidget {
         Align(
           alignment: Alignment.bottomCenter,
           child: Padding(
-            padding: EdgeInsets.only(bottom: DimensionsResources.D_20),
+            padding: EdgeInsets.only(bottom: DimensionsResources.D_20.sp),
             child: RichText(
               text: TextSpan(
                 text: StringResources.STR_NOT_RECIEVED_CODE,
@@ -138,7 +130,7 @@ class OtpVerificationScreen extends StatelessWidget {
   Widget _otpContainer(String title){
     return Container(
       width: DimensionsResources.D_68.w,
-      height: DimensionsResources.D_58,
+      height: DimensionsResources.D_58.h,
       decoration: BoxDecoration(
         color: ColorsResource.Dark_Grey,
         borderRadius: BorderRadius.circular(DimensionsResources.D_8.r),

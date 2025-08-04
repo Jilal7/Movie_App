@@ -1,6 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
+import 'package:task11/helper/constant/strings_resource.dart';
 
 import '../../../repository/auth_repository.dart';
 
@@ -8,34 +10,98 @@ import '../../../repository/auth_repository.dart';
 part 'auth_event.dart';
 part 'auth_state.dart';
 
+
+
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository authRepository;
-  AuthBloc(this.authRepository) : super(AuthInitial()) {
-    on<SignInRequest>(_logIn);
+
+  AuthBloc({required this.authRepository}) : super(AuthLoading()) {
+    on<AppStarted>(_appStarted);
     on<SignUpRequest>(_signUp);
-  }
-  Future<void> _logIn(SignInRequest event,Emitter<AuthState>emit) async{
-   emit(AuthLoading());
-   try{
-     final user=await authRepository.logIn(event.email, event.password);
-     emit(Authenticated(user!));
+    on<SignInRequest>(_logIn);
+    on<GoogleSignInRequested>(_googleSignIn);
 
-   }
-   catch (e) {
-     emit(AuthError(e.toString()));
-     emit(Unauthenticated());
-   }
   }
-  Future<void> _signUp(SignUpRequest event,Emitter<AuthState>emit) async{
-    emit(AuthLoading());
-    try{
-      final user=await authRepository.signUp(event.name,event.email, event.password);
-      emit(Authenticated(user!));
-
-    }
-    catch (e) {
-      emit(AuthError(e.toString()));
+  Future<void> _appStarted(AppStarted event, Emitter<AuthState> emit) async {
+    final user = authRepository.getCurrentUser();
+    if (user != null) {
+      emit(Authenticated(user));
+    } else {
       emit(Unauthenticated());
     }
   }
+
+  Future<void> _signUp(SignUpRequest event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      final user = await authRepository.signUp(event.name, event.email, event.password);
+      emit(Authenticated(user!));
+    } on FirebaseAuthException catch (e) {
+     String errorMessage;
+      switch (e.code) {
+        case ConstantResources.EMAIL_ALREADY_IN_USE:
+          errorMessage = StringResources.STR_EMAIL_ALREADY_IN_USE_MSG;
+          break;
+        case ConstantResources.INVALID_EMAIL:
+          errorMessage = StringResources.STR_INVALID_EMAIL_MSG;
+          break;
+        case ConstantResources.WEAK_PASSWORD:
+          errorMessage = StringResources.STR_WEAK_PASSWORD_MSG;
+          break;
+        case ConstantResources.OPERATION_NOT_ALLOWED:
+          errorMessage = StringResources.STR_OPERATION_NOT_ALLOWED_MSG;
+          break;
+        case ConstantResources.NETWORK_ERROR:
+          errorMessage = StringResources.STR_NETWORK_ERROR_MSG;
+          break;
+        default:
+          errorMessage = StringResources.STR_CREATION_ERROR_MSG;
+          break;
+      }
+      emit(AuthError(errorMessage));
+    }
+  }
+
+  Future<void> _logIn(SignInRequest event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      final user = await authRepository.signIn(event.email, event.password);
+      emit(Authenticated(user!));
+    } on FirebaseAuthException catch (e) {
+      String errorMessage;
+      switch (e.code) {
+        case ConstantResources.EMAIL_ALREADY_IN_USE:
+          errorMessage = StringResources.STR_EMAIL_ALREADY_IN_USE_MSG;
+          break;
+        case ConstantResources.INVALID_EMAIL:
+          errorMessage = StringResources.STR_INVALID_EMAIL_MSG;
+          break;
+        case ConstantResources.WEAK_PASSWORD:
+          errorMessage = StringResources.STR_WEAK_PASSWORD_MSG;
+          break;
+        case ConstantResources.OPERATION_NOT_ALLOWED:
+          errorMessage = StringResources.STR_OPERATION_NOT_ALLOWED_MSG;
+          break;
+        case ConstantResources.NETWORK_ERROR:
+          errorMessage = StringResources.STR_NETWORK_ERROR_MSG;
+          break;
+        default:
+          errorMessage = StringResources.STR_LOGIN_ERROR_MSG;
+          break;
+      }
+      emit(AuthError(errorMessage));
+    }
+  }
+
+  Future<void> _googleSignIn(GoogleSignInRequested event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      final user = await authRepository.signInWithGoogle();
+      emit(Authenticated(user!));
+    } on FirebaseAuthException catch (e) {
+      emit(AuthError('Google Sign-In failed: ${e.message ?? "Unknown error"}'));
+    }
+  }
+
+
 }

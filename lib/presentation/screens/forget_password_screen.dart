@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
@@ -6,6 +7,7 @@ import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/icons_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
+import 'package:task11/presentation/router/routes.dart';
 import 'package:task11/presentation/screens/otp_verification_screen.dart';
 import 'package:task11/presentation/widgets/my_app_textfield.dart';
 
@@ -26,6 +28,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   @override
   void dispose(){
     emailController.dispose();
+    super.dispose();
   }
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,16 +36,16 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
       body: Stack(
         children: [
           Padding(
-            padding: EdgeInsets.only(top: DimensionsResources.D_56,
-            left: DimensionsResources.D_12.sp,
-              right:DimensionsResources.D_12.sp,
+            padding: EdgeInsets.only(
+                top: DimensionsResources.D_56.sp,
+                left:DimensionsResources.D_15.sp
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  width: DimensionsResources.D_79,
-                  height: DimensionsResources.D_74,
+                  width: DimensionsResources.D_79.w,
+                  height: DimensionsResources.D_74.h,
                   child: Image.asset(
                     ImageResource.Image_Logo,
                     fit: BoxFit.cover,
@@ -61,13 +64,13 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 ),
                 SizedBox(height: DimensionsResources.D_30.h),
                 Container(
-                  width: DimensionsResources.D_343,
-                  height: DimensionsResources.D_60,
+                  width: DimensionsResources.D_343.w,
+                  height: DimensionsResources.D_60.h,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        StringResources.STR_PLEASE_ENTER,
+                        StringResources.STR_FORGET_PASSWORD_DESCRIPTION,
                         style: TextStyle(
                           fontFamily: AppFontFamily.FontFamily_Poppins,
                           fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
@@ -75,15 +78,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Text(
-                        StringResources.STR_EMIAL_LINKED,
-                        style: TextStyle(
-                          fontFamily: AppFontFamily.FontFamily_Poppins,
-                          fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
-                          color: ColorsResource.White_Color,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+
                     ],
                   ),
                 ),
@@ -95,10 +90,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 ),
                 SizedBox(height: DimensionsResources.D_15.h),
                 AppButton(
-                  maximumBtnWith: DimensionsResources.D_343,
-                  minimumBtnWidth: DimensionsResources.D_343,
-                  maxBtnHeight: DimensionsResources.D_50,
-                  minBtnHeight: DimensionsResources.D_50,
+                  maximumBtnWith: DimensionsResources.D_343.w,
+                  minimumBtnWidth: DimensionsResources.D_343.w,
+                  maxBtnHeight: DimensionsResources.D_50.h,
+                  minBtnHeight: DimensionsResources.D_50.h,
                   onClick: () {
                     Navigator.push(context,
                         MaterialPageRoute(builder: (_)=>OtpVerificationScreen()));
@@ -113,7 +108,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: EdgeInsets.only(bottom: DimensionsResources.D_20),
+              padding: EdgeInsets.only(bottom: DimensionsResources.D_20.sp),
               child: RichText(
                 text: TextSpan(
                   text: StringResources.STR_REMMEBER_PASWORD,
@@ -126,6 +121,10 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   children: [
                     TextSpan(
                       text: StringResources.STR_LOG_IN,
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          Navigator.pushNamed(context, AppRoutes.login);
+                        },
                       style: TextStyle(
                         fontFamily: AppFontFamily.FontFamily_Poppins,
                         fontSize: DimensionsResources.FONT_SIZE_SMALL,

@@ -1,13 +1,21 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:task11/helper/extention/context_extention.dart';
+import 'package:task11/helper/util/dialog_utils.dart';
+import 'package:task11/helper/util/validator_utils.dart';
+import 'package:task11/presentation/screens/home_screen.dart';
 
+import '../../businessLogic/bloc/authbloc/auth_bloc.dart';
 import '../../helper/constant/colors_resource.dart';
 import '../../helper/constant/dimensions_resource.dart';
 import '../../helper/constant/icons_resource.dart';
 import '../../helper/constant/images_resource.dart';
 import '../../helper/constant/strings_resource.dart';
 import '../../helper/theme/fonts_family.dart';
+import '../router/routes.dart';
 import '../widgets/my_app_button.dart';
 import '../widgets/my_app_textfield.dart';
 
@@ -21,36 +29,58 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   @override
   bool _obscurePassword = true;
-  TextEditingController emailController=TextEditingController();
-  TextEditingController passwordController=TextEditingController();
-  TextEditingController nameController=TextEditingController();
+  TextEditingController _emailController = TextEditingController();
+  TextEditingController _passwordController = TextEditingController();
+  TextEditingController _nameController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  void _onSignUpPressed(BuildContext context) {
+    if (_formKey.currentState!.validate()) {
+      context.read<AuthBloc>().add(SignUpRequest(
+        _nameController.text.trim(),
+        _emailController.text.trim(),
+        _passwordController.text.trim(),
+      ));
+    }
+  }
 
   @override
-  void dispose(){
-    nameController.dispose();
-    emailController.dispose();
-    passwordController.dispose();
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:ColorsResource.Primary_Color,
-      body: Stack(
-        children: <Widget>[
-          Padding(padding: EdgeInsets.only(
-            top: DimensionsResources.D_56,
-          ),
-            child:SingleChildScrollView(
-              scrollDirection: Axis.vertical,
-              child: Padding(
-                padding: EdgeInsets.all(DimensionsResources.D_12.sp),
+      backgroundColor: ColorsResource.Primary_Color,
+      body: BlocListener<AuthBloc, AuthState>(
+        listener: (context, state) {
+          if (state is AuthLoading) {
+            DialogUtils.showLoadingDialog(context);
+          } else if (state is Authenticated) {
+            Navigator.of(context).pop();
+            Navigator.pushReplacementNamed(context, AppRoutes.home);
+          } else if (state is AuthError) {
+            Navigator.of(context).pop();
+            context.showErrorSnackBar(state.error);
+          }
+        },
+        child: Stack(
+          children: <Widget>[
+            Padding(padding: EdgeInsets.only(
+            top: DimensionsResources.D_56.sp,
+            left:DimensionsResources.D_15.sp
+        ),
+              child:SingleChildScrollView(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      width: DimensionsResources.D_79,
-                      height: DimensionsResources.D_74,
+                      width: DimensionsResources.D_79.w,
+                      height: DimensionsResources.D_74.h,
                       child: Image.asset(
                         ImageResource.Image_Logo,
                         fit: BoxFit.cover,
@@ -69,13 +99,13 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     SizedBox(height: DimensionsResources.D_8.sp),
                     Container(
-                      width: DimensionsResources.D_343,
-                      height: DimensionsResources.D_60,
+                      width: DimensionsResources.D_343.w,
+                      height: DimensionsResources.D_60.h,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(StringResources.STR_SIGNUP_START,
+                          Text(StringResources.STR_SIGNUP_DESCRIPTION,
                             style: TextStyle(
                               fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
@@ -83,49 +113,57 @@ class _SignupScreenState extends State<SignupScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          Text(StringResources.STR_STARTED,
-                            style: TextStyle(
-                              fontFamily: AppFontFamily.FontFamily_Poppins,
-                              fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
-                              color: ColorsResource.White_Color,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          )
                         ],
                       ),
                     ),
                     SizedBox(height: DimensionsResources.D_8.h,),
-                    AppTextField(
-                      hintText: "ali",
-                      controller: nameController,
-                      prefixIconPath: IconResource.Icon_Username,
+                    Form(
+                      key: _formKey,
+                      child: Column(
+                        children: [
+                          AppTextField(
+                            hintText: StringResources.STR_NAME,
+                            controller: _nameController,
+                            prefixIconPath: IconResource.Icon_Username,
+                            validator: Validator.validateName,
+                          ),
+                          SizedBox(height: DimensionsResources.D_8.h,),
+                          AppTextField(
+                            hintText: StringResources.STR_EMAIL,
+                            controller: _emailController,
+                            prefixIconPath: IconResource.Icon_Email,
+                            validator: Validator.validateEmail,
+                          ),
+                          SizedBox(height: DimensionsResources.D_8.sp),
+                          AppTextField(
+                            controller: _passwordController,
+                            hintText: StringResources.STR_PASSWORD,
+                            prefixIconPath: IconResource.Icon_Lock,
+                            isPassword: true,
+                            obscureText: _obscurePassword,
+                            validator: Validator.validatePassword,
+                            toggleVisibility: () {
+                              setState(() {
+                                _obscurePassword = !_obscurePassword;
+                              });
+                            },
+                          ),
+                        ],
+                      ),
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h,),
-                    AppTextField(
-                      hintText: "ali@gmail.com",
-                      controller: emailController,
-                      prefixIconPath: IconResource.Icon_Email,
-                    ),
-                    SizedBox(height: DimensionsResources.D_8.sp),
-                    AppTextField(
-                      controller: passwordController,
-                      hintText: "1234",
-                      prefixIconPath: IconResource.Icon_Lock,
-                      isPassword: true,
-                      obscureText: _obscurePassword,
-                      toggleVisibility: () {
-                        setState(() {
-                          _obscurePassword = !_obscurePassword;
-                        });
-                      },
-                    ),
+                
                     SizedBox(height: DimensionsResources.D_8.h),
                     AppButton(
-                      maximumBtnWith: DimensionsResources.D_343,
-                      minimumBtnWidth: DimensionsResources.D_343,
-                      maxBtnHeight: DimensionsResources.D_50,
-                      minBtnHeight: DimensionsResources.D_50,
-                      onClick: () {},
+                      maximumBtnWith: DimensionsResources.D_343.w,
+                      minimumBtnWidth: DimensionsResources.D_343.w,
+                      maxBtnHeight: DimensionsResources.D_50.h,
+                      minBtnHeight: DimensionsResources.D_50.h,
+                      onClick: () {
+                        if(_formKey.currentState!.validate()){
+                          _onSignUpPressed(context);
+                        }
+                
+                      },
                       color: ColorsResource.Secondary_Color,
                       text: StringResources.STR_SIGN_UP,
                       textColor: ColorsResource.Primary_Color,
@@ -155,11 +193,13 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     SizedBox(height: DimensionsResources.D_8.h),
                     AppButton(
-                      maximumBtnWith: DimensionsResources.D_343,
-                      minimumBtnWidth: DimensionsResources.D_343,
-                      maxBtnHeight: DimensionsResources.D_40,
-                      minBtnHeight: DimensionsResources.D_40,
-                      onClick: () {},
+                      maximumBtnWith: DimensionsResources.D_343.w,
+                      minimumBtnWidth: DimensionsResources.D_343.w,
+                      maxBtnHeight: DimensionsResources.D_40.h,
+                      minBtnHeight: DimensionsResources.D_40.h,
+                      onClick: () {
+                        BlocProvider.of<AuthBloc>(context).add(GoogleSignInRequested());
+                      },
                       color: ColorsResource.White_Color,
                       text: StringResources.STR_GOOGLE,
                       textColor: ColorsResource.Primary_Color,
@@ -170,10 +210,10 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     SizedBox(height: DimensionsResources.D_8.h),
                     AppButton(
-                      maximumBtnWith: DimensionsResources.D_343,
-                      minimumBtnWidth: DimensionsResources.D_343,
-                      maxBtnHeight: DimensionsResources.D_40,
-                      minBtnHeight: DimensionsResources.D_40,
+                      maximumBtnWith: DimensionsResources.D_343.w,
+                      minimumBtnWidth: DimensionsResources.D_343.w,
+                      maxBtnHeight: DimensionsResources.D_40.h,
+                      minBtnHeight: DimensionsResources.D_40.h,
                       onClick: () {},
                       color: ColorsResource.White_Color,
                       text: StringResources.STR_FACEBO0K,
@@ -185,10 +225,10 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     SizedBox(height: DimensionsResources.D_8.h),
                     AppButton(
-                      maximumBtnWith: DimensionsResources.D_343,
-                      minimumBtnWidth: DimensionsResources.D_343,
-                      maxBtnHeight: DimensionsResources.D_40,
-                      minBtnHeight: DimensionsResources.D_40,
+                      maximumBtnWith: DimensionsResources.D_343.w,
+                      minimumBtnWidth: DimensionsResources.D_343.w,
+                      maxBtnHeight: DimensionsResources.D_40.h,
+                      minBtnHeight: DimensionsResources.D_40.h,
                       onClick: () {},
                       color: ColorsResource.White_Color,
                       text: StringResources.STR_APPLE,
@@ -220,6 +260,10 @@ class _SignupScreenState extends State<SignupScreen> {
                                   color: ColorsResource.Secondary_Color,
                                   fontWeight: FontWeight.w500,
                                 ),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.pushNamed(context, AppRoutes.login);
+                                  },
                               ),
                             ],
                           ),
@@ -228,13 +272,16 @@ class _SignupScreenState extends State<SignupScreen> {
                     )
                   ],
                 ),
-              ),
-            ) ,
+              ) ,
 
 
-          )
-        ],
+            )
+          ],
+        ),
       ),
     );
   }
 }
+
+
+

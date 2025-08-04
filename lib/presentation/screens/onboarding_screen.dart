@@ -21,6 +21,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: ColorsResource.Primary_Color,
         body: Stack(
           fit: StackFit.expand,
           children: <Widget>[
@@ -41,7 +42,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       
                 ),
               ),
-            ), // push content lower
+            ),
             Positioned(
               top: DimensionsResources.D_421.sp,
               left: DimensionsResources.D_86.sp,

@@ -4,35 +4,44 @@ class StringResources{
   static final String STR_LOGIN='Login';
   static final String STR_SIGN_UP='Sign up';
   static final String STR_CONTINUE_AS_GUEST='Continue as guest';
-  static final String STR_Login_Welcome='Welcome back! Glad to';
-  static final String STR_LOGIN_SEE_YOU=' see you, Again!';
+  static final String STR_LOGIN_DESCRIBTION='Welcome back! Glad to\nsee you, Again!';
   static final String STR_REMEMBER_ME='Remember me';
   static final String STR_FORGET_PASSWORD='Forget Password?';
   static final String STR_OR='OR';
   static final String STR_GOOGLE='Continue with Google';
   static final String STR_FACEBO0K=' Continue with Facebook';
   static final String STR_APPLE='Continue with Apple';
-  static final String STR_DONT_HAVE_ACCOUNT='Don’t have an account?';
-  static final String STR_SIGNUP_START='Hello! Sign Up to get';
-  static final String STR_STARTED='started';
+  static final String STR_DONT_HAVE_ACCOUNT='Don’t have an account?\t';
+  static final String STR_ALREADY_HAVE_ACCOUNT='Already have an account?\t';
+  static final String STR_SIGNUP_DESCRIPTION='Hello! Sign Up to get\nstarted';
   static final String STR_TITLE_FORGET_PASSWORD='Forget Password';
-  static final String STR_PLEASE_ENTER='Don’t worry! Please enter the';
-  static final String STR_EMIAL_LINKED='email linked with your account.';
+  static final String STR_FORGET_PASSWORD_DESCRIPTION='Don’t worry! Please enter the\nemail linked with your account.';
   static final String STR_SEND_CODE='Send Code';
-  static final String STR_REMMEBER_PASWORD='Remember Password?';
+  static final String STR_REMMEBER_PASWORD='Remember Password?\t';
   static final String STR_TITLE_OTP_VERIFICATION='OTP Verification';
-  static final String STR_ENTER_VERIFICATION_CODE='Enter the verification code we just';
-  static final String STR_SENT_YOUR_EMAIL='sent on your emai';
+  static final String STR_OTP_VERIFICATION_DESCRIBTION='Enter the verification code we just\nsent on your email';
   static final String STR_VERIFY=' Verify';
-  static final String STR_NOT_RECIEVED_CODE=' Didn’t Received Code?';
+  static final String STR_NOT_RECIEVED_CODE=' Didn’t Received Code?\t';
   static final String STR_TITLE_NEW_PASSWORD='Create New Password';
-  static final String STR_NEW_PASSWORD_DESCRIPTION='Your new password must be unique\n from those previously\n used.';
+  static final String STR_NEW_PASSWORD_DESCRIPTION='Your new password must be\nunique from those previously\n used.';
   static final String STR_RESET_PASSWORD='Reset Password';
   static final String STR_TITLE_PASSWORD_CHANGED='Password Changed';
   static final String STR_PASSWORD_DESCRIPTION=' Your Password has been\n changed successfully';
   static final String STR_BACK_LOGIN='Back to Login';
+  static final String STR_NAME='Name';
+  static final String STR_EMAIL='Email';
+  static final String STR_PASSWORD='Password';
+  static final String STR_CONFIRM_PASSWORD='Confirm Password';
 
-
+  static const String STR_EMAIL_ALREADY_IN_USE_MSG = 'This email is already in use.';
+  static const String STR_INVALID_EMAIL_MSG = 'The email address is not valid.';
+  static const String STR_WEAK_PASSWORD_MSG = 'Password is too weak. Please use a stronger one.';
+  static const String STR_OPERATION_NOT_ALLOWED_MSG = 'Email/password accounts are not enabled.';
+  static const String STR_NETWORK_ERROR_MSG = 'Network error. Please check your internet connection.';
+  static const String STR_CREATION_ERROR_MSG = 'User creation failed';
+  static const String STR_LOGIN_ERROR_MSG = 'Login  failed';
+  static const String STR_INCORRECT_EMAIL = 'Incorrect email';
+  static const String STR_INCORRECT_PASSWORD = 'Incorrect email';
 
 
 

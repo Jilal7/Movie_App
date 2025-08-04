@@ -1,10 +1,15 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:task11/businessLogic/bloc/authbloc/auth_bloc.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/theme/fonts_family.dart';
+import 'package:task11/presentation/router/get_route.dart';
+import 'package:task11/presentation/router/routes.dart';
 import 'package:task11/presentation/screens/splash_screen.dart';
+import 'package:task11/repository/auth_repository.dart';
 
 import 'firebase_options.dart';
 
@@ -35,13 +40,23 @@ class MyApp extends StatelessWidget {
         minTextAdapt: true,
         splitScreenMode: true,
         builder: (_ , child){
-         return MaterialApp(
-              theme: ThemeData(
-                fontFamily: AppFontFamily.FontFamily_Poppins,
-              ),
-              debugShowCheckedModeBanner: false,
-              home: SplashScreen()
-          );
+         return MultiBlocProvider(
+             providers: [
+               BlocProvider<AuthBloc>(
+                 create: (_) => AuthBloc(authRepository: AuthRepository()),
+               )
+             ], 
+             child:MaterialApp(
+                 theme: ThemeData(
+                   fontFamily: AppFontFamily.FontFamily_Poppins,
+                 ),
+                 debugShowCheckedModeBanner: false,
+               initialRoute: AppRoutes.splash,
+               onGenerateRoute: RouteGenerator.generateRoute,
+             ),
+
+         );
+
         }
 
     );

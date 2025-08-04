@@ -37,6 +37,8 @@ class DimensionsResources{
   static const double D_80 = 80.0;
   static const double D_86= 86.0;
   static const double D_90= 90.0;
+  static const double D_95= 90.0;
+  static const double D_100= 90.0;
   static const double D_120= 120.0;
   static const double D_143 = 143.0;
   static const double D_203 = 203.0;
