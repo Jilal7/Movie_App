@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task11/presentation/router/get_route.dart';
 import 'package:task11/presentation/router/routes.dart';
-import 'package:task11/presentation/screens/splash_screen.dart';
 
 import 'helper/theme/fonts_family.dart';
 
