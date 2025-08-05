@@ -99,7 +99,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final user = await authRepository.signInWithGoogle();
       emit(Authenticated(user!));
     } on FirebaseAuthException catch (e) {
-      emit(AuthError('Google Sign-In failed: ${e.message ?? "Unknown error"}'));
+      emit(AuthError(StringResources.STR_GOOGLE_SIGNIN_FAILED));
     }
   }
 

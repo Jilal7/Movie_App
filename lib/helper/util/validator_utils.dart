@@ -30,10 +30,10 @@ class Validator {
 
     final password = value.trim();
 
-    if (!password.hasMinLength) return ConstantResources.PASSWORD_MUST_EIGHT_CHARACTERS;;
-    if (!password.hasUppercase) return ConstantResources.PASSWORD_MUST_ONE_UPPERCASE_LETTER;;
-    if (!password.hasLowercase) return ConstantResources.PASSWORD_MUST_ONE_LOWERCASE_LETTER;;
-    if (!password.hasNumber) return ConstantResources.PASSWORD_MUST_ONE_NUMBER;;
+    if (!password.hasMinLength) return ConstantResources.PASSWORD_MUST_EIGHT_CHARACTERS;
+    if (!password.hasUppercase) return ConstantResources.PASSWORD_MUST_ONE_UPPERCASE_LETTER;
+    if (!password.hasLowercase) return ConstantResources.PASSWORD_MUST_ONE_LOWERCASE_LETTER;
+    if (!password.hasNumber) return ConstantResources.PASSWORD_MUST_ONE_NUMBER;
     if (!password.hasSpecialChar) return ConstantResources.PASSWORD_MUST_ONE_SPECIAL_CHARACTER;
 
     return null;

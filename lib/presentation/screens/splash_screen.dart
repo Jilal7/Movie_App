@@ -34,7 +34,6 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
-        print(state);
         if (!_showSplash) {
           if (state is Authenticated) {
             Navigator.pushReplacementNamed(context, AppRoutes.home);

@@ -42,6 +42,7 @@ class StringResources{
   static const String STR_LOGIN_ERROR_MSG = 'Login  failed';
   static const String STR_INCORRECT_EMAIL = 'Incorrect email';
   static const String STR_INCORRECT_PASSWORD = 'Incorrect email';
+  static const String STR_GOOGLE_SIGNIN_FAILED = 'Google Sign-In failed';
 
 
 
