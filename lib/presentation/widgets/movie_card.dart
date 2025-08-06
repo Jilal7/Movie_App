@@ -10,11 +10,10 @@ class MovieCard extends StatelessWidget {
   final MovieModel movie;
   final double width;
   final double height;
-   MovieCard({super.key,
-    required this.movie,
-    this.width =DimensionsResources.D_130,
-    this.height = DimensionsResources.D_130,
-  });
+   const MovieCard({Key? key, required this.movie,
+     this.width=DimensionsResources.D_130,
+     this.height=DimensionsResources.D_130,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

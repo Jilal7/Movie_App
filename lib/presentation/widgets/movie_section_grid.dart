@@ -4,7 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task11/businessLogic/homebloc/home_bloc.dart';
 
+import '../../helper/constant/colors_resource.dart';
 import '../../helper/constant/dimention_resources.dart';
+import '../../helper/theme/fonts_family.dart';
 import 'movie_card.dart';
 
 class MovieSectionGrid extends StatelessWidget {
@@ -27,7 +29,7 @@ class MovieSectionGrid extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp, vertical: DimensionsResources.D_12.sp),
           child: Text(
             title,
-            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontFamily: AppFontFamily.FontFamily_Poppins,color: ColorsResource.White_Color, fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,fontWeight: FontWeight.w500),
           ),
         ),
         BlocBuilder<HomeBloc, HomeState>(
@@ -36,25 +38,25 @@ class MovieSectionGrid extends StatelessWidget {
             if (state is HomeLoaded) {
               final movies = state.movies;
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding:  EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp),
                 child: GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: movies.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    mainAxisExtent: 200,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 12,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: DimensionsResources.INT_3,
+                    mainAxisExtent: DimensionsResources.D_203.sp,
+                    crossAxisSpacing: DimensionsResources.D_12.sp,
+                    mainAxisSpacing: DimensionsResources.D_12.sp,
                   ),
                   itemBuilder: (context, index) {
-                    return MovieCard(movie: movies[index]);
+                    return MovieCard(movie: movies[index],width: DimensionsResources.D_100.w,height:DimensionsResources.D_100.h);
                   },
                 ),
               );
             } else if (state is HomeLoading) {
-              return const Padding(
-                padding: EdgeInsets.all(16),
+              return  Padding(
+                padding: EdgeInsets.all(DimensionsResources.D_16.sp),
                 child: Center(child: CircularProgressIndicator()),
               );
             } else {

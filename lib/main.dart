@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:task11/presentation/repository/movie_repository.dart';
 import 'package:task11/presentation/router/get_route.dart';
 import 'package:task11/presentation/router/routes.dart';
 
+import 'businessLogic/homebloc/home_bloc.dart';
 import 'helper/theme/fonts_family.dart';
 
 void main() {
@@ -18,17 +21,35 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(360, 690),
+      designSize: const Size(375, 812),
     minTextAdapt: true,
     splitScreenMode: true,
-    child:MaterialApp(
+    builder:(_,child){
+      return MultiBlocProvider(
+          providers: [
+          BlocProvider(
+          create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadMoviesEvent('popular')),
+      ),
+      // BlocProvider(
+      // create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadMoviesEvent('last_month')),
+      // ),
+      // BlocProvider(
+      // create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadMoviesEvent('last_6_month')),
+      // ),
+      ],
+      child:MaterialApp(
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       debugShowCheckedModeBanner: false,
       initialRoute: AppRoutes.home,
       onGenerateRoute: RouteGenerator.generateRoute,
-    )
+      ) ,
+      );
+    }
+
+
+
     );
 
 

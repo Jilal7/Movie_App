@@ -29,7 +29,7 @@ class MovieSectionHorizontal extends StatelessWidget {
           padding:  EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp, vertical: DimensionsResources.D_12.sp),
           child: Text(
             title,
-            style: TextStyle(fontFamily: AppFontFamily.FontFamily_Poppins,color: ColorsResource.White_Color, fontSize: DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,fontWeight: FontWeight.w400),
+            style: TextStyle(fontFamily: AppFontFamily.FontFamily_Poppins,color: ColorsResource.White_Color, fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,fontWeight: FontWeight.w500),
           ),
         ),
         BlocBuilder<HomeBloc, HomeState>(
@@ -38,18 +38,18 @@ class MovieSectionHorizontal extends StatelessWidget {
             if (state is HomeLoaded) {
               final movies = state.movies;
               return SizedBox(
-                height: 210,
+                height: DimensionsResources.D_203.h,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding:  EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp),
                   itemCount: movies.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 12),
+                  separatorBuilder: (_, __) => const SizedBox(width: DimensionsResources.D_12),
                   itemBuilder: (context, index) => MovieCard(movie: movies[index]),
                 ),
               );
             } else if (state is HomeLoading) {
               return const SizedBox(
-                height: 200,
+                height: DimensionsResources.D_203,
                 child: Center(child: CircularProgressIndicator()),
               );
             } else {
