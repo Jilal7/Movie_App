@@ -10,7 +10,7 @@ class MovieRepository {
     final List<dynamic> moviesJson = dummyMoviesJson[category] ?? [];
 
     return moviesJson
-        .map((json) => MovieModel.fromJason(json, category))
+        .map((json) => MovieModel.fromJson(json, category))
         .toList();
   }
 }

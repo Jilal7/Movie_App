@@ -15,16 +15,14 @@ class MovieModel{
     required this.backdropPath,
     required this.category
 });
-  factory MovieModel.fromJason(Map<String,dynamic>json,String category){
+  factory MovieModel.fromJson(Map<String, dynamic> json, String category) {
     return MovieModel(
       id: json['id'],
-      title: json['title']??'',
-      overview: json['overview']??'',
-      posterPath: json['posterPath']??'',
-      backdropPath: json['backdropPath']??'',
+      title: json['title'],
+      overview: json['overview'],
+      posterPath: json['posterPath'],
+      backdropPath: json['backdropPath'],
       category: category,
-
     );
-
   }
 }

@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
       return MultiBlocProvider(
           providers: [
           BlocProvider(
-          create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadMoviesEvent('popular')),
+          create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadAllMoviesEvent()),
       ),
       // BlocProvider(
       // create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadMoviesEvent('last_month')),

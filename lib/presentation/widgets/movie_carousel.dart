@@ -24,7 +24,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
     return BlocBuilder<HomeBloc, HomeState>(
       builder: (context, state) {
         if (state is HomeLoaded) {
-          final movies = state.movies;
+          final movies = state.last6MonthMovies;
           return CarouselSlider.builder(
             itemCount: movies.length,
             itemBuilder: (context, index, realIndex) {
@@ -42,6 +42,21 @@ class _MovieCarouselState extends State<MovieCarousel> {
                       fit: BoxFit.cover,
                     ),
                   ),
+                  Container(
+                    width: DimensionsResources.D_375.w,
+                    height: DimensionsResources.D_472.h,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                            ColorsResource.Transparent_Color,
+                            ColorsResource.blackTransparent,
+                        ],
+                        stops: [0.1, 0.7],
+                      ),
+                    ),
+                  ),
 
                   // Top row icons
                   Positioned(
@@ -53,7 +68,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
                       children: [
                         Image.asset(
                           ImageResource.Image_Logo,
-                          width: DimensionsResources.D_40.sp,
+                          width: DimensionsResources.D_41.sp,
                           height: DimensionsResources.D_39.sp,
                         ),
                         Image.asset(
@@ -82,12 +97,12 @@ class _MovieCarouselState extends State<MovieCarousel> {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        SizedBox(height: DimensionsResources.D_40.sp),
+                        SizedBox(height: DimensionsResources.D_40.h),
                         Padding(
-                          padding:  EdgeInsets.all(DimensionsResources.D_20),
+                          padding:  EdgeInsets.all(DimensionsResources.D_16.sp),
                           child: Container(
-                            width: DimensionsResources.D_343.w,
-                            height: DimensionsResources.D_54.h,
+                            width: DimensionsResources.D_360.w,
+                            height: DimensionsResources.D_60.h,
 
                             alignment: Alignment.center,
                             child: Text(
@@ -132,7 +147,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
             },
             options: CarouselOptions(
               height: DimensionsResources.D_472.h,
-              autoPlay: false,
+              autoPlay: true,
               autoPlayInterval: const Duration(seconds: DimensionsResources.INT_3),
               viewportFraction: DimensionsResources.D_1,
               onPageChanged: (index, reason) {

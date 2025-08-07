@@ -36,7 +36,7 @@ class MovieSectionGrid extends StatelessWidget {
           bloc: bloc,
           builder: (context, state) {
             if (state is HomeLoaded) {
-              final movies = state.movies;
+              final movies = state.last6MonthMovies;
               return Padding(
                 padding:  EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp),
                 child: GridView.builder(
@@ -45,12 +45,12 @@ class MovieSectionGrid extends StatelessWidget {
                   itemCount: movies.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: DimensionsResources.INT_3,
-                    mainAxisExtent: DimensionsResources.D_203.sp,
-                    crossAxisSpacing: DimensionsResources.D_12.sp,
-                    mainAxisSpacing: DimensionsResources.D_12.sp,
+                    mainAxisExtent: DimensionsResources.D_160.sp,
+                    crossAxisSpacing: DimensionsResources.D_16.sp,
+                    mainAxisSpacing: DimensionsResources.D_16.sp,
                   ),
                   itemBuilder: (context, index) {
-                    return MovieCard(movie: movies[index],width: DimensionsResources.D_100.w,height:DimensionsResources.D_100.h);
+                    return MovieCard(movie: movies[index],width: DimensionsResources.D_120.w,height:DimensionsResources.D_120.h);
                   },
                 ),
               );
