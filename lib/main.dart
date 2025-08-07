@@ -7,11 +7,20 @@ import 'package:task11/presentation/router/get_route.dart';
 import 'package:task11/presentation/router/routes.dart';
 
 import 'businessLogic/homebloc/home_bloc.dart';
+import 'helper/constant/colors_resource.dart';
 import 'helper/theme/fonts_family.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  // SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  var mySystemTheme = SystemUiOverlayStyle.light.copyWith(
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.light,
+    statusBarColor: ColorsResource.Primary_Color,
+    systemNavigationBarColor:ColorsResource.Primary_Color,
+    systemNavigationBarIconBrightness: Brightness.light,
+  );
+
+  SystemChrome.setSystemUIOverlayStyle(mySystemTheme);
   runApp(const MyApp());
 }
 
