@@ -14,12 +14,6 @@ class AppBottomBar extends StatefulWidget {
 class _AppBottomBar extends State<AppBottomBar> {
   int _selectedIndex = DimensionsResources.INT_0;
 
-  final List<Widget> _screens = [
-    const Center(child: Text("Home")),
-    const Center(child: Text("Favorites")),
-    const Center(child: Text("Search")),
-    const Center(child: Text("Genres")),
-  ];
 
   final List<String> _unselectedIcons = [
     IconResource.Icon_Unselected_Home,
@@ -48,12 +42,12 @@ class _AppBottomBar extends State<AppBottomBar> {
           margin: EdgeInsets.all(DimensionsResources.D_16.sp),
           decoration: BoxDecoration(
             color: ColorsResource.Secondary_Color,
-            borderRadius: BorderRadius.circular(DimensionsResources.D_12.sp),
+            borderRadius: BorderRadius.circular(DimensionsResources.D_12.r),
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(DimensionsResources.D_12.sp),
+            borderRadius: BorderRadius.circular(DimensionsResources.D_12.r),
             child: BottomNavigationBar(
-              backgroundColor: ColorsResource.Transparent_Color,
+              backgroundColor: ColorsResource.Secondary_Color,
               type: BottomNavigationBarType.fixed,
               currentIndex: _selectedIndex,
               onTap: (index) => setState(() => _selectedIndex = index),
@@ -81,8 +75,10 @@ class _AppBottomBar extends State<AppBottomBar> {
         ),
         // Cut Circle Effect
         Positioned(
-          left:DimensionsResources.D_50,
-          bottom: DimensionsResources.D_5,
+          left:(_selectedIndex * (DimensionsResources.D_343.w / 4)) +
+              ((DimensionsResources.D_420.w / 4) / 2) -
+              (DimensionsResources.D_2.w / 2),
+    bottom: DimensionsResources.D_6.h,
           child: Container(
             width: DimensionsResources.D_14.w,
             height: DimensionsResources.D_14.h,
