@@ -39,12 +39,6 @@ class MyApp extends StatelessWidget {
           BlocProvider(
           create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadAllMoviesEvent()),
       ),
-      // BlocProvider(
-      // create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadMoviesEvent('last_month')),
-      // ),
-      // BlocProvider(
-      // create: (_) => HomeBloc(movieRepository: MovieRepository())..add(LoadMoviesEvent('last_6_month')),
-      // ),
       ],
       child:MaterialApp(
       theme: ThemeData(
