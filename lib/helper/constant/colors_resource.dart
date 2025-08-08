@@ -1,10 +1,9 @@
-import 'package:flutter/animation.dart';
+import 'package:flutter/material.dart';
 
-class ColorsResource{
- static Color Primary_Color=Color.fromRGBO(13, 13, 13, 1);
- static Color White_Color=Color.fromRGBO(255, 255, 255, 1);
- static Color Secondary_Color=Color.fromRGBO(255, 101, 101, 1);
- static Color Transparent_Color=Color.fromRGBO(0, 0, 0, 0);
- static Color Dark_Grey=Color.fromRGBO(83, 83, 83, 1);
-
+class ColorsResource {
+  static const Color PRIMARY_COLOR = Color(0xFF0D0D0D);
+  static const Color WHITE_COLOR = Color(0xFFFFFFFF);
+  static const Color SECONDARY_COLOR = Color(0xFFFF6565);
+  static const Color TRANSPARENT_COLOR = Colors.transparent;
+  static const Color DARK_GREY = Color(0xFF535353);
 }

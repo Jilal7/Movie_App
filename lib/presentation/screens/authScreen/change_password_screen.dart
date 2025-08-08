@@ -1,15 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
-import 'package:task11/helper/constant/icons_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
+import 'package:task11/presentation/router/routes.dart';
 
-
-import '../../helper/theme/fonts_family.dart';
-import '../widgets/my_app_button.dart';
+import '../../../helper/theme/fonts_family.dart';
+import '../../widgets/custom_button.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
@@ -17,14 +17,14 @@ class ChangePasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsResource.Primary_Color,
+      backgroundColor: ColorsResource.PRIMARY_COLOR,
       body: Stack(
         children: [
           Padding(
-      padding: EdgeInsets.only(
-      top: DimensionsResources.D_56.sp,
-          left:DimensionsResources.D_15.sp
-      ),
+            padding: EdgeInsets.only(
+              top: DimensionsResources.D_56.sp,
+              left: DimensionsResources.D_15.sp,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -32,7 +32,7 @@ class ChangePasswordScreen extends StatelessWidget {
                   width: DimensionsResources.D_79.w,
                   height: DimensionsResources.D_74.h,
                   child: Image.asset(
-                    ImageResource.Image_Logo,
+                    ImageResource.IMAGE_LOGO,
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -42,7 +42,7 @@ class ChangePasswordScreen extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppFontFamily.FontFamily_Poppins,
                       fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-                      color: ColorsResource.White_Color,
+                      color: ColorsResource.WHITE_COLOR,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -59,45 +59,47 @@ class ChangePasswordScreen extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: AppFontFamily.FontFamily_Poppins,
                           fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
-                          color: ColorsResource.White_Color,
+                          color: ColorsResource.WHITE_COLOR,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-
                     ],
                   ),
                 ),
+                SizedBox(height: DimensionsResources.D_40.h),
                 Center(
                   child: Container(
                     width: DimensionsResources.D_120.w,
                     height: DimensionsResources.D_120.h,
                     child: Padding(
-                      padding:  EdgeInsets.all(DimensionsResources.D_10.sp),
+                      padding: EdgeInsets.all(DimensionsResources.D_10.sp),
                       child: Image.asset(
-                        ImageResource.Image_Change,
+                        ImageResource.IMAGE_CHANGE,
                         height: DimensionsResources.D_100.h,
                         width: DimensionsResources.D_95.w,
                       ),
                     ),
-
                   ),
                 ),
                 SizedBox(height: DimensionsResources.D_40.h),
-                AppButton(
+                CustomButton(
                   maximumBtnWith: DimensionsResources.D_343.w,
                   minimumBtnWidth: DimensionsResources.D_343.w,
                   maxBtnHeight: DimensionsResources.D_50.h,
                   minBtnHeight: DimensionsResources.D_50.h,
-                  onClick: () {},
-                  color: ColorsResource.Secondary_Color,
+                  onClick: () {
+                    context.go(AppRoutes.login);
+                  },
+                  color: ColorsResource.SECONDARY_COLOR,
                   text: StringResources.STR_BACK_LOGIN,
-                  textColor: ColorsResource.Primary_Color,
+                  textColor: ColorsResource.PRIMARY_COLOR,
                 ),
               ],
             ),
           ),
         ],
       ),
-    );;
+    );
+    ;
   }
 }

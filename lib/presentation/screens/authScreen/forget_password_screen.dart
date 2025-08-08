@@ -2,17 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
-import 'package:task11/helper/constant/icons_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/router/routes.dart';
-import 'package:task11/presentation/screens/otp_verification_screen.dart';
-import 'package:task11/presentation/widgets/my_app_textfield.dart';
+import 'package:task11/presentation/screens/authScreen/otp_verification_screen.dart';
+import 'package:task11/presentation/widgets/custom_textfield.dart';
 
-import '../../helper/theme/fonts_family.dart';
-import '../widgets/my_app_button.dart';
+import '../../../helper/theme/fonts_family.dart';
+import '../../widgets/custom_button.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
   const ForgetPasswordScreen({super.key});
@@ -23,22 +23,23 @@ class ForgetPasswordScreen extends StatefulWidget {
 
 class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   @override
-  TextEditingController emailController=TextEditingController();
+  TextEditingController emailController = TextEditingController();
 
   @override
-  void dispose(){
+  void dispose() {
     emailController.dispose();
     super.dispose();
   }
+
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsResource.Primary_Color,
+      backgroundColor: ColorsResource.PRIMARY_COLOR,
       body: Stack(
         children: [
           Padding(
             padding: EdgeInsets.only(
-                top: DimensionsResources.D_56.sp,
-                left:DimensionsResources.D_15.sp
+              top: DimensionsResources.D_56.sp,
+              left: DimensionsResources.D_15.sp,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,7 +48,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   width: DimensionsResources.D_79.w,
                   height: DimensionsResources.D_74.h,
                   child: Image.asset(
-                    ImageResource.Image_Logo,
+                    ImageResource.IMAGE_LOGO,
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -57,7 +58,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     style: TextStyle(
                       fontFamily: AppFontFamily.FontFamily_Poppins,
                       fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-                      color: ColorsResource.White_Color,
+                      color: ColorsResource.WHITE_COLOR,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -74,33 +75,36 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                         style: TextStyle(
                           fontFamily: AppFontFamily.FontFamily_Poppins,
                           fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
-                          color: ColorsResource.White_Color,
+                          color: ColorsResource.WHITE_COLOR,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-
                     ],
                   ),
                 ),
                 SizedBox(height: DimensionsResources.D_20.h),
-                AppTextField(
+                CustomTextfield(
                   controller: emailController,
                   hintText: "ali@gmail.com",
-                  prefixIconPath: IconResource.Icon_Email,
+                  prefixIconPath: ImageResource.ICON_EMAIL,
                 ),
                 SizedBox(height: DimensionsResources.D_15.h),
-                AppButton(
+                CustomButton(
                   maximumBtnWith: DimensionsResources.D_343.w,
                   minimumBtnWidth: DimensionsResources.D_343.w,
                   maxBtnHeight: DimensionsResources.D_50.h,
                   minBtnHeight: DimensionsResources.D_50.h,
                   onClick: () {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (_)=>OtpVerificationScreen()));
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => OtpVerificationScreen(),
+                      ),
+                    );
                   },
-                  color: ColorsResource.Secondary_Color,
+                  color: ColorsResource.SECONDARY_COLOR,
                   text: StringResources.STR_SEND_CODE,
-                  textColor: ColorsResource.Primary_Color,
+                  textColor: ColorsResource.PRIMARY_COLOR,
                 ),
               ],
             ),
@@ -115,20 +119,21 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                   style: TextStyle(
                     fontFamily: AppFontFamily.FontFamily_Poppins,
                     fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                    color: ColorsResource.White_Color,
+                    color: ColorsResource.WHITE_COLOR,
                     fontWeight: FontWeight.w500,
                   ),
                   children: [
                     TextSpan(
                       text: StringResources.STR_LOG_IN,
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          Navigator.pushNamed(context, AppRoutes.login);
-                        },
+                      recognizer:
+                          TapGestureRecognizer()
+                            ..onTap = () {
+                              context.go(AppRoutes.login);
+                            },
                       style: TextStyle(
                         fontFamily: AppFontFamily.FontFamily_Poppins,
                         fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                        color: ColorsResource.Secondary_Color,
+                        color: ColorsResource.SECONDARY_COLOR,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

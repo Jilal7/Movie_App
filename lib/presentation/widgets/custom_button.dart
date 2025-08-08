@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/theme/fonts_family.dart';
 
 import '../../helper/constant/dimensions_resource.dart';
 
-
-
-
-class AppButton extends StatelessWidget {
+class CustomButton extends StatelessWidget {
   final String? text;
   final String? isIcon;
   final Widget? leftIcon;
@@ -29,7 +27,7 @@ class AppButton extends StatelessWidget {
   final Function()? onclickCal;
   final Widget? textWidget;
 
-  const AppButton({
+  const CustomButton({
     super.key,
     this.onclickCal,
     this.text,
@@ -58,47 +56,60 @@ class AppButton extends StatelessWidget {
       highlightElevation: DimensionsResources.D_5.sp,
       constraints: BoxConstraints(
         minHeight: minBtnHeight ?? size.height,
-        maxHeight: maxBtnHeight ??DimensionsResources.D_40.h,
-        maxWidth: maximumBtnWith ??DimensionsResources.D_40.w ,
+        maxHeight: maxBtnHeight ?? DimensionsResources.D_40.h,
+        maxWidth: maximumBtnWith ?? DimensionsResources.D_40.w,
         minWidth: minimumBtnWidth ?? size.width,
       ),
       onPressed: () => onClick?.call(),
-      fillColor: color ?? ColorsResource.Secondary_Color,
+      fillColor: color ?? ColorsResource.SECONDARY_COLOR,
       elevation: DimensionsResources.D_0.w,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(borderRadius ?? DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL),
-        side: BorderSide(width: DimensionsResources.D_1.w, color: borderColor ?? ColorsResource.Secondary_Color),
+        borderRadius: BorderRadius.circular(
+          borderRadius ?? DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
+        ),
+        side: BorderSide(
+          width: DimensionsResources.D_1.w,
+          color: borderColor ?? ColorsResource.SECONDARY_COLOR,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SizedBox(width: isIcon == null ? DimensionsResources.D_0.sp : DimensionsResources.D_10.sp),
+          SizedBox(
+            width:
+                isIcon == null
+                    ? DimensionsResources.D_0.sp
+                    : DimensionsResources.D_10.sp,
+          ),
           isIcon == null
               ? const SizedBox()
               : InkWell(
-            onTap: onclickCal,
-            child: Padding(
-              padding: EdgeInsets.all(DimensionsResources.D_5.sp),
-              child: Image.asset(isIcon!, height: DimensionsResources.D_24.h, width: DimensionsResources.D_24.w),
-            ),
-          ),
+                onTap: onclickCal,
+                child: Padding(
+                  padding: EdgeInsets.all(DimensionsResources.D_5.sp),
+                  child: SvgPicture.asset(
+                    isIcon!,
+                    height: DimensionsResources.D_24.h,
+                    width: DimensionsResources.D_24.w,
+                  ),
+                ),
+              ),
           if (leftIcon != null) leftIcon!,
           SizedBox(width: DimensionsResources.D_5.w),
           textWidget ??
               Text(
                 text.toString(),
                 style:
-                fontStyle ??
+                    fontStyle ??
                     TextStyle(
-                      color: textColor ?? ColorsResource.Primary_Color,
-                      fontSize: fontSize ?? DimensionsResources.FONT_SIZE_MEDIUM.r,
+                      color: textColor ?? ColorsResource.PRIMARY_COLOR,
+                      fontSize:
+                          fontSize ?? DimensionsResources.FONT_SIZE_MEDIUM.r,
                       fontWeight: fontWeight ?? FontWeight.w600,
-                      fontFamily: AppFontFamily.FontFamily_Poppins
+                      fontFamily: AppFontFamily.FontFamily_Poppins,
                     ),
               ),
-
-
         ],
       ),
     );

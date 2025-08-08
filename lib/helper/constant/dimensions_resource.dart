@@ -1,6 +1,4 @@
-
-
-class DimensionsResources{
+class DimensionsResources {
   static const double D_0 = 0.0;
   static const double D_1 = 1.0;
   static const double D_2 = 2.0;
@@ -24,37 +22,43 @@ class DimensionsResources{
   static const double D_20 = 20.0;
   static const double D_24 = 24.0;
   static const double D_25 = 25.0;
+  static const double D_26 = 26.0;
   static const double D_30 = 30.0;
   static const double D_40 = 40.0;
   static const double D_50 = 50.0;
   static const double D_52 = 52.0;
   static const double D_56 = 56.0;
   static const double D_58 = 58.0;
-  static const double D_60= 60.0;
+  static const double D_60 = 60.0;
   static const double D_68 = 68.0;
   static const double D_74 = 74.0;
   static const double D_79 = 79.0;
   static const double D_80 = 80.0;
-  static const double D_86= 86.0;
-  static const double D_90= 90.0;
-  static const double D_95= 90.0;
-  static const double D_100= 90.0;
-  static const double D_120= 120.0;
+  static const double D_86 = 86.0;
+  static const double D_90 = 90.0;
+  static const double D_95 = 90.0;
+  static const double D_100 = 90.0;
+  static const double D_120 = 120.0;
+  static const double D_128 = 128.0;
   static const double D_143 = 143.0;
   static const double D_203 = 203.0;
   static const double D_209 = 209.0;
-  static const double D_230= 230.0;
-  static const double D_343= 343.0;
+  static const double D_230 = 230.0;
+  static const double D_238 = 238.0;
+  static const double D_343 = 343.0;
   static const double D_350 = 350.0;
   static const double D_360 = 360.0;
+  static const double D_375 = 375.0;
   static const double D_400 = 400.0;
   static const double D_420 = 420.0;
   static const double D_421 = 421.0;
   static const double D_580 = 580.0;
   static const double D_645 = 645.0;
+  static const double D_812 = 812.0;
   static const double D_690 = 690.0;
-  static const double D_1_2 = 1.2;
+  static const double D_741 = 741.0;
 
+  static const double D_1_2 = 1.2;
 
   static const int INT_0 = 0;
   static const int INT_1 = 1;
@@ -85,6 +89,4 @@ class DimensionsResources{
   static const double RADIUS_DEFAULT = 10.0;
   static const double RADIUS_LARGE = 15.0;
   static const double RADIUS_EXTRA_LARGE = 20.0;
-
-
 }

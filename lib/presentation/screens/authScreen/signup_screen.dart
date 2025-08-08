@@ -3,21 +3,22 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:task11/helper/extention/context_extention.dart';
 import 'package:task11/helper/util/dialog_utils.dart';
 import 'package:task11/helper/util/validator_utils.dart';
 import 'package:task11/presentation/screens/home_screen.dart';
 
-import '../../businessLogic/bloc/authbloc/auth_bloc.dart';
-import '../../helper/constant/colors_resource.dart';
-import '../../helper/constant/dimensions_resource.dart';
-import '../../helper/constant/icons_resource.dart';
-import '../../helper/constant/images_resource.dart';
-import '../../helper/constant/strings_resource.dart';
-import '../../helper/theme/fonts_family.dart';
-import '../router/routes.dart';
-import '../widgets/my_app_button.dart';
-import '../widgets/my_app_textfield.dart';
+import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
+import '../../../helper/constant/colors_resource.dart';
+import '../../../helper/constant/dimensions_resource.dart';
+
+import '../../../helper/constant/images_resource.dart';
+import '../../../helper/constant/strings_resource.dart';
+import '../../../helper/theme/fonts_family.dart';
+import '../../router/routes.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/custom_textfield.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -36,11 +37,13 @@ class _SignupScreenState extends State<SignupScreen> {
 
   void _onSignUpPressed(BuildContext context) {
     if (_formKey.currentState!.validate()) {
-      context.read<AuthBloc>().add(SignUpRequest(
-        _nameController.text.trim(),
-        _emailController.text.trim(),
-        _passwordController.text.trim(),
-      ));
+      context.read<AuthBloc>().add(
+        SignUpRequest(
+          _nameController.text.trim(),
+          _emailController.text.trim(),
+          _passwordController.text.trim(),
+        ),
+      );
     }
   }
 
@@ -54,7 +57,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsResource.Primary_Color,
+      backgroundColor: ColorsResource.PRIMARY_COLOR,
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is AuthLoading) {
@@ -69,11 +72,12 @@ class _SignupScreenState extends State<SignupScreen> {
         },
         child: Stack(
           children: <Widget>[
-            Padding(padding: EdgeInsets.only(
-            top: DimensionsResources.D_56.sp,
-            left:DimensionsResources.D_15.sp
-        ),
-              child:SingleChildScrollView(
+            Padding(
+              padding: EdgeInsets.only(
+                top: DimensionsResources.D_56.sp,
+                left: DimensionsResources.D_15.sp,
+              ),
+              child: SingleChildScrollView(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +86,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       width: DimensionsResources.D_79.w,
                       height: DimensionsResources.D_74.h,
                       child: Image.asset(
-                        ImageResource.Image_Logo,
+                        ImageResource.IMAGE_LOGO,
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -91,8 +95,9 @@ class _SignupScreenState extends State<SignupScreen> {
                         StringResources.STR_SIGN_UP,
                         style: TextStyle(
                           fontFamily: AppFontFamily.FontFamily_Poppins,
-                          fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-                          color: ColorsResource.White_Color,
+                          fontSize:
+                              DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+                          color: ColorsResource.WHITE_COLOR,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -105,40 +110,41 @@ class _SignupScreenState extends State<SignupScreen> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(StringResources.STR_SIGNUP_DESCRIPTION,
+                          Text(
+                            StringResources.STR_SIGNUP_DESCRIPTION,
                             style: TextStyle(
                               fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
-                              color: ColorsResource.White_Color,
+                              color: ColorsResource.WHITE_COLOR,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h,),
+                    SizedBox(height: DimensionsResources.D_8.h),
                     Form(
                       key: _formKey,
                       child: Column(
                         children: [
-                          AppTextField(
+                          CustomTextfield(
                             hintText: StringResources.STR_NAME,
                             controller: _nameController,
-                            prefixIconPath: IconResource.Icon_Username,
+                            prefixIconPath: ImageResource.ICON_USERNAME,
                             validator: Validator.validateName,
                           ),
-                          SizedBox(height: DimensionsResources.D_8.h,),
-                          AppTextField(
+                          SizedBox(height: DimensionsResources.D_8.h),
+                          CustomTextfield(
                             hintText: StringResources.STR_EMAIL,
                             controller: _emailController,
-                            prefixIconPath: IconResource.Icon_Email,
+                            prefixIconPath: ImageResource.ICON_EMAIL,
                             validator: Validator.validateEmail,
                           ),
                           SizedBox(height: DimensionsResources.D_8.sp),
-                          AppTextField(
+                          CustomTextfield(
                             controller: _passwordController,
                             hintText: StringResources.STR_PASSWORD,
-                            prefixIconPath: IconResource.Icon_Lock,
+                            prefixIconPath: ImageResource.ICON_EYE,
                             isPassword: true,
                             obscureText: _obscurePassword,
                             validator: Validator.validatePassword,
@@ -151,29 +157,26 @@ class _SignupScreenState extends State<SignupScreen> {
                         ],
                       ),
                     ),
-                
+
                     SizedBox(height: DimensionsResources.D_8.h),
-                    AppButton(
+                    CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
                       maxBtnHeight: DimensionsResources.D_50.h,
                       minBtnHeight: DimensionsResources.D_50.h,
                       onClick: () {
-                        if(_formKey.currentState!.validate()){
+                        if (_formKey.currentState!.validate()) {
                           _onSignUpPressed(context);
                         }
-                
                       },
-                      color: ColorsResource.Secondary_Color,
+                      color: ColorsResource.SECONDARY_COLOR,
                       text: StringResources.STR_SIGN_UP,
-                      textColor: ColorsResource.Primary_Color,
+                      textColor: ColorsResource.PRIMARY_COLOR,
                     ),
                     SizedBox(height: DimensionsResources.D_8.h),
                     Row(
                       children: [
-                        Expanded(
-                          child: Divider(color: Colors.grey),
-                        ),
+                        Expanded(child: Divider(color: Colors.grey)),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 18.w),
                           child: Text(
@@ -181,62 +184,62 @@ class _SignupScreenState extends State<SignupScreen> {
                             style: TextStyle(
                               fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                              color: ColorsResource.Secondary_Color,
+                              color: ColorsResource.SECONDARY_COLOR,
                               fontWeight: FontWeight.w400,
                             ),
                           ),
                         ),
-                        Expanded(
-                          child: Divider(color: Colors.grey),
-                        ),
+                        Expanded(child: Divider(color: Colors.grey)),
                       ],
                     ),
                     SizedBox(height: DimensionsResources.D_8.h),
-                    AppButton(
+                    CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
                       maxBtnHeight: DimensionsResources.D_40.h,
                       minBtnHeight: DimensionsResources.D_40.h,
                       onClick: () {
-                        BlocProvider.of<AuthBloc>(context).add(GoogleSignInRequested());
+                        BlocProvider.of<AuthBloc>(
+                          context,
+                        ).add(GoogleSignInRequested());
                       },
-                      color: ColorsResource.White_Color,
+                      color: ColorsResource.WHITE_COLOR,
                       text: StringResources.STR_GOOGLE,
-                      textColor: ColorsResource.Primary_Color,
-                      borderColor:ColorsResource.Dark_Grey ,
+                      textColor: ColorsResource.PRIMARY_COLOR,
+                      borderColor: ColorsResource.DARK_GREY,
                       fontSize: DimensionsResources.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w400,
-                      isIcon: IconResource.Icon_Google,
+                      isIcon: ImageResource.ICON_GOOGLE,
                     ),
                     SizedBox(height: DimensionsResources.D_8.h),
-                    AppButton(
+                    CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
                       maxBtnHeight: DimensionsResources.D_40.h,
                       minBtnHeight: DimensionsResources.D_40.h,
                       onClick: () {},
-                      color: ColorsResource.White_Color,
+                      color: ColorsResource.WHITE_COLOR,
                       text: StringResources.STR_FACEBO0K,
-                      textColor: ColorsResource.Primary_Color,
-                      borderColor:ColorsResource.Dark_Grey ,
+                      textColor: ColorsResource.PRIMARY_COLOR,
+                      borderColor: ColorsResource.DARK_GREY,
                       fontSize: DimensionsResources.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w400,
-                      isIcon: IconResource.Icon_Facebook,
+                      isIcon: ImageResource.ICON_FACEBOOK,
                     ),
                     SizedBox(height: DimensionsResources.D_8.h),
-                    AppButton(
+                    CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
                       maxBtnHeight: DimensionsResources.D_40.h,
                       minBtnHeight: DimensionsResources.D_40.h,
                       onClick: () {},
-                      color: ColorsResource.White_Color,
+                      color: ColorsResource.WHITE_COLOR,
                       text: StringResources.STR_APPLE,
-                      textColor: ColorsResource.Primary_Color,
-                      borderColor:ColorsResource.Dark_Grey ,
+                      textColor: ColorsResource.PRIMARY_COLOR,
+                      borderColor: ColorsResource.DARK_GREY,
                       fontSize: DimensionsResources.FONT_SIZE_SMALL,
                       fontWeight: FontWeight.w400,
-                      isIcon: IconResource.Icon_Apple,
+                      isIcon: ImageResource.ICON_APPLE,
                     ),
                     SizedBox(height: DimensionsResources.D_12.sp),
                     Center(
@@ -248,7 +251,7 @@ class _SignupScreenState extends State<SignupScreen> {
                             style: TextStyle(
                               fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                              color: ColorsResource.White_Color,
+                              color: ColorsResource.WHITE_COLOR,
                               fontWeight: FontWeight.w500,
                             ),
                             children: [
@@ -257,31 +260,27 @@ class _SignupScreenState extends State<SignupScreen> {
                                 style: TextStyle(
                                   fontFamily: AppFontFamily.FontFamily_Poppins,
                                   fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                                  color: ColorsResource.Secondary_Color,
+                                  color: ColorsResource.SECONDARY_COLOR,
                                   fontWeight: FontWeight.w500,
                                 ),
-                                recognizer: TapGestureRecognizer()
-                                  ..onTap = () {
-                                    Navigator.pushNamed(context, AppRoutes.login);
-                                  },
+                                recognizer:
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        context.go(AppRoutes.login);
+                                      },
                               ),
                             ],
                           ),
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
-              ) ,
-
-
-            )
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-
-
