@@ -6,4 +6,5 @@ class ColorsResource {
   static const Color SECONDARY_COLOR = Color(0xFFFF6565);
   static const Color TRANSPARENT_COLOR = Colors.transparent;
   static const Color DARK_GREY = Color(0xFF535353);
+  static const Color GREY = Color(0xFFCACACA);
 }

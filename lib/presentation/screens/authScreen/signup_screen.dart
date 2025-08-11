@@ -7,15 +7,14 @@ import 'package:go_router/go_router.dart';
 import 'package:task11/helper/extention/context_extention.dart';
 import 'package:task11/helper/util/dialog_utils.dart';
 import 'package:task11/helper/util/validator_utils.dart';
-import 'package:task11/presentation/screens/home_screen.dart';
 
 import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
+import '../../../helper/constant/app_fonts_resource.dart';
 import '../../../helper/constant/colors_resource.dart';
 import '../../../helper/constant/dimensions_resource.dart';
 
 import '../../../helper/constant/images_resource.dart';
 import '../../../helper/constant/strings_resource.dart';
-import '../../../helper/theme/fonts_family.dart';
 import '../../router/routes.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_textfield.dart';
@@ -63,8 +62,7 @@ class _SignupScreenState extends State<SignupScreen> {
           if (state is AuthLoading) {
             DialogUtils.showLoadingDialog(context);
           } else if (state is Authenticated) {
-            Navigator.of(context).pop();
-            Navigator.pushReplacementNamed(context, AppRoutes.home);
+            context.go(Routes.home);
           } else if (state is AuthError) {
             Navigator.of(context).pop();
             context.showErrorSnackBar(state.error);
@@ -102,7 +100,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: DimensionsResources.D_8.sp),
+                    SizedBox(height: DimensionsResources.D_20.sp),
                     Container(
                       width: DimensionsResources.D_343.w,
                       height: DimensionsResources.D_60.h,
@@ -122,26 +120,26 @@ class _SignupScreenState extends State<SignupScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     Form(
                       key: _formKey,
                       child: Column(
                         children: [
-                          CustomTextfield(
+                          CustomTextField(
                             hintText: StringResources.STR_NAME,
                             controller: _nameController,
                             prefixIconPath: ImageResource.ICON_USERNAME,
                             validator: Validator.validateName,
                           ),
-                          SizedBox(height: DimensionsResources.D_8.h),
-                          CustomTextfield(
+                          SizedBox(height: DimensionsResources.D_16.h),
+                          CustomTextField(
                             hintText: StringResources.STR_EMAIL,
                             controller: _emailController,
                             prefixIconPath: ImageResource.ICON_EMAIL,
                             validator: Validator.validateEmail,
                           ),
-                          SizedBox(height: DimensionsResources.D_8.sp),
-                          CustomTextfield(
+                          SizedBox(height: DimensionsResources.D_16.sp),
+                          CustomTextField(
                             controller: _passwordController,
                             hintText: StringResources.STR_PASSWORD,
                             prefixIconPath: ImageResource.ICON_EYE,
@@ -158,7 +156,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                     ),
 
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
@@ -173,10 +171,10 @@ class _SignupScreenState extends State<SignupScreen> {
                       text: StringResources.STR_SIGN_UP,
                       textColor: ColorsResource.PRIMARY_COLOR,
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     Row(
                       children: [
-                        Expanded(child: Divider(color: Colors.grey)),
+                        Expanded(child: Divider(color: ColorsResource.GREY)),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 18.w),
                           child: Text(
@@ -189,10 +187,10 @@ class _SignupScreenState extends State<SignupScreen> {
                             ),
                           ),
                         ),
-                        Expanded(child: Divider(color: Colors.grey)),
+                        Expanded(child: Divider(color: ColorsResource.GREY)),
                       ],
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
@@ -211,7 +209,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       fontWeight: FontWeight.w400,
                       isIcon: ImageResource.ICON_GOOGLE,
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
@@ -226,7 +224,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       fontWeight: FontWeight.w400,
                       isIcon: ImageResource.ICON_FACEBOOK,
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
@@ -241,7 +239,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       fontWeight: FontWeight.w400,
                       isIcon: ImageResource.ICON_APPLE,
                     ),
-                    SizedBox(height: DimensionsResources.D_12.sp),
+                    SizedBox(height: DimensionsResources.D_16.sp),
                     Center(
                       child: Padding(
                         padding: EdgeInsets.only(bottom: 16.h),
@@ -266,7 +264,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                 recognizer:
                                     TapGestureRecognizer()
                                       ..onTap = () {
-                                        context.go(AppRoutes.login);
+                                        context.go(Routes.login);
                                       },
                               ),
                             ],

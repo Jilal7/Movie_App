@@ -37,9 +37,9 @@ class _SplashScreenState extends State<SplashScreen> {
       listener: (context, state) {
         if (!_showSplash) {
           if (state is Authenticated) {
-            context.go(AppRoutes.onbording);
+            context.go(Routes.onbording);
           } else if (state is Unauthenticated) {
-            context.go(AppRoutes.onbording);
+            context.go(Routes.onbording);
           }
         }
       },

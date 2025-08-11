@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
-import 'package:task11/helper/theme/fonts_family.dart';
 
+import '../../helper/constant/app_fonts_resource.dart';
 import '../../helper/constant/dimensions_resource.dart';
 
 class CustomButton extends StatelessWidget {

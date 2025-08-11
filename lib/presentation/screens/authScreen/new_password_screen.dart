@@ -8,7 +8,7 @@ import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/screens/authScreen/change_password_screen.dart';
 import 'package:task11/presentation/widgets/custom_textfield.dart';
 
-import '../../../helper/theme/fonts_family.dart';
+import '../../../helper/constant/app_fonts_resource.dart';
 import '../../../helper/util/validator_utils.dart';
 import '../../widgets/custom_button.dart';
 
@@ -84,7 +84,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                     ),
                   ),
                   SizedBox(height: DimensionsResources.D_26.h),
-                  CustomTextfield(
+                  CustomTextField(
                     controller: passwordController,
                     hintText: StringResources.STR_PASSWORD,
                     prefixIconPath: ImageResource.ICON_LOCK,
@@ -98,7 +98,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                     },
                   ),
                   SizedBox(height: DimensionsResources.D_16.h),
-                  CustomTextfield(
+                  CustomTextField(
                     controller: passwordController,
                     hintText: StringResources.STR_CONFIRM_PASSWORD,
                     prefixIconPath: ImageResource.ICON_LOCK,

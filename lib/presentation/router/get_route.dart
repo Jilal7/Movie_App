@@ -17,10 +17,10 @@ import '../../repository/auth_repository.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: Routes.splash,
     routes: [
       GoRoute(
-        path: AppRoutes.splash,
+        path: Routes.splash,
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
@@ -29,11 +29,11 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: AppRoutes.onbording,
+        path: Routes.onbording,
         builder: (context, state) => const OnboardingScreen(),
       ),
       GoRoute(
-        path: AppRoutes.login,
+        path: Routes.login,
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
@@ -42,7 +42,7 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: AppRoutes.signup,
+        path: Routes.signup,
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
@@ -51,23 +51,23 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: AppRoutes.home,
+        path: Routes.home,
         builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
-        path: AppRoutes.forgetPassword,
+        path: Routes.forgetPassword,
         builder: (context, state) => const ForgetPasswordScreen(),
       ),
       GoRoute(
-        path: AppRoutes.otpVerification,
+        path: Routes.otpVerification,
         builder: (context, state) => const OtpVerificationScreen(),
       ),
       GoRoute(
-        path: AppRoutes.newPassword,
+        path: Routes.newPassword,
         builder: (context, state) => const NewPasswordScreen(),
       ),
       GoRoute(
-        path: AppRoutes.passwordChange,
+        path: Routes.passwordChange,
         builder: (context, state) => const ChangePasswordScreen(),
       ),
     ],

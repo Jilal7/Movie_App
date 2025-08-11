@@ -5,9 +5,9 @@ import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 
-import '../../helper/theme/fonts_family.dart';
+import '../../helper/constant/app_fonts_resource.dart';
 
-class CustomTextfield extends StatelessWidget {
+class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final String hintText;
@@ -16,7 +16,7 @@ class CustomTextfield extends StatelessWidget {
   final bool obscureText;
   final VoidCallback? toggleVisibility;
 
-  const CustomTextfield({
+  const CustomTextField({
     super.key,
     required this.controller,
     required this.hintText,

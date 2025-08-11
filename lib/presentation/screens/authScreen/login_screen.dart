@@ -11,15 +11,13 @@ import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/helper/extention/context_extention.dart';
 import 'package:task11/helper/util/validator_utils.dart';
 import 'package:task11/presentation/router/routes.dart';
-import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
 import 'package:task11/presentation/screens/authScreen/signup_screen.dart';
 import 'package:task11/presentation/widgets/custom_textfield.dart';
 
 import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
-import '../../../helper/theme/fonts_family.dart';
+import '../../../helper/constant/app_fonts_resource.dart';
 import '../../../helper/util/dialog_utils.dart';
 import '../../widgets/custom_button.dart';
-import '../home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -60,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> {
             DialogUtils.showLoadingDialog(context);
           } else if (state is Authenticated) {
             Navigator.of(context).pop();
-            Navigator.pushReplacementNamed(context, AppRoutes.home);
+            context.go(Routes.home);
           } else if (state is AuthError) {
             Navigator.of(context).pop();
             context.showErrorSnackBar(state.error);
@@ -119,19 +117,19 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_20.h),
                     Form(
                       key: _formKey,
                       child: Column(
                         children: [
-                          CustomTextfield(
+                          CustomTextField(
                             hintText: StringResources.STR_NAME,
                             controller: _emailController,
                             prefixIconPath: ImageResource.ICON_EMAIL,
                             validator: Validator.validateEmail,
                           ),
-                          SizedBox(height: DimensionsResources.D_8.h),
-                          CustomTextfield(
+                          SizedBox(height: DimensionsResources.D_16.h),
+                          CustomTextField(
                             hintText: StringResources.STR_PASSWORD,
                             controller: _passwordController,
                             prefixIconPath: ImageResource.ICON_EYE,
@@ -149,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
 
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -187,7 +185,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         TextButton(
                           onPressed: () {
-                            context.go(AppRoutes.forgetPassword);
+                            context.go(Routes.forgetPassword);
                           },
                           child: Text(
                             StringResources.STR_FORGET_PASSWORD,
@@ -202,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ],
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
@@ -215,12 +213,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       text: StringResources.STR_LOG_IN,
                       textColor: ColorsResource.PRIMARY_COLOR,
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     Row(
                       children: [
-                        Expanded(child: Divider(color: Colors.grey)),
+                        Expanded(child: Divider(color: ColorsResource.GREY)),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 18.w),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: DimensionsResources.D_16.sp,
+                          ),
                           child: Text(
                             StringResources.STR_OR,
                             style: TextStyle(
@@ -231,12 +231,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                         ),
-                        Expanded(
-                          child: Divider(color: ColorsResource.DARK_GREY),
-                        ),
+                        Expanded(child: Divider(color: ColorsResource.GREY)),
                       ],
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
@@ -255,7 +253,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontWeight: FontWeight.w400,
                       isIcon: ImageResource.ICON_GOOGLE,
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
@@ -270,7 +268,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontWeight: FontWeight.w400,
                       isIcon: ImageResource.ICON_FACEBOOK,
                     ),
-                    SizedBox(height: DimensionsResources.D_8.h),
+                    SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
@@ -285,7 +283,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontWeight: FontWeight.w400,
                       isIcon: ImageResource.ICON_APPLE,
                     ),
-                    SizedBox(height: DimensionsResources.D_12.sp),
+                    SizedBox(height: DimensionsResources.D_10.sp),
                     Center(
                       child: Padding(
                         padding: EdgeInsets.only(bottom: 16.h),
@@ -319,7 +317,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   recognizer:
                                       TapGestureRecognizer()
                                         ..onTap = () {
-                                          context.go(AppRoutes.signup);
+                                          context.go(Routes.signup);
                                         },
                                 ),
                               ],

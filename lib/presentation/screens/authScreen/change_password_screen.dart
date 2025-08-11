@@ -8,7 +8,7 @@ import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/router/routes.dart';
 
-import '../../../helper/theme/fonts_family.dart';
+import '../../../helper/constant/app_fonts_resource.dart';
 import '../../widgets/custom_button.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
@@ -23,7 +23,8 @@ class ChangePasswordScreen extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(
               top: DimensionsResources.D_56.sp,
-              left: DimensionsResources.D_15.sp,
+              left: DimensionsResources.D_16.sp,
+              right: DimensionsResources.D_16.sp,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,7 +89,7 @@ class ChangePasswordScreen extends StatelessWidget {
                   maxBtnHeight: DimensionsResources.D_50.h,
                   minBtnHeight: DimensionsResources.D_50.h,
                   onClick: () {
-                    context.go(AppRoutes.login);
+                    context.go(Routes.login);
                   },
                   color: ColorsResource.SECONDARY_COLOR,
                   text: StringResources.STR_BACK_LOGIN,

@@ -8,9 +8,8 @@ import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/router/routes.dart';
-import 'package:task11/presentation/screens/authScreen/new_password_screen.dart';
 
-import '../../../helper/theme/fonts_family.dart';
+import '../../../helper/constant/app_fonts_resource.dart';
 import '../../widgets/custom_button.dart';
 
 class OtpVerificationScreen extends StatelessWidget {
@@ -25,7 +24,8 @@ class OtpVerificationScreen extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(
               top: DimensionsResources.D_56.sp,
-              left: DimensionsResources.D_15.sp,
+              left: DimensionsResources.D_16.sp,
+              right: DimensionsResources.D_16.sp,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,7 +49,7 @@ class OtpVerificationScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: DimensionsResources.D_30.h),
+                SizedBox(height: DimensionsResources.D_40.h),
                 Container(
                   width: DimensionsResources.D_343.w,
                   height: DimensionsResources.D_60.h,
@@ -68,24 +68,24 @@ class OtpVerificationScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: DimensionsResources.D_20.h),
+                SizedBox(height: DimensionsResources.D_40.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _otpContainer("${DimensionsResources.INT_1}"),
-                    _otpContainer("${DimensionsResources.INT_2}"),
-                    _otpContainer("${DimensionsResources.INT_3}"),
-                    _otpContainer("${DimensionsResources.INT_6}"),
+                    _otpContainer(TextEditingController()),
+                    _otpContainer(TextEditingController()),
+                    _otpContainer(TextEditingController()),
+                    _otpContainer(TextEditingController()),
                   ],
                 ),
-                SizedBox(height: DimensionsResources.D_15.h),
+                SizedBox(height: DimensionsResources.D_20.h),
                 CustomButton(
                   maximumBtnWith: DimensionsResources.D_343.w,
                   minimumBtnWidth: DimensionsResources.D_343.w,
                   maxBtnHeight: DimensionsResources.D_50.h,
                   minBtnHeight: DimensionsResources.D_50.h,
                   onClick: () {
-                    context.go(AppRoutes.newPassword);
+                    context.go(Routes.newPassword);
                   },
                   color: ColorsResource.SECONDARY_COLOR,
                   text: StringResources.STR_VERIFY,
@@ -114,7 +114,7 @@ class OtpVerificationScreen extends StatelessWidget {
                       recognizer:
                           TapGestureRecognizer()
                             ..onTap = () {
-                              context.go(AppRoutes.login);
+                              context.go(Routes.login);
                             },
                       style: TextStyle(
                         fontFamily: AppFontFamily.FontFamily_Poppins,
@@ -133,7 +133,7 @@ class OtpVerificationScreen extends StatelessWidget {
     );
   }
 
-  Widget _otpContainer(String title) {
+  Widget _otpContainer(TextEditingController controller) {
     return Container(
       width: DimensionsResources.D_68.w,
       height: DimensionsResources.D_58.h,
@@ -142,13 +142,20 @@ class OtpVerificationScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(DimensionsResources.D_8.r),
       ),
       child: Center(
-        child: Text(
-          title,
+        child: TextField(
+          controller: controller,
+          keyboardType: TextInputType.number,
+          textAlign: TextAlign.center,
+          maxLength: DimensionsResources.INT_1,
           style: TextStyle(
             fontFamily: AppFontFamily.FontFamily_Poppins,
             fontSize: DimensionsResources.FONT_SIZE_LARGE,
             color: ColorsResource.WHITE_COLOR,
             fontWeight: FontWeight.w700,
+          ),
+          decoration: InputDecoration(
+            counterText: '',
+            border: InputBorder.none,
           ),
         ),
       ),

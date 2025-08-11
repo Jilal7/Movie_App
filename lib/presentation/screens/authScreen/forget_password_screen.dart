@@ -11,7 +11,7 @@ import 'package:task11/presentation/router/routes.dart';
 import 'package:task11/presentation/screens/authScreen/otp_verification_screen.dart';
 import 'package:task11/presentation/widgets/custom_textfield.dart';
 
-import '../../../helper/theme/fonts_family.dart';
+import '../../../helper/constant/app_fonts_resource.dart';
 import '../../widgets/custom_button.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
@@ -39,7 +39,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
           Padding(
             padding: EdgeInsets.only(
               top: DimensionsResources.D_56.sp,
-              left: DimensionsResources.D_15.sp,
+              left: DimensionsResources.D_16.sp,
+              right: DimensionsResources.D_16.sp,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +64,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: DimensionsResources.D_30.h),
+                SizedBox(height: DimensionsResources.D_40.h),
                 Container(
                   width: DimensionsResources.D_343.w,
                   height: DimensionsResources.D_60.h,
@@ -82,13 +83,13 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                     ],
                   ),
                 ),
-                SizedBox(height: DimensionsResources.D_20.h),
-                CustomTextfield(
+                SizedBox(height: DimensionsResources.D_40.h),
+                CustomTextField(
                   controller: emailController,
                   hintText: "ali@gmail.com",
                   prefixIconPath: ImageResource.ICON_EMAIL,
                 ),
-                SizedBox(height: DimensionsResources.D_15.h),
+                SizedBox(height: DimensionsResources.D_20.h),
                 CustomButton(
                   maximumBtnWith: DimensionsResources.D_343.w,
                   minimumBtnWidth: DimensionsResources.D_343.w,
@@ -128,7 +129,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                       recognizer:
                           TapGestureRecognizer()
                             ..onTap = () {
-                              context.go(AppRoutes.login);
+                              context.go(Routes.login);
                             },
                       style: TextStyle(
                         fontFamily: AppFontFamily.FontFamily_Poppins,

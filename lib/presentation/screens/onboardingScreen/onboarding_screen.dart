@@ -6,12 +6,10 @@ import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
-import 'package:task11/helper/theme/fonts_family.dart';
-import 'package:task11/presentation/router/get_route.dart';
 import 'package:task11/presentation/router/routes.dart';
-import 'package:task11/presentation/screens/authScreen/login_screen.dart';
-import 'package:task11/presentation/screens/authScreen/signup_screen.dart';
 import 'package:task11/presentation/widgets/custom_button.dart';
+
+import '../../../helper/constant/app_fonts_resource.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -73,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               maxBtnHeight: DimensionsResources.D_50,
               minBtnHeight: DimensionsResources.D_50,
               onClick: () {
-                context.go(AppRoutes.login);
+                context.go(Routes.login);
               },
               color: ColorsResource.SECONDARY_COLOR,
               text: StringResources.STR_LOG_IN,
@@ -91,7 +89,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               maxBtnHeight: DimensionsResources.D_50,
               minBtnHeight: DimensionsResources.D_50,
               onClick: () {
-                context.go(AppRoutes.signup);
+                context.go(Routes.signup);
               },
               text: StringResources.STR_SIGN_UP,
               textColor: ColorsResource.WHITE_COLOR,
@@ -99,7 +97,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           SizedBox(height: DimensionsResources.D_16.h),
           Positioned(
-            bottom: DimensionsResources.D_40.sp,
+            bottom: DimensionsResources.D_50.sp,
             left: DimensionsResources.D_0,
             right: DimensionsResources.D_0,
             child: Center(
