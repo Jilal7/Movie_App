@@ -8,12 +8,44 @@ import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/router/routes.dart';
-
-import '../../../helper/constant/app_fonts_resource.dart';
 import '../../widgets/custom_button.dart';
 
-class OtpVerificationScreen extends StatelessWidget {
+class OtpVerificationScreen extends StatefulWidget {
   const OtpVerificationScreen({super.key});
+
+  @override
+  State<OtpVerificationScreen> createState() => _OtpVerificationScreenState();
+}
+
+class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
+  final TextEditingController otp1 = TextEditingController();
+
+  final TextEditingController otp2 = TextEditingController();
+
+  final TextEditingController otp3 = TextEditingController();
+
+  final TextEditingController otp4 = TextEditingController();
+
+  final FocusNode firstNode = FocusNode();
+
+  final FocusNode secondNode = FocusNode();
+
+  final FocusNode thirdNode = FocusNode();
+
+  final FocusNode fourthNode = FocusNode();
+
+  @override
+  void dispose() {
+    otp1.dispose();
+    otp2.dispose();
+    otp3.dispose();
+    otp4.dispose();
+    firstNode.dispose();
+    secondNode.dispose();
+    thirdNode.dispose();
+    fourthNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +74,6 @@ class OtpVerificationScreen extends StatelessWidget {
                   child: Text(
                     StringResources.STR_TITLE_OTP_VERIFICATION,
                     style: TextStyle(
-                      fontFamily: AppFontFamily.FontFamily_Poppins,
                       fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
                       color: ColorsResource.WHITE_COLOR,
                       fontWeight: FontWeight.w600,
@@ -59,7 +90,6 @@ class OtpVerificationScreen extends StatelessWidget {
                       Text(
                         StringResources.STR_OTP_VERIFICATION_DESCRIBTION,
                         style: TextStyle(
-                          fontFamily: AppFontFamily.FontFamily_Poppins,
                           fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
                           color: ColorsResource.WHITE_COLOR,
                           fontWeight: FontWeight.w600,
@@ -72,10 +102,10 @@ class OtpVerificationScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _otpContainer(TextEditingController()),
-                    _otpContainer(TextEditingController()),
-                    _otpContainer(TextEditingController()),
-                    _otpContainer(TextEditingController()),
+                    otpBox(otp1, firstNode, secondNode),
+                    otpBox(otp2, secondNode, thirdNode),
+                    otpBox(otp3, thirdNode, fourthNode),
+                    otpBox(otp4, fourthNode, null),
                   ],
                 ),
                 SizedBox(height: DimensionsResources.D_20.h),
@@ -103,7 +133,6 @@ class OtpVerificationScreen extends StatelessWidget {
                   text: StringResources.STR_NOT_RECIEVED_CODE,
 
                   style: TextStyle(
-                    fontFamily: AppFontFamily.FontFamily_Poppins,
                     fontSize: DimensionsResources.FONT_SIZE_SMALL,
                     color: ColorsResource.WHITE_COLOR,
                     fontWeight: FontWeight.w500,
@@ -117,7 +146,6 @@ class OtpVerificationScreen extends StatelessWidget {
                               context.go(Routes.login);
                             },
                       style: TextStyle(
-                        fontFamily: AppFontFamily.FontFamily_Poppins,
                         fontSize: DimensionsResources.FONT_SIZE_SMALL,
                         color: ColorsResource.SECONDARY_COLOR,
                         fontWeight: FontWeight.w500,
@@ -133,7 +161,11 @@ class OtpVerificationScreen extends StatelessWidget {
     );
   }
 
-  Widget _otpContainer(TextEditingController controller) {
+  Widget otpBox(
+    TextEditingController controller,
+    FocusNode currentNode,
+    FocusNode? nextNode,
+  ) {
     return Container(
       width: DimensionsResources.D_68.w,
       height: DimensionsResources.D_58.h,
@@ -144,19 +176,27 @@ class OtpVerificationScreen extends StatelessWidget {
       child: Center(
         child: TextField(
           controller: controller,
+          focusNode: currentNode,
+          autofocus: currentNode == firstNode,
           keyboardType: TextInputType.number,
           textAlign: TextAlign.center,
-          maxLength: DimensionsResources.INT_1,
+          maxLength: 1,
           style: TextStyle(
-            fontFamily: AppFontFamily.FontFamily_Poppins,
             fontSize: DimensionsResources.FONT_SIZE_LARGE,
             color: ColorsResource.WHITE_COLOR,
             fontWeight: FontWeight.w700,
           ),
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             counterText: '',
             border: InputBorder.none,
           ),
+          onChanged: (value) {
+            if (value.isNotEmpty && nextNode != null) {
+              FocusScope.of(context).requestFocus(nextNode); // next box me jao
+            } else if (value.isEmpty) {
+              FocusScope.of(context).previousFocus(); // backspace pe pichle box
+            }
+          },
         ),
       ),
     );

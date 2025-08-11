@@ -7,4 +7,5 @@ class ColorsResource {
   static const Color TRANSPARENT_COLOR = Colors.transparent;
   static const Color DARK_GREY = Color(0xFF535353);
   static const Color GREY = Color(0xFFCACACA);
+  static const Color RED_COLOR = Color(0xFFFF0000);
 }

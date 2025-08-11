@@ -6,11 +6,9 @@ import 'package:task11/helper/constant/strings_resource.dart';
 
 import '../../../repository/auth_repository.dart';
 
-
 part 'auth_event.dart';
+
 part 'auth_state.dart';
-
-
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository authRepository;
@@ -20,8 +18,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<SignUpRequest>(_signUp);
     on<SignInRequest>(_logIn);
     on<GoogleSignInRequested>(_googleSignIn);
-
+    on<ForgotPasswordRequested>(_onForgotPasswordRequested);
   }
+
   Future<void> _appStarted(AppStarted event, Emitter<AuthState> emit) async {
     final user = authRepository.getCurrentUser();
     if (user != null) {
@@ -34,10 +33,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _signUp(SignUpRequest event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
     try {
-      final user = await authRepository.signUp(event.name, event.email, event.password);
+      final user = await authRepository.signUp(
+        event.name,
+        event.email,
+        event.password,
+      );
       emit(Authenticated(user!));
     } on FirebaseAuthException catch (e) {
-     String errorMessage;
+      String errorMessage;
       switch (e.code) {
         case ConstantResources.EMAIL_ALREADY_IN_USE:
           errorMessage = StringResources.STR_EMAIL_ALREADY_IN_USE_MSG;
@@ -93,7 +96,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  Future<void> _googleSignIn(GoogleSignInRequested event, Emitter<AuthState> emit) async {
+  Future<void> _googleSignIn(
+    GoogleSignInRequested event,
+    Emitter<AuthState> emit,
+  ) async {
     emit(AuthLoading());
     try {
       final user = await authRepository.signInWithGoogle();
@@ -103,5 +109,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-
+  Future<void> _onForgotPasswordRequested(
+    ForgotPasswordRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+    try {
+      await authRepository.sendOtpToEmail(event.email);
+      emit(ForgotPasswordSuccess());
+    } catch (e) {
+      emit(AuthError(StringResources.STR_SEND_OTP_FAILED));
+    }
+  }
 }

@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 
-import '../../helper/constant/app_fonts_resource.dart';
 import '../../helper/constant/dimensions_resource.dart';
 
 class CustomButton extends StatelessWidget {
@@ -55,10 +54,10 @@ class CustomButton extends StatelessWidget {
     return RawMaterialButton(
       highlightElevation: DimensionsResources.D_5.sp,
       constraints: BoxConstraints(
-        minHeight: minBtnHeight ?? size.height,
-        maxHeight: maxBtnHeight ?? DimensionsResources.D_40.h,
-        maxWidth: maximumBtnWith ?? DimensionsResources.D_40.w,
-        minWidth: minimumBtnWidth ?? size.width,
+        minHeight: minBtnHeight ?? DimensionsResources.D_50,
+        maxHeight: maxBtnHeight ?? size.height,
+        maxWidth: maximumBtnWith ?? size.width,
+        minWidth: minimumBtnWidth ?? DimensionsResources.D_343.w,
       ),
       onPressed: () => onClick?.call(),
       fillColor: color ?? ColorsResource.SECONDARY_COLOR,
@@ -107,7 +106,6 @@ class CustomButton extends StatelessWidget {
                       fontSize:
                           fontSize ?? DimensionsResources.FONT_SIZE_MEDIUM.r,
                       fontWeight: fontWeight ?? FontWeight.w600,
-                      fontFamily: AppFontFamily.FontFamily_Poppins,
                     ),
               ),
         ],

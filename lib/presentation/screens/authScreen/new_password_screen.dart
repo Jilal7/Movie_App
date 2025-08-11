@@ -7,8 +7,6 @@ import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/screens/authScreen/change_password_screen.dart';
 import 'package:task11/presentation/widgets/custom_textfield.dart';
-
-import '../../../helper/constant/app_fonts_resource.dart';
 import '../../../helper/util/validator_utils.dart';
 import '../../widgets/custom_button.dart';
 
@@ -57,7 +55,6 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                     child: Text(
                       StringResources.STR_TITLE_NEW_PASSWORD,
                       style: TextStyle(
-                        fontFamily: AppFontFamily.FontFamily_Poppins,
                         fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
                         color: ColorsResource.WHITE_COLOR,
                         fontWeight: FontWeight.w600,
@@ -74,7 +71,6 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
                         Text(
                           StringResources.STR_NEW_PASSWORD_DESCRIPTION,
                           style: TextStyle(
-                            fontFamily: AppFontFamily.FontFamily_Poppins,
                             fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
                             color: ColorsResource.WHITE_COLOR,
                             fontWeight: FontWeight.w600,

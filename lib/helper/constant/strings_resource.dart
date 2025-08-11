@@ -38,6 +38,8 @@ class StringResources {
   static final String STR_PASSWORD = 'Password';
   static final String STR_CONFIRM_PASSWORD = 'Confirm Password';
   static final String STR_HOME_SCREEN = 'Home Screen';
+  static final String STR_FONTS = 'Poppins';
+  static String STR_HINT_TEXT_Email = 'ali@gmail.com';
 
   static const String STR_EMAIL_ALREADY_IN_USE_MSG =
       'This email is already in use.';
@@ -53,4 +55,5 @@ class StringResources {
   static const String STR_INCORRECT_EMAIL = 'Incorrect email';
   static const String STR_INCORRECT_PASSWORD = 'Incorrect email';
   static const String STR_GOOGLE_SIGNIN_FAILED = 'Google Sign-In failed';
+  static const String STR_SEND_OTP_FAILED = 'Otp send failed this email';
 }

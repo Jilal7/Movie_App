@@ -56,7 +56,12 @@ class AppRouter {
       ),
       GoRoute(
         path: Routes.forgetPassword,
-        builder: (context, state) => const ForgetPasswordScreen(),
+        builder: (context, state) {
+          return BlocProvider(
+            create: (_) => AuthBloc(authRepository: AuthRepository()),
+            child: const ForgetPasswordScreen(),
+          );
+        },
       ),
       GoRoute(
         path: Routes.otpVerification,

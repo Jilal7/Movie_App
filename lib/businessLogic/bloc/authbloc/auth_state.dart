@@ -14,6 +14,8 @@ final class Authenticated extends AuthState {
 
 class Unauthenticated extends AuthState {}
 
+class ForgotPasswordSuccess extends AuthState {}
+
 class AuthError extends AuthState {
   final String error;
 

@@ -5,8 +5,6 @@ import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 
-import '../../helper/constant/app_fonts_resource.dart';
-
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
@@ -39,7 +37,6 @@ class CustomTextField extends StatelessWidget {
           style: TextStyle(
             fontSize: DimensionsResources.FONT_SIZE_MEDIUM.r,
             color: ColorsResource.WHITE_COLOR,
-            fontFamily: AppFontFamily.FontFamily_Poppins,
             fontWeight: FontWeight.w600,
           ),
           decoration: InputDecoration(
@@ -50,7 +47,6 @@ class CustomTextField extends StatelessWidget {
             hintStyle: TextStyle(
               fontSize: DimensionsResources.FONT_SIZE_SMALL.r,
               color: ColorsResource.WHITE_COLOR,
-              fontFamily: AppFontFamily.FontFamily_Poppins,
               fontWeight: FontWeight.w400,
             ),
             prefixIcon:
@@ -109,7 +105,7 @@ class CustomTextField extends StatelessWidget {
               ),
             ),
             errorStyle: TextStyle(
-              color: Colors.red,
+              color: ColorsResource.RED_COLOR,
               fontSize: DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
             ),
           ),

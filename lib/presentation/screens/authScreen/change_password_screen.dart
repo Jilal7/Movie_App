@@ -7,8 +7,6 @@ import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/router/routes.dart';
-
-import '../../../helper/constant/app_fonts_resource.dart';
 import '../../widgets/custom_button.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
@@ -41,7 +39,6 @@ class ChangePasswordScreen extends StatelessWidget {
                   child: Text(
                     StringResources.STR_TITLE_PASSWORD_CHANGED,
                     style: TextStyle(
-                      fontFamily: AppFontFamily.FontFamily_Poppins,
                       fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
                       color: ColorsResource.WHITE_COLOR,
                       fontWeight: FontWeight.w600,
@@ -58,7 +55,6 @@ class ChangePasswordScreen extends StatelessWidget {
                       Text(
                         StringResources.STR_PASSWORD_DESCRIPTION,
                         style: TextStyle(
-                          fontFamily: AppFontFamily.FontFamily_Poppins,
                           fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
                           color: ColorsResource.WHITE_COLOR,
                           fontWeight: FontWeight.w600,

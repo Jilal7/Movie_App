@@ -20,10 +20,12 @@ class DimensionsResources {
   static const double D_18 = 18.0;
   static const double D_19 = 19.0;
   static const double D_20 = 20.0;
+  static const double D_21 = 21.0;
   static const double D_24 = 24.0;
   static const double D_25 = 25.0;
   static const double D_26 = 26.0;
   static const double D_30 = 30.0;
+  static const double D_36 = 36.0;
   static const double D_40 = 40.0;
   static const double D_50 = 50.0;
   static const double D_52 = 52.0;
@@ -73,6 +75,7 @@ class DimensionsResources {
   static const int INT_100 = 100;
   static const int INT_1000 = 1000;
   static const int INT_2026 = 2026;
+  static const int INT_300000 = 300000;
 
   static const double FONT_SIZE_4X_EXTRA_SMALL = 8;
   static const double FONT_SIZE_3X_EXTRA_SMALL = 10;

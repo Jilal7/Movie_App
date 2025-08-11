@@ -15,7 +15,6 @@ import 'package:task11/presentation/screens/authScreen/signup_screen.dart';
 import 'package:task11/presentation/widgets/custom_textfield.dart';
 
 import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
-import '../../../helper/constant/app_fonts_resource.dart';
 import '../../../helper/util/dialog_utils.dart';
 import '../../widgets/custom_button.dart';
 
@@ -69,15 +68,15 @@ class _LoginScreenState extends State<LoginScreen> {
             Padding(
               padding: EdgeInsets.only(
                 top: DimensionsResources.D_56.sp,
-                left: DimensionsResources.D_15.sp,
-                right: DimensionsResources.D_15.sp,
+                left: DimensionsResources.D_16.sp,
+                right: DimensionsResources.D_16.sp,
               ),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
+                    SizedBox(
                       width: DimensionsResources.D_79.w,
                       height: DimensionsResources.D_74.h,
                       child: Image.asset(
@@ -89,7 +88,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Text(
                         StringResources.STR_LOGIN,
                         style: TextStyle(
-                          fontFamily: AppFontFamily.FontFamily_Poppins,
                           fontSize:
                               DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
                           color: ColorsResource.WHITE_COLOR,
@@ -97,8 +95,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: DimensionsResources.D_8.sp),
-                    Container(
+                    SizedBox(height: DimensionsResources.D_20.sp),
+                    SizedBox(
                       width: DimensionsResources.D_343.w,
                       height: DimensionsResources.D_60.h,
                       child: Column(
@@ -108,7 +106,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text(
                             StringResources.STR_LOGIN_DESCRIBTION,
                             style: TextStyle(
-                              fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
                               color: ColorsResource.WHITE_COLOR,
                               fontWeight: FontWeight.w600,
@@ -117,7 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(height: DimensionsResources.D_20.h),
+                    SizedBox(height: DimensionsResources.D_36.h),
                     Form(
                       key: _formKey,
                       child: Column(
@@ -132,7 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           CustomTextField(
                             hintText: StringResources.STR_PASSWORD,
                             controller: _passwordController,
-                            prefixIconPath: ImageResource.ICON_EYE,
+                            prefixIconPath: ImageResource.ICON_LOCK,
 
                             isPassword: true,
                             validator: Validator.validatePassword,
@@ -146,14 +143,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
-
-                    SizedBox(height: DimensionsResources.D_16.h),
-
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Row(
-                          children: <Widget>[
+                          children: [
                             Checkbox(
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(
@@ -166,14 +161,19 @@ class _LoginScreenState extends State<LoginScreen> {
                                   _isChecked = newValue ?? false;
                                 });
                               },
-                              side: BorderSide(color: Colors.white),
+                              side: const BorderSide(color: Colors.white),
                               checkColor: ColorsResource.SECONDARY_COLOR,
                               activeColor: Colors.white,
+                              materialTapTargetSize:
+                                  MaterialTapTargetSize.shrinkWrap,
+                              // tighter fit
+                              visualDensity:
+                                  VisualDensity.compact, // smaller size
                             ),
+                            SizedBox(width: DimensionsResources.D_6.w),
                             Text(
                               StringResources.STR_REMEMBER_ME,
                               style: TextStyle(
-                                fontFamily: AppFontFamily.FontFamily_Poppins,
                                 fontSize:
                                     DimensionsResources
                                         .FONT_SIZE_1X_EXTRA_SMALL,
@@ -187,10 +187,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           onPressed: () {
                             context.go(Routes.forgetPassword);
                           },
+                          style: TextButton.styleFrom(
+                            padding: EdgeInsets.zero, // remove extra space
+                            minimumSize: Size(0, 0), // compact
+                          ),
                           child: Text(
                             StringResources.STR_FORGET_PASSWORD,
                             style: TextStyle(
-                              fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize:
                                   DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
                               color: ColorsResource.SECONDARY_COLOR,
@@ -200,6 +203,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ],
                     ),
+
                     SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
                       maximumBtnWith: DimensionsResources.D_343.w,
@@ -224,7 +228,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Text(
                             StringResources.STR_OR,
                             style: TextStyle(
-                              fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_SMALL,
                               color: ColorsResource.WHITE_COLOR,
                               fontWeight: FontWeight.w400,
@@ -236,9 +239,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
-                      maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
-                      maxBtnHeight: DimensionsResources.D_40.h,
                       minBtnHeight: DimensionsResources.D_40.h,
                       onClick: () {
                         BlocProvider.of<AuthBloc>(
@@ -255,9 +256,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
-                      maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
-                      maxBtnHeight: DimensionsResources.D_40.h,
                       minBtnHeight: DimensionsResources.D_40.h,
                       onClick: () {},
                       color: ColorsResource.WHITE_COLOR,
@@ -270,9 +269,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     SizedBox(height: DimensionsResources.D_16.h),
                     CustomButton(
-                      maximumBtnWith: DimensionsResources.D_343.w,
                       minimumBtnWidth: DimensionsResources.D_343.w,
-                      maxBtnHeight: DimensionsResources.D_40.h,
                       minBtnHeight: DimensionsResources.D_40.h,
                       onClick: () {},
                       color: ColorsResource.WHITE_COLOR,
@@ -298,7 +295,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             text: TextSpan(
                               text: StringResources.STR_DONT_HAVE_ACCOUNT,
                               style: TextStyle(
-                                fontFamily: AppFontFamily.FontFamily_Poppins,
                                 fontSize: DimensionsResources.FONT_SIZE_SMALL,
                                 color: ColorsResource.WHITE_COLOR,
                                 fontWeight: FontWeight.w500,
@@ -307,8 +303,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 TextSpan(
                                   text: StringResources.STR_SIGN_UP,
                                   style: TextStyle(
-                                    fontFamily:
-                                        AppFontFamily.FontFamily_Poppins,
                                     fontSize:
                                         DimensionsResources.FONT_SIZE_SMALL,
                                     color: ColorsResource.SECONDARY_COLOR,

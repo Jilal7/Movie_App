@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
+import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/router/get_route.dart';
 import 'firebase_options.dart';
-import 'helper/constant/app_fonts_resource.dart';
 import 'helper/util/svg_utils.dart';
 import 'helper/util/themes.dart';
 
@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
         return MaterialApp.router(
           routerConfig: AppRouter.router,
           debugShowCheckedModeBanner: false,
-          theme: ThemeData(fontFamily: AppFontFamily.FontFamily_Poppins),
+          theme: ThemeData(fontFamily: StringResources.STR_FONTS),
         );
       },
     );

@@ -21,4 +21,10 @@ class SignUpRequest extends AuthEvent {
   const SignUpRequest(this.name, this.email, this.password);
 }
 
+class ForgotPasswordRequested extends AuthEvent {
+  final String email;
+
+  ForgotPasswordRequested(this.email);
+}
+
 class GoogleSignInRequested extends AuthEvent {}

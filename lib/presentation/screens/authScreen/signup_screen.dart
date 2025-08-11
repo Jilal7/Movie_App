@@ -9,7 +9,6 @@ import 'package:task11/helper/util/dialog_utils.dart';
 import 'package:task11/helper/util/validator_utils.dart';
 
 import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
-import '../../../helper/constant/app_fonts_resource.dart';
 import '../../../helper/constant/colors_resource.dart';
 import '../../../helper/constant/dimensions_resource.dart';
 
@@ -73,7 +72,8 @@ class _SignupScreenState extends State<SignupScreen> {
             Padding(
               padding: EdgeInsets.only(
                 top: DimensionsResources.D_56.sp,
-                left: DimensionsResources.D_15.sp,
+                left: DimensionsResources.D_16.sp,
+                right: DimensionsResources.D_16.sp,
               ),
               child: SingleChildScrollView(
                 child: Column(
@@ -92,7 +92,6 @@ class _SignupScreenState extends State<SignupScreen> {
                       child: Text(
                         StringResources.STR_SIGN_UP,
                         style: TextStyle(
-                          fontFamily: AppFontFamily.FontFamily_Poppins,
                           fontSize:
                               DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
                           color: ColorsResource.WHITE_COLOR,
@@ -111,7 +110,6 @@ class _SignupScreenState extends State<SignupScreen> {
                           Text(
                             StringResources.STR_SIGNUP_DESCRIPTION,
                             style: TextStyle(
-                              fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
                               color: ColorsResource.WHITE_COLOR,
                               fontWeight: FontWeight.w600,
@@ -142,7 +140,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           CustomTextField(
                             controller: _passwordController,
                             hintText: StringResources.STR_PASSWORD,
-                            prefixIconPath: ImageResource.ICON_EYE,
+                            prefixIconPath: ImageResource.ICON_LOCK,
                             isPassword: true,
                             obscureText: _obscurePassword,
                             validator: Validator.validatePassword,
@@ -180,7 +178,6 @@ class _SignupScreenState extends State<SignupScreen> {
                           child: Text(
                             StringResources.STR_OR,
                             style: TextStyle(
-                              fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_SMALL,
                               color: ColorsResource.SECONDARY_COLOR,
                               fontWeight: FontWeight.w400,
@@ -245,9 +242,8 @@ class _SignupScreenState extends State<SignupScreen> {
                         padding: EdgeInsets.only(bottom: 16.h),
                         child: RichText(
                           text: TextSpan(
-                            text: StringResources.STR_DONT_HAVE_ACCOUNT,
+                            text: StringResources.STR_ALREADY_HAVE_ACCOUNT,
                             style: TextStyle(
-                              fontFamily: AppFontFamily.FontFamily_Poppins,
                               fontSize: DimensionsResources.FONT_SIZE_SMALL,
                               color: ColorsResource.WHITE_COLOR,
                               fontWeight: FontWeight.w500,
@@ -256,7 +252,6 @@ class _SignupScreenState extends State<SignupScreen> {
                               TextSpan(
                                 text: StringResources.STR_LOG_IN,
                                 style: TextStyle(
-                                  fontFamily: AppFontFamily.FontFamily_Poppins,
                                   fontSize: DimensionsResources.FONT_SIZE_SMALL,
                                   color: ColorsResource.SECONDARY_COLOR,
                                   fontWeight: FontWeight.w500,

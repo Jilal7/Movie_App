@@ -43,6 +43,7 @@ dependencies:
   cloud_firestore: ^6.0.0
   go_router: ^16.1.0
   flutter_svg: ^2.2.0
+  email_otp: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
