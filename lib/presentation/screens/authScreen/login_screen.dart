@@ -9,11 +9,10 @@ import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/helper/extention/context_extention.dart';
 import 'package:task11/helper/util/validator_utils.dart';
-import 'package:task11/presentation/router/routes.dart';
+import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/widgets/custom_textfield.dart';
 
 import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
-import '../../../helper/util/dialog_utils.dart';
 import '../../widgets/custom_button.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -24,8 +23,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  bool _obscurePassword = true;
-  bool _isChecked = false;
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -53,12 +50,16 @@ class _LoginScreenState extends State<LoginScreen> {
         listener: (context, state) {
           if (state is Authenticated) {
             context.showSuccessSnackBar(StringResources.STR_LOGIN_SUCCESS);
-            context.push(Routes.home);
+            context.push(HOME_SCREEN_ROUTE);
           } else if (state is AuthError) {
             context.showErrorSnackBar(state.error);
           }
         },
         builder: (context, state) {
+          bool isPasswordVisible = false;
+          if (state is PasswordVisibilityChanged) {
+            isPasswordVisible = !state.isPasswordVisible;
+          }
           return Stack(
             children: <Widget>[
               Padding(
@@ -85,7 +86,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           StringResources.STR_LOGIN,
                           style: TextStyle(
                             fontSize:
-                                DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+                                DimensionsResources
+                                    .FONT_SIZE_2X_EXTRA_MEDIUM
+                                    .sp,
                             color: ColorsResource.WHITE_COLOR,
                             fontWeight: FontWeight.w600,
                           ),
@@ -102,7 +105,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             Text(
                               StringResources.STR_LOGIN_DESCRIBTION,
                               style: TextStyle(
-                                fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
+                                fontSize:
+                                    DimensionsResources.FONT_SIZE_MEDIUM.sp,
                                 color: ColorsResource.WHITE_COLOR,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -129,11 +133,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
                               isPassword: true,
                               validator: Validator.validatePassword,
-                              obscureText: _obscurePassword,
+                              obscureText: !isPasswordVisible,
                               toggleVisibility: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
+                                context.read<AuthBloc>().add(
+                                  TogglePasswordVisibilityEvent(
+                                    !(!isPasswordVisible),
+                                  ),
+                                );
                               },
                             ),
                           ],
@@ -145,26 +151,34 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           Row(
                             children: [
-                              Checkbox(
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(
-                                    DimensionsResources.D_6.r,
-                                  ),
-                                ),
-                                value: _isChecked,
-                                onChanged: (bool? newValue) {
-                                  setState(() {
-                                    _isChecked = newValue ?? false;
-                                  });
+                              BlocBuilder<AuthBloc, AuthState>(
+                                builder: (context, state) {
+                                  bool isChecked = false;
+                                  if (state is RememberMeChanged) {
+                                    isChecked = state.isChecked;
+                                  }
+                                  return Checkbox(
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(
+                                        DimensionsResources.D_6.r,
+                                      ),
+                                    ),
+                                    value: isChecked,
+                                    onChanged: (bool? newValue) {
+                                      context.read<AuthBloc>().add(
+                                        RememberMeEvent(newValue ?? false),
+                                      );
+                                    },
+                                    side: BorderSide(
+                                      color: ColorsResource.WHITE_COLOR,
+                                    ),
+                                    checkColor: ColorsResource.SECONDARY_COLOR,
+                                    activeColor: ColorsResource.WHITE_COLOR,
+                                    materialTapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    visualDensity: VisualDensity.compact,
+                                  );
                                 },
-                                side: const BorderSide(color: Colors.white),
-                                checkColor: ColorsResource.SECONDARY_COLOR,
-                                activeColor: Colors.white,
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
-                                // tighter fit
-                                visualDensity:
-                                    VisualDensity.compact, // smaller size
                               ),
                               SizedBox(width: DimensionsResources.D_6.w),
                               Text(
@@ -172,7 +186,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 style: TextStyle(
                                   fontSize:
                                       DimensionsResources
-                                          .FONT_SIZE_1X_EXTRA_SMALL,
+                                          .FONT_SIZE_1X_EXTRA_SMALL
+                                          .sp,
                                   color: ColorsResource.WHITE_COLOR,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -181,7 +196,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           TextButton(
                             onPressed: () {
-                              context.push(Routes.forgetPassword);
+                              context.push(FORGET_PASSWORD_SCREEN_ROUTE);
                             },
                             style: TextButton.styleFrom(
                               padding: EdgeInsets.zero,
@@ -195,7 +210,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               style: TextStyle(
                                 fontSize:
                                     DimensionsResources
-                                        .FONT_SIZE_1X_EXTRA_SMALL,
+                                        .FONT_SIZE_1X_EXTRA_SMALL
+                                        .sp,
                                 color: ColorsResource.SECONDARY_COLOR,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -226,7 +242,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: Text(
                               StringResources.STR_OR,
                               style: TextStyle(
-                                fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                                fontSize:
+                                    DimensionsResources.FONT_SIZE_SMALL.sp,
                                 color: ColorsResource.WHITE_COLOR,
                                 fontWeight: FontWeight.w400,
                               ),
@@ -247,7 +264,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: ColorsResource.WHITE_COLOR,
                         text: StringResources.STR_GOOGLE,
                         borderColor: ColorsResource.DARK_GREY,
-                        fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                        fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
                         fontWeight: FontWeight.w400,
                         isIcon: ImageResource.ICON_GOOGLE,
                       ),
@@ -259,7 +276,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: ColorsResource.WHITE_COLOR,
                         text: StringResources.STR_FACEBO0K,
                         borderColor: ColorsResource.DARK_GREY,
-                        fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                        fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
                         fontWeight: FontWeight.w400,
                         isIcon: ImageResource.ICON_FACEBOOK,
                       ),
@@ -271,7 +288,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: ColorsResource.WHITE_COLOR,
                         text: StringResources.STR_APPLE,
                         borderColor: ColorsResource.DARK_GREY,
-                        fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                        fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
                         fontWeight: FontWeight.w400,
                         isIcon: ImageResource.ICON_APPLE,
                       ),
@@ -281,7 +298,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           text: TextSpan(
                             text: StringResources.STR_DONT_HAVE_ACCOUNT,
                             style: TextStyle(
-                              fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                              fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
                               color: ColorsResource.WHITE_COLOR,
                               fontWeight: FontWeight.w500,
                             ),
@@ -289,14 +306,15 @@ class _LoginScreenState extends State<LoginScreen> {
                               TextSpan(
                                 text: StringResources.STR_SIGN_UP,
                                 style: TextStyle(
-                                  fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                                  fontSize:
+                                      DimensionsResources.FONT_SIZE_SMALL.sp,
                                   color: ColorsResource.SECONDARY_COLOR,
                                   fontWeight: FontWeight.w500,
                                 ),
                                 recognizer:
                                     TapGestureRecognizer()
                                       ..onTap = () {
-                                        context.push(Routes.signup);
+                                        context.push(SIGNUP_SCREEN_ROUTE);
                                       },
                               ),
                             ],

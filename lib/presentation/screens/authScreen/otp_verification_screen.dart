@@ -8,7 +8,7 @@ import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/helper/extention/context_extention.dart';
-import 'package:task11/presentation/router/routes.dart';
+import 'package:task11/presentation/router/route_constants.dart';
 import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
 import '../../widgets/custom_button.dart';
 
@@ -20,32 +20,26 @@ class OtpVerificationScreen extends StatefulWidget {
 }
 
 class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
-  final TextEditingController otp1 = TextEditingController();
+  final TextEditingController otpDigit1Controller = TextEditingController();
+  final TextEditingController otpDigit2Controller = TextEditingController();
+  final TextEditingController otpDigit3Controller = TextEditingController();
+  final TextEditingController otpDigit4Controller = TextEditingController();
 
-  final TextEditingController otp2 = TextEditingController();
-
-  final TextEditingController otp3 = TextEditingController();
-
-  final TextEditingController otp4 = TextEditingController();
-
-  final FocusNode firstNode = FocusNode();
-
-  final FocusNode secondNode = FocusNode();
-
-  final FocusNode thirdNode = FocusNode();
-
-  final FocusNode fourthNode = FocusNode();
+  final FocusNode otpDigit1FocusNode = FocusNode();
+  final FocusNode otpDigit2FocusNode = FocusNode();
+  final FocusNode otpDigit3FocusNode = FocusNode();
+  final FocusNode otpDigit4FocusNode = FocusNode();
 
   @override
   void dispose() {
-    otp1.dispose();
-    otp2.dispose();
-    otp3.dispose();
-    otp4.dispose();
-    firstNode.dispose();
-    secondNode.dispose();
-    thirdNode.dispose();
-    fourthNode.dispose();
+    otpDigit1Controller.dispose();
+    otpDigit2Controller.dispose();
+    otpDigit3Controller.dispose();
+    otpDigit4Controller.dispose();
+    otpDigit1FocusNode.dispose();
+    otpDigit2FocusNode.dispose();
+    otpDigit3FocusNode.dispose();
+    otpDigit4FocusNode.dispose();
     super.dispose();
   }
 
@@ -57,7 +51,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         listener: (context, state) {
           if (state is AuthLoading) {
           } else if (state is OtpVerifySuccess) {
-            context.push(Routes.newPassword);
+            context.push(NEW_PASSWORD_SCREEN_ROUTE);
           } else if (state is AuthError) {
             context.showErrorSnackBar(state.error);
           }
@@ -119,17 +113,32 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          otpBox(otp1, firstNode, secondNode),
-                          otpBox(otp2, secondNode, thirdNode),
-                          otpBox(otp3, thirdNode, fourthNode),
-                          otpBox(otp4, fourthNode, null),
+                          otpBox(
+                            otpDigit1Controller,
+                            otpDigit1FocusNode,
+                            otpDigit2FocusNode,
+                          ),
+                          otpBox(
+                            otpDigit2Controller,
+                            otpDigit2FocusNode,
+                            otpDigit3FocusNode,
+                          ),
+                          otpBox(
+                            otpDigit3Controller,
+                            otpDigit3FocusNode,
+                            otpDigit4FocusNode,
+                          ),
+                          otpBox(otpDigit4Controller, otpDigit4FocusNode, null),
                         ],
                       ),
                       SizedBox(height: DimensionsResources.D_20.h),
                       CustomButton(
                         onClick: () {
                           String otp =
-                              otp1.text + otp2.text + otp3.text + otp4.text;
+                              otpDigit1Controller.text +
+                              otpDigit2Controller.text +
+                              otpDigit3Controller.text +
+                              otpDigit4Controller.text;
                           if (otp.length == DimensionsResources.INT_4) {
                             context.read<AuthBloc>().add(OtpVerifyRequest(otp));
                           } else {
@@ -157,7 +166,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                 recognizer:
                                     TapGestureRecognizer()
                                       ..onTap = () {
-                                        context.push(Routes.login);
+                                        context.push(LOGIN_SCREEN_ROUTE);
                                       },
                                 style: TextStyle(
                                   fontSize:
@@ -197,10 +206,10 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         child: TextField(
           controller: controller,
           focusNode: currentNode,
-          autofocus: currentNode == firstNode,
+          autofocus: currentNode == otpDigit1FocusNode,
           keyboardType: TextInputType.number,
           textAlign: TextAlign.center,
-          maxLength: 1,
+          maxLength: DimensionsResources.INT_1,
           style: TextStyle(
             fontSize: DimensionsResources.FONT_SIZE_LARGE,
             color: ColorsResource.WHITE_COLOR,

@@ -13,7 +13,7 @@ import '../../../helper/constant/dimensions_resource.dart';
 
 import '../../../helper/constant/images_resource.dart';
 import '../../../helper/constant/strings_resource.dart';
-import '../../router/routes.dart';
+import '../../router/route_constants.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_textfield.dart';
 
@@ -25,7 +25,6 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
-  bool _obscurePassword = true;
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
@@ -59,12 +58,16 @@ class _SignupScreenState extends State<SignupScreen> {
         listener: (context, state) {
           if (state is Authenticated) {
             context.showSuccessSnackBar(ConstantResources.ACCOUNT_CREATED);
-            context.push(Routes.home);
+            context.push(HOME_SCREEN_ROUTE);
           } else if (state is AuthError) {
             context.showErrorSnackBar(state.error);
           }
         },
         builder: (context, state) {
+          bool isPasswordVisible = false;
+          if (state is PasswordVisibilityChanged) {
+            isPasswordVisible = !state.isPasswordVisible;
+          }
           return Stack(
             children: <Widget>[
               Padding(
@@ -91,7 +94,9 @@ class _SignupScreenState extends State<SignupScreen> {
                           StringResources.STR_SIGN_UP,
                           style: TextStyle(
                             fontSize:
-                                DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+                                DimensionsResources
+                                    .FONT_SIZE_2X_EXTRA_MEDIUM
+                                    .sp,
                             color: ColorsResource.WHITE_COLOR,
                             fontWeight: FontWeight.w600,
                           ),
@@ -108,7 +113,8 @@ class _SignupScreenState extends State<SignupScreen> {
                             Text(
                               StringResources.STR_SIGNUP_DESCRIPTION,
                               style: TextStyle(
-                                fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
+                                fontSize:
+                                    DimensionsResources.FONT_SIZE_MEDIUM.sp,
                                 color: ColorsResource.WHITE_COLOR,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -140,12 +146,14 @@ class _SignupScreenState extends State<SignupScreen> {
                               hintText: StringResources.STR_PASSWORD,
                               prefixIconPath: ImageResource.ICON_LOCK,
                               isPassword: true,
-                              obscureText: _obscurePassword,
+                              obscureText: !isPasswordVisible,
                               validator: Validator.validatePassword,
                               toggleVisibility: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
+                                context.read<AuthBloc>().add(
+                                  TogglePasswordVisibilityEvent(
+                                    !(!isPasswordVisible),
+                                  ),
+                                );
                               },
                             ),
                           ],
@@ -241,14 +249,15 @@ class _SignupScreenState extends State<SignupScreen> {
                               TextSpan(
                                 text: StringResources.STR_LOG_IN,
                                 style: TextStyle(
-                                  fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                                  fontSize:
+                                      DimensionsResources.FONT_SIZE_SMALL.sp,
                                   color: ColorsResource.SECONDARY_COLOR,
                                   fontWeight: FontWeight.w500,
                                 ),
                                 recognizer:
                                     TapGestureRecognizer()
                                       ..onTap = () {
-                                        context.push(Routes.login);
+                                        context.push(LOGIN_SCREEN_ROUTE);
                                       },
                               ),
                             ],

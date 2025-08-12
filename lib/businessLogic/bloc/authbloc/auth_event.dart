@@ -33,4 +33,30 @@ class OtpVerifyRequest extends AuthEvent {
   OtpVerifyRequest(this.otpCode);
 }
 
+class TogglePasswordVisibilityEvent extends AuthEvent {
+  final bool isVisible;
+
+  TogglePasswordVisibilityEvent(this.isVisible);
+}
+
+class ToggleConfirmPasswordVisibilityEvent extends AuthEvent {
+  final bool isVisible;
+
+  ToggleConfirmPasswordVisibilityEvent(this.isVisible);
+}
+
+class RememberMeEvent extends AuthEvent {
+  final bool isChecked;
+
+  RememberMeEvent(this.isChecked);
+}
+
+class SplashState extends AuthState {
+  final bool showSplash;
+
+  SplashState({this.showSplash = true});
+}
+
+class HideSplashEvent extends AuthEvent {}
+
 class GoogleSignInRequested extends AuthEvent {}

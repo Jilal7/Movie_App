@@ -5,7 +5,7 @@ import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
-import 'package:task11/presentation/router/routes.dart';
+import 'package:task11/presentation/router/route_constants.dart';
 import '../../widgets/custom_button.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
@@ -80,7 +80,7 @@ class ChangePasswordScreen extends StatelessWidget {
                 SizedBox(height: DimensionsResources.D_40.h),
                 CustomButton(
                   onClick: () {
-                    context.go(Routes.login);
+                    context.go(LOGIN_SCREEN_ROUTE);
                   },
                   text: StringResources.STR_BACK_LOGIN,
                 ),

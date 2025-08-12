@@ -8,7 +8,7 @@ import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/helper/extention/context_extention.dart';
-import 'package:task11/presentation/router/routes.dart';
+import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/widgets/custom_textfield.dart';
 import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
 import '../../../helper/util/validator_utils.dart';
@@ -49,7 +49,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
           if (state is AuthLoading) {
           } else if (state is ForgotPasswordSuccess) {
             context.showSuccessSnackBar(StringResources.STR_OTP_SENT);
-            context.push(Routes.otpVerification);
+            context.push(OTP_VERIFICATION_SCREEN_ROUTE);
           } else if (state is AuthError) {
             context.showErrorSnackBar(state.error);
           }
@@ -131,7 +131,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                           text: TextSpan(
                             text: StringResources.STR_REMMEBER_PASWORD,
                             style: TextStyle(
-                              fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                              fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
                               color: ColorsResource.WHITE_COLOR,
                               fontWeight: FontWeight.w500,
                             ),
@@ -141,7 +141,7 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                                 recognizer:
                                     TapGestureRecognizer()
                                       ..onTap = () {
-                                        context.push(Routes.login);
+                                        context.push(LOGIN_SCREEN_ROUTE);
                                       },
                                 style: TextStyle(
                                   fontSize: DimensionsResources.FONT_SIZE_SMALL,

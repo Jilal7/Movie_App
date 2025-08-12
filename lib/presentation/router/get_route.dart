@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task11/presentation/router/routes.dart';
+import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
 import 'package:task11/presentation/screens/authScreen/login_screen.dart';
 import 'package:task11/presentation/screens/authScreen/new_password_screen.dart';
@@ -17,10 +17,10 @@ import '../../repository/auth_repository.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Routes.splash,
+    initialLocation: SPLASH_SCREEN_ROUTE,
     routes: [
       GoRoute(
-        path: Routes.splash,
+        path: SPLASH_SCREEN_ROUTE,
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
@@ -29,11 +29,11 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: Routes.onbording,
+        path: ONBOARDING_SCREEN_ROUTE,
         builder: (context, state) => const OnboardingScreen(),
       ),
       GoRoute(
-        path: Routes.login,
+        path: LOGIN_SCREEN_ROUTE,
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
@@ -42,7 +42,7 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: Routes.signup,
+        path: SIGNUP_SCREEN_ROUTE,
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
@@ -51,11 +51,11 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: Routes.home,
+        path: HOME_SCREEN_ROUTE,
         builder: (context, state) => const HomeScreen(),
       ),
       GoRoute(
-        path: Routes.forgetPassword,
+        path: FORGET_PASSWORD_SCREEN_ROUTE,
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
@@ -64,7 +64,7 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: Routes.otpVerification,
+        path: OTP_VERIFICATION_SCREEN_ROUTE,
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
@@ -73,11 +73,16 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: Routes.newPassword,
-        builder: (context, state) => const NewPasswordScreen(),
+        path: NEW_PASSWORD_SCREEN_ROUTE,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (_) => AuthBloc(authRepository: AuthRepository()),
+            child: const NewPasswordScreen(),
+          );
+        },
       ),
       GoRoute(
-        path: Routes.passwordChange,
+        path: PASSWORD_CHANGE_SCREEN_ROUTE,
         builder: (context, state) => const ChangePasswordScreen(),
       ),
     ],

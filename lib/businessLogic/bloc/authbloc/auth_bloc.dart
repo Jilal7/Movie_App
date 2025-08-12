@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 
+import '../../../helper/constant/dimensions_resource.dart';
 import '../../../repository/auth_repository.dart';
 
 part 'auth_event.dart';
@@ -20,9 +21,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<GoogleSignInRequested>(_googleSignIn);
     on<ForgotPasswordRequested>(_onForgotPasswordRequested);
     on<OtpVerifyRequest>(_onOtpVerify);
+    on<TogglePasswordVisibilityEvent>(_onPasswordVisibility);
+    on<ToggleConfirmPasswordVisibilityEvent>(_onConfirmPasswordVisibility);
+    on<RememberMeEvent>(_onRememberMe);
+    on<HideSplashEvent>(_onSplahVisible);
   }
 
+  bool _isPasswordVisible = false;
+  bool _isConfirmPasswordVisible = false;
+  bool _isRememberMeChecked = false;
+
   Future<void> _appStarted(AppStarted event, Emitter<AuthState> emit) async {
+    emit(SplashState(showSplash: true));
+    await Future.delayed(Duration(seconds: DimensionsResources.INT_3));
     final user = authRepository.getCurrentUser();
     if (user != null) {
       emit(Authenticated(user));
@@ -40,7 +51,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         event.password,
       );
       if (user != null) {
-        emit(Authenticated(user!));
+        emit(Authenticated(user));
       } else {
         emit(AuthError(StringResources.STR_INVALID_CREDENTIAL));
       }
@@ -162,5 +173,43 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     } catch (e) {
       emit(AuthError(StringResources.STR_INVALID_OTP));
     }
+  }
+
+  Future<void> _onPasswordVisibility(
+    TogglePasswordVisibilityEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    _isPasswordVisible = event.isVisible;
+    emit(
+      PasswordVisibilityChanged(
+        isPasswordVisible: _isPasswordVisible,
+        isConfirmPasswordVisible: _isConfirmPasswordVisible,
+      ),
+    );
+  }
+
+  Future<void> _onConfirmPasswordVisibility(
+    ToggleConfirmPasswordVisibilityEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    _isConfirmPasswordVisible = event.isVisible;
+    emit(
+      PasswordVisibilityChanged(
+        isPasswordVisible: _isPasswordVisible,
+        isConfirmPasswordVisible: _isConfirmPasswordVisible,
+      ),
+    );
+  }
+
+  Future<void> _onRememberMe(
+    RememberMeEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    _isRememberMeChecked = event.isChecked;
+    emit(RememberMeChanged(isChecked: _isRememberMeChecked));
+  }
+
+  void _onSplahVisible(HideSplashEvent event, Emitter<AuthState> emit) {
+    emit(SplashState(showSplash: false));
   }
 }

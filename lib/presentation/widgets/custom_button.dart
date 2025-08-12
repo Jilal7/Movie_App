@@ -49,8 +49,8 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: minimumBtnWidth ?? DimensionsResources.D_343.w, // default width
-      height: minBtnHeight ?? DimensionsResources.D_50.h, // default height
+      width: minimumBtnWidth ?? DimensionsResources.D_343.w,
+      height: minBtnHeight ?? DimensionsResources.D_50.h,
       child: RawMaterialButton(
         onPressed: isLoading ? null : onClick,
         fillColor: color ?? ColorsResource.SECONDARY_COLOR,
@@ -78,7 +78,7 @@ class CustomButton extends StatelessWidget {
                   width: DimensionsResources.D_20.w,
                 ),
               ),
-              SizedBox(width: 6.w), // small gap
+              SizedBox(width: DimensionsResources.D_6.w),
             ],
             Flexible(
               child:
