@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +26,7 @@ class ChangePasswordScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
+                SizedBox(
                   width: DimensionsResources.D_79.w,
                   height: DimensionsResources.D_74.h,
                   child: Image.asset(
@@ -46,7 +45,7 @@ class ChangePasswordScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: DimensionsResources.D_20.h),
-                Container(
+                SizedBox(
                   width: DimensionsResources.D_343.w,
                   height: DimensionsResources.D_90.h,
                   child: Column(
@@ -65,7 +64,7 @@ class ChangePasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: DimensionsResources.D_40.h),
                 Center(
-                  child: Container(
+                  child: SizedBox(
                     width: DimensionsResources.D_120.w,
                     height: DimensionsResources.D_120.h,
                     child: Padding(
@@ -80,16 +79,10 @@ class ChangePasswordScreen extends StatelessWidget {
                 ),
                 SizedBox(height: DimensionsResources.D_40.h),
                 CustomButton(
-                  maximumBtnWith: DimensionsResources.D_343.w,
-                  minimumBtnWidth: DimensionsResources.D_343.w,
-                  maxBtnHeight: DimensionsResources.D_50.h,
-                  minBtnHeight: DimensionsResources.D_50.h,
                   onClick: () {
                     context.go(Routes.login);
                   },
-                  color: ColorsResource.SECONDARY_COLOR,
                   text: StringResources.STR_BACK_LOGIN,
-                  textColor: ColorsResource.PRIMARY_COLOR,
                 ),
               ],
             ),
@@ -97,6 +90,5 @@ class ChangePasswordScreen extends StatelessWidget {
         ],
       ),
     );
-    ;
   }
 }

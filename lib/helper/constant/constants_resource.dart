@@ -24,4 +24,8 @@ class ConstantResources {
   static const String OTP_SENT = 'OTP sent successfully to';
   static const String OTP_SENT_FAILED = 'Failed to send OTP';
   static const String APP_EMAIL = 'myflutterapp@gmail.com';
+  static const String ACCOUNT_CREATED = 'Account Created';
+  static const String USER = 'user';
+  static const String ERROR = 'error';
+  static const String INVALID_CREDENTIAL = "invalid-credential";
 }

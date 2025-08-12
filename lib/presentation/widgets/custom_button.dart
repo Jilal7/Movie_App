@@ -2,13 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
-
 import '../../helper/constant/dimensions_resource.dart';
 
 class CustomButton extends StatelessWidget {
   final String? text;
   final String? isIcon;
-  final Widget? leftIcon;
   final Function()? onClick;
   final double? borderRadius;
   final Color? color;
@@ -16,15 +14,15 @@ class CustomButton extends StatelessWidget {
   final TextStyle? fontStyle;
   final Color? borderColor;
   final double? fontSize;
-
   final FontWeight? fontWeight;
   final double? minimumBtnWidth;
-  final double? maximumBtnWith;
-  final double? maxBtnHeight;
+  final double? maximumBtnWidth;
   final double? minBtnHeight;
+  final double? maxBtnHeight;
   final String? fontFamily;
   final Function()? onclickCal;
   final Widget? textWidget;
+  final bool isLoading;
 
   const CustomButton({
     super.key,
@@ -32,9 +30,8 @@ class CustomButton extends StatelessWidget {
     this.text,
     required this.onClick,
     this.isIcon,
-    this.leftIcon,
     this.borderRadius,
-    this.color = Colors.transparent,
+    this.color,
     this.borderColor,
     this.fontStyle,
     this.textColor,
@@ -43,72 +40,78 @@ class CustomButton extends StatelessWidget {
     this.fontWeight,
     this.fontFamily,
     this.minimumBtnWidth,
-    this.maximumBtnWith,
+    this.maximumBtnWidth,
     this.fontSize,
     this.textWidget,
+    this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
-    return RawMaterialButton(
-      highlightElevation: DimensionsResources.D_5.sp,
-      constraints: BoxConstraints(
-        minHeight: minBtnHeight ?? DimensionsResources.D_50,
-        maxHeight: maxBtnHeight ?? size.height,
-        maxWidth: maximumBtnWith ?? size.width,
-        minWidth: minimumBtnWidth ?? DimensionsResources.D_343.w,
-      ),
-      onPressed: () => onClick?.call(),
-      fillColor: color ?? ColorsResource.SECONDARY_COLOR,
-      elevation: DimensionsResources.D_0.w,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(
-          borderRadius ?? DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
-        ),
-        side: BorderSide(
-          width: DimensionsResources.D_1.w,
-          color: borderColor ?? ColorsResource.SECONDARY_COLOR,
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SizedBox(
-            width:
-                isIcon == null
-                    ? DimensionsResources.D_0.sp
-                    : DimensionsResources.D_10.sp,
+    return SizedBox(
+      width: minimumBtnWidth ?? DimensionsResources.D_343.w, // default width
+      height: minBtnHeight ?? DimensionsResources.D_50.h, // default height
+      child: RawMaterialButton(
+        onPressed: isLoading ? null : onClick,
+        fillColor: color ?? ColorsResource.SECONDARY_COLOR,
+        elevation: DimensionsResources.D_0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
           ),
-          isIcon == null
-              ? const SizedBox()
-              : InkWell(
+          side: BorderSide(
+            width: DimensionsResources.D_1.w,
+            color: borderColor ?? ColorsResource.SECONDARY_COLOR,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            if (!isLoading && isIcon != null) ...[
+              InkWell(
                 onTap: onclickCal,
-                child: Padding(
-                  padding: EdgeInsets.all(DimensionsResources.D_5.sp),
-                  child: SvgPicture.asset(
-                    isIcon!,
-                    height: DimensionsResources.D_24.h,
-                    width: DimensionsResources.D_24.w,
+                child: SvgPicture.asset(
+                  isIcon!,
+                  height: DimensionsResources.D_20.h,
+                  width: DimensionsResources.D_20.w,
+                ),
+              ),
+              SizedBox(width: 6.w), // small gap
+            ],
+            Flexible(
+              child:
+                  textWidget ??
+                  Text(
+                    text ?? "",
+                    overflow: TextOverflow.ellipsis,
+                    style:
+                        fontStyle ??
+                        TextStyle(
+                          color: textColor ?? ColorsResource.PRIMARY_COLOR,
+                          fontSize:
+                              fontSize ??
+                              DimensionsResources.FONT_SIZE_MEDIUM.r,
+                          fontWeight: fontWeight ?? FontWeight.w600,
+                        ),
+                  ),
+            ),
+            if (isLoading) ...[
+              SizedBox(width: DimensionsResources.D_8.w),
+              SizedBox(
+                width: DimensionsResources.D_20.w,
+                height: DimensionsResources.D_20.h,
+                child: CircularProgressIndicator(
+                  strokeWidth: DimensionsResources.D_2,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    textColor ?? ColorsResource.PRIMARY_COLOR,
                   ),
                 ),
               ),
-          if (leftIcon != null) leftIcon!,
-          SizedBox(width: DimensionsResources.D_5.w),
-          textWidget ??
-              Text(
-                text.toString(),
-                style:
-                    fontStyle ??
-                    TextStyle(
-                      color: textColor ?? ColorsResource.PRIMARY_COLOR,
-                      fontSize:
-                          fontSize ?? DimensionsResources.FONT_SIZE_MEDIUM.r,
-                      fontWeight: fontWeight ?? FontWeight.w600,
-                    ),
-              ),
-        ],
+            ],
+          ],
+        ),
       ),
     );
   }

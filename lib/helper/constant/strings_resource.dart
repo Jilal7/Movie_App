@@ -27,7 +27,7 @@ class StringResources {
   static final String STR_NOT_RECIEVED_CODE = ' Didn’t Received Code?\t';
   static final String STR_TITLE_NEW_PASSWORD = 'Create New Password';
   static final String STR_NEW_PASSWORD_DESCRIPTION =
-      'Your new password must be\nunique from those previously\n used.';
+      'Your new password must be\nunique from those previously\nused.';
   static final String STR_RESET_PASSWORD = 'Reset Password';
   static final String STR_TITLE_PASSWORD_CHANGED = 'Password Changed';
   static final String STR_PASSWORD_DESCRIPTION =
@@ -40,12 +40,18 @@ class StringResources {
   static final String STR_HOME_SCREEN = 'Home Screen';
   static final String STR_FONTS = 'Poppins';
   static String STR_HINT_TEXT_Email = 'ali@gmail.com';
+  static String STR_INVALID_CREDENTIAL = 'Invalid email or password';
 
+  static const String STR_USER_NOT_FOUND_MSG =
+      "No account found with this email.";
+  static const String STR_WRONG_PASSWORD_MSG =
+      "Incorrect password. Please try again.";
   static const String STR_EMAIL_ALREADY_IN_USE_MSG =
       'This email is already in use.';
   static const String STR_INVALID_EMAIL_MSG = 'The email address is not valid.';
   static const String STR_WEAK_PASSWORD_MSG =
       'Password is too weak. Please use a stronger one.';
+  static const String STR_INVALID_CREDENTIAL_MSG = "Invalid credentials";
   static const String STR_OPERATION_NOT_ALLOWED_MSG =
       'Email/password accounts are not enabled.';
   static const String STR_NETWORK_ERROR_MSG =
@@ -53,7 +59,13 @@ class StringResources {
   static const String STR_CREATION_ERROR_MSG = 'User creation failed';
   static const String STR_LOGIN_ERROR_MSG = 'Login  failed';
   static const String STR_INCORRECT_EMAIL = 'Incorrect email';
-  static const String STR_INCORRECT_PASSWORD = 'Incorrect email';
+  static const String STR_INCORRECT_PASSWORD = 'Incorrect Password';
+  static const String STR_OTP_SENT = 'OTP sent in your Email';
   static const String STR_GOOGLE_SIGNIN_FAILED = 'Google Sign-In failed';
   static const String STR_SEND_OTP_FAILED = 'Otp send failed this email';
+  static const String STR_INVALID_OTP = 'Invalid OTP';
+  static const String STR_LOGIN_SUCCESS = 'Login Successfully!';
+  static const String STR_ENTER_ALL_DIGIT = 'Please enter all 4 digits';
+  static const String STR_PASSWORD_NOT_MATCH = 'Passwords do not match';
+  static const String STR_WAITING = 'Waiting...';
 }

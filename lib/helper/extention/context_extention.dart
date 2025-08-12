@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:task11/helper/constant/colors_resource.dart';
+import 'package:task11/helper/constant/dimensions_resource.dart';
 
 extension ContextExtensions on BuildContext {
-  void showSnackBar(String message, {Duration duration = const Duration(seconds: 3)}) {
-    ScaffoldMessenger.of(this).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: duration,
-      ),
-    );
+  void showSnackBar(
+    String message, {
+    Duration duration = const Duration(seconds: 3),
+  }) {
+    ScaffoldMessenger.of(
+      this,
+    ).showSnackBar(SnackBar(content: Text(message), duration: duration));
   }
 
   void showErrorSnackBar(String message) {
     ScaffoldMessenger.of(this).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.red,
-        duration: const Duration(seconds: 3),
+        backgroundColor: ColorsResource.RED_COLOR,
+        duration: const Duration(seconds: DimensionsResources.INT_2),
       ),
     );
   }
@@ -24,8 +26,8 @@ extension ContextExtensions on BuildContext {
     ScaffoldMessenger.of(this).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.green,
-        duration: const Duration(seconds: 3),
+        backgroundColor: ColorsResource.RED_GREEN,
+        duration: const Duration(seconds: DimensionsResources.INT_2),
       ),
     );
   }

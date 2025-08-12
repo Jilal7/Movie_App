@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,7 +10,6 @@ import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/helper/extention/context_extention.dart';
 import 'package:task11/helper/util/validator_utils.dart';
 import 'package:task11/presentation/router/routes.dart';
-import 'package:task11/presentation/screens/authScreen/signup_screen.dart';
 import 'package:task11/presentation/widgets/custom_textfield.dart';
 
 import '../../../businessLogic/bloc/authbloc/auth_bloc.dart';
@@ -26,11 +24,10 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  @override
   bool _obscurePassword = true;
   bool _isChecked = false;
-  TextEditingController _emailController = TextEditingController();
-  TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   void _onLoginUpPressed() async {
@@ -48,284 +45,271 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorsResource.PRIMARY_COLOR,
-      body: BlocListener<AuthBloc, AuthState>(
+      body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state is AuthLoading) {
-            DialogUtils.showLoadingDialog(context);
-          } else if (state is Authenticated) {
-            Navigator.of(context).pop();
-            context.go(Routes.home);
+          if (state is Authenticated) {
+            context.showSuccessSnackBar(StringResources.STR_LOGIN_SUCCESS);
+            context.push(Routes.home);
           } else if (state is AuthError) {
-            Navigator.of(context).pop();
             context.showErrorSnackBar(state.error);
           }
         },
-        child: Stack(
-          children: <Widget>[
-            Padding(
-              padding: EdgeInsets.only(
-                top: DimensionsResources.D_56.sp,
-                left: DimensionsResources.D_16.sp,
-                right: DimensionsResources.D_16.sp,
-              ),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: DimensionsResources.D_79.w,
-                      height: DimensionsResources.D_74.h,
-                      child: Image.asset(
-                        ImageResource.IMAGE_LOGO,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    Center(
-                      child: Text(
-                        StringResources.STR_LOGIN,
-                        style: TextStyle(
-                          fontSize:
-                              DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-                          color: ColorsResource.WHITE_COLOR,
-                          fontWeight: FontWeight.w600,
+        builder: (context, state) {
+          return Stack(
+            children: <Widget>[
+              Padding(
+                padding: EdgeInsets.only(
+                  top: DimensionsResources.D_56.sp,
+                  left: DimensionsResources.D_16.sp,
+                  right: DimensionsResources.D_16.sp,
+                ),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: DimensionsResources.D_79.w,
+                        height: DimensionsResources.D_74.h,
+                        child: Image.asset(
+                          ImageResource.IMAGE_LOGO,
+                          fit: BoxFit.cover,
                         ),
                       ),
-                    ),
-                    SizedBox(height: DimensionsResources.D_20.sp),
-                    SizedBox(
-                      width: DimensionsResources.D_343.w,
-                      height: DimensionsResources.D_60.h,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            StringResources.STR_LOGIN_DESCRIBTION,
-                            style: TextStyle(
-                              fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
-                              color: ColorsResource.WHITE_COLOR,
-                              fontWeight: FontWeight.w600,
-                            ),
+                      Center(
+                        child: Text(
+                          StringResources.STR_LOGIN,
+                          style: TextStyle(
+                            fontSize:
+                                DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+                            color: ColorsResource.WHITE_COLOR,
+                            fontWeight: FontWeight.w600,
                           ),
-                        ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: DimensionsResources.D_36.h),
-                    Form(
-                      key: _formKey,
-                      child: Column(
-                        children: [
-                          CustomTextField(
-                            hintText: StringResources.STR_NAME,
-                            controller: _emailController,
-                            prefixIconPath: ImageResource.ICON_EMAIL,
-                            validator: Validator.validateEmail,
-                          ),
-                          SizedBox(height: DimensionsResources.D_16.h),
-                          CustomTextField(
-                            hintText: StringResources.STR_PASSWORD,
-                            controller: _passwordController,
-                            prefixIconPath: ImageResource.ICON_LOCK,
-
-                            isPassword: true,
-                            validator: Validator.validatePassword,
-                            obscureText: _obscurePassword,
-                            toggleVisibility: () {
-                              setState(() {
-                                _obscurePassword = !_obscurePassword;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Row(
+                      SizedBox(height: DimensionsResources.D_20.sp),
+                      SizedBox(
+                        width: DimensionsResources.D_343.w,
+                        height: DimensionsResources.D_60.h,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Checkbox(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  DimensionsResources.D_6.r,
-                                ),
-                              ),
-                              value: _isChecked,
-                              onChanged: (bool? newValue) {
-                                setState(() {
-                                  _isChecked = newValue ?? false;
-                                });
-                              },
-                              side: const BorderSide(color: Colors.white),
-                              checkColor: ColorsResource.SECONDARY_COLOR,
-                              activeColor: Colors.white,
-                              materialTapTargetSize:
-                                  MaterialTapTargetSize.shrinkWrap,
-                              // tighter fit
-                              visualDensity:
-                                  VisualDensity.compact, // smaller size
-                            ),
-                            SizedBox(width: DimensionsResources.D_6.w),
                             Text(
-                              StringResources.STR_REMEMBER_ME,
+                              StringResources.STR_LOGIN_DESCRIBTION,
                               style: TextStyle(
-                                fontSize:
-                                    DimensionsResources
-                                        .FONT_SIZE_1X_EXTRA_SMALL,
+                                fontSize: DimensionsResources.FONT_SIZE_MEDIUM,
                                 color: ColorsResource.WHITE_COLOR,
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
                         ),
-                        TextButton(
-                          onPressed: () {
-                            context.go(Routes.forgetPassword);
-                          },
-                          style: TextButton.styleFrom(
-                            padding: EdgeInsets.zero, // remove extra space
-                            minimumSize: Size(0, 0), // compact
-                          ),
-                          child: Text(
-                            StringResources.STR_FORGET_PASSWORD,
-                            style: TextStyle(
-                              fontSize:
-                                  DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
-                              color: ColorsResource.SECONDARY_COLOR,
-                              fontWeight: FontWeight.w500,
+                      ),
+                      SizedBox(height: DimensionsResources.D_36.h),
+                      Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            CustomTextField(
+                              hintText: StringResources.STR_NAME,
+                              controller: _emailController,
+                              prefixIconPath: ImageResource.ICON_EMAIL,
+                              validator: Validator.validateEmail,
                             ),
-                          ),
-                        ),
-                      ],
-                    ),
+                            SizedBox(height: DimensionsResources.D_16.h),
+                            CustomTextField(
+                              hintText: StringResources.STR_PASSWORD,
+                              controller: _passwordController,
+                              prefixIconPath: ImageResource.ICON_LOCK,
 
-                    SizedBox(height: DimensionsResources.D_16.h),
-                    CustomButton(
-                      maximumBtnWith: DimensionsResources.D_343.w,
-                      minimumBtnWidth: DimensionsResources.D_343.w,
-                      maxBtnHeight: DimensionsResources.D_50.h,
-                      minBtnHeight: DimensionsResources.D_50.h,
-                      onClick: () {
-                        _onLoginUpPressed();
-                      },
-                      color: ColorsResource.SECONDARY_COLOR,
-                      text: StringResources.STR_LOG_IN,
-                      textColor: ColorsResource.PRIMARY_COLOR,
-                    ),
-                    SizedBox(height: DimensionsResources.D_16.h),
-                    Row(
-                      children: [
-                        Expanded(child: Divider(color: ColorsResource.GREY)),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: DimensionsResources.D_16.sp,
+                              isPassword: true,
+                              validator: Validator.validatePassword,
+                              obscureText: _obscurePassword,
+                              toggleVisibility: () {
+                                setState(() {
+                                  _obscurePassword = !_obscurePassword;
+                                });
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              Checkbox(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    DimensionsResources.D_6.r,
+                                  ),
+                                ),
+                                value: _isChecked,
+                                onChanged: (bool? newValue) {
+                                  setState(() {
+                                    _isChecked = newValue ?? false;
+                                  });
+                                },
+                                side: const BorderSide(color: Colors.white),
+                                checkColor: ColorsResource.SECONDARY_COLOR,
+                                activeColor: Colors.white,
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                // tighter fit
+                                visualDensity:
+                                    VisualDensity.compact, // smaller size
+                              ),
+                              SizedBox(width: DimensionsResources.D_6.w),
+                              Text(
+                                StringResources.STR_REMEMBER_ME,
+                                style: TextStyle(
+                                  fontSize:
+                                      DimensionsResources
+                                          .FONT_SIZE_1X_EXTRA_SMALL,
+                                  color: ColorsResource.WHITE_COLOR,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ],
                           ),
-                          child: Text(
-                            StringResources.STR_OR,
-                            style: TextStyle(
-                              fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                              color: ColorsResource.WHITE_COLOR,
-                              fontWeight: FontWeight.w400,
+                          TextButton(
+                            onPressed: () {
+                              context.push(Routes.forgetPassword);
+                            },
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                              minimumSize: Size(
+                                DimensionsResources.D_0,
+                                DimensionsResources.D_0,
+                              ),
+                            ),
+                            child: Text(
+                              StringResources.STR_FORGET_PASSWORD,
+                              style: TextStyle(
+                                fontSize:
+                                    DimensionsResources
+                                        .FONT_SIZE_1X_EXTRA_SMALL,
+                                color: ColorsResource.SECONDARY_COLOR,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
-                        ),
-                        Expanded(child: Divider(color: ColorsResource.GREY)),
-                      ],
-                    ),
-                    SizedBox(height: DimensionsResources.D_16.h),
-                    CustomButton(
-                      minimumBtnWidth: DimensionsResources.D_343.w,
-                      minBtnHeight: DimensionsResources.D_40.h,
-                      onClick: () {
-                        BlocProvider.of<AuthBloc>(
-                          context,
-                        ).add(GoogleSignInRequested());
-                      },
-                      color: ColorsResource.WHITE_COLOR,
-                      text: StringResources.STR_GOOGLE,
-                      textColor: ColorsResource.PRIMARY_COLOR,
-                      borderColor: ColorsResource.DARK_GREY,
-                      fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w400,
-                      isIcon: ImageResource.ICON_GOOGLE,
-                    ),
-                    SizedBox(height: DimensionsResources.D_16.h),
-                    CustomButton(
-                      minimumBtnWidth: DimensionsResources.D_343.w,
-                      minBtnHeight: DimensionsResources.D_40.h,
-                      onClick: () {},
-                      color: ColorsResource.WHITE_COLOR,
-                      text: StringResources.STR_FACEBO0K,
-                      textColor: ColorsResource.PRIMARY_COLOR,
-                      borderColor: ColorsResource.DARK_GREY,
-                      fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w400,
-                      isIcon: ImageResource.ICON_FACEBOOK,
-                    ),
-                    SizedBox(height: DimensionsResources.D_16.h),
-                    CustomButton(
-                      minimumBtnWidth: DimensionsResources.D_343.w,
-                      minBtnHeight: DimensionsResources.D_40.h,
-                      onClick: () {},
-                      color: ColorsResource.WHITE_COLOR,
-                      text: StringResources.STR_APPLE,
-                      textColor: ColorsResource.PRIMARY_COLOR,
-                      borderColor: ColorsResource.DARK_GREY,
-                      fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                      fontWeight: FontWeight.w400,
-                      isIcon: ImageResource.ICON_APPLE,
-                    ),
-                    SizedBox(height: DimensionsResources.D_10.sp),
-                    Center(
-                      child: Padding(
-                        padding: EdgeInsets.only(bottom: 16.h),
-                        child: GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => SignupScreen()),
-                            );
-                          },
-                          child: RichText(
-                            text: TextSpan(
-                              text: StringResources.STR_DONT_HAVE_ACCOUNT,
+                        ],
+                      ),
+
+                      SizedBox(height: DimensionsResources.D_16.h),
+                      CustomButton(
+                        onClick: () {
+                          _onLoginUpPressed();
+                        },
+                        text:
+                            (state is AuthLoading)
+                                ? StringResources.STR_WAITING
+                                : StringResources.STR_LOG_IN,
+                        isLoading: (state is AuthLoading),
+                      ),
+                      SizedBox(height: DimensionsResources.D_16.h),
+                      Row(
+                        children: [
+                          Expanded(child: Divider(color: ColorsResource.GREY)),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: DimensionsResources.D_16.sp,
+                            ),
+                            child: Text(
+                              StringResources.STR_OR,
                               style: TextStyle(
                                 fontSize: DimensionsResources.FONT_SIZE_SMALL,
                                 color: ColorsResource.WHITE_COLOR,
-                                fontWeight: FontWeight.w500,
+                                fontWeight: FontWeight.w400,
                               ),
-                              children: [
-                                TextSpan(
-                                  text: StringResources.STR_SIGN_UP,
-                                  style: TextStyle(
-                                    fontSize:
-                                        DimensionsResources.FONT_SIZE_SMALL,
-                                    color: ColorsResource.SECONDARY_COLOR,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                  recognizer:
-                                      TapGestureRecognizer()
-                                        ..onTap = () {
-                                          context.go(Routes.signup);
-                                        },
-                                ),
-                              ],
                             ),
+                          ),
+                          Expanded(child: Divider(color: ColorsResource.GREY)),
+                        ],
+                      ),
+                      SizedBox(height: DimensionsResources.D_16.h),
+                      CustomButton(
+                        minimumBtnWidth: DimensionsResources.D_343.w,
+                        minBtnHeight: DimensionsResources.D_40.h,
+                        onClick: () {
+                          BlocProvider.of<AuthBloc>(
+                            context,
+                          ).add(GoogleSignInRequested());
+                        },
+                        color: ColorsResource.WHITE_COLOR,
+                        text: StringResources.STR_GOOGLE,
+                        borderColor: ColorsResource.DARK_GREY,
+                        fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w400,
+                        isIcon: ImageResource.ICON_GOOGLE,
+                      ),
+                      SizedBox(height: DimensionsResources.D_16.h),
+                      CustomButton(
+                        minimumBtnWidth: DimensionsResources.D_343.w,
+                        minBtnHeight: DimensionsResources.D_40.h,
+                        onClick: () {},
+                        color: ColorsResource.WHITE_COLOR,
+                        text: StringResources.STR_FACEBO0K,
+                        borderColor: ColorsResource.DARK_GREY,
+                        fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w400,
+                        isIcon: ImageResource.ICON_FACEBOOK,
+                      ),
+                      SizedBox(height: DimensionsResources.D_16.h),
+                      CustomButton(
+                        minimumBtnWidth: DimensionsResources.D_343.w,
+                        minBtnHeight: DimensionsResources.D_40.h,
+                        onClick: () {},
+                        color: ColorsResource.WHITE_COLOR,
+                        text: StringResources.STR_APPLE,
+                        borderColor: ColorsResource.DARK_GREY,
+                        fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                        fontWeight: FontWeight.w400,
+                        isIcon: ImageResource.ICON_APPLE,
+                      ),
+                      SizedBox(height: DimensionsResources.D_16.sp),
+                      Center(
+                        child: RichText(
+                          text: TextSpan(
+                            text: StringResources.STR_DONT_HAVE_ACCOUNT,
+                            style: TextStyle(
+                              fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                              color: ColorsResource.WHITE_COLOR,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: StringResources.STR_SIGN_UP,
+                                style: TextStyle(
+                                  fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                                  color: ColorsResource.SECONDARY_COLOR,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                recognizer:
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        context.push(Routes.signup);
+                                      },
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -27,4 +27,10 @@ class ForgotPasswordRequested extends AuthEvent {
   ForgotPasswordRequested(this.email);
 }
 
+class OtpVerifyRequest extends AuthEvent {
+  final String otpCode;
+
+  OtpVerifyRequest(this.otpCode);
+}
+
 class GoogleSignInRequested extends AuthEvent {}

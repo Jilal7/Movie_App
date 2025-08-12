@@ -47,7 +47,7 @@ class OnboardingScreen extends StatelessWidget {
                   child: Text(
                     StringResources.STR_WATCH_MOVIES,
                     style: TextStyle(
-                      fontSize: DimensionsResources.FONT_SIZE_MEDIUM.r,
+                      fontSize: DimensionsResources.FONT_SIZE_MEDIUM.sp,
                       color: ColorsResource.WHITE_COLOR,
                       fontWeight: FontWeight.w600,
                     ),
@@ -59,19 +59,18 @@ class OnboardingScreen extends StatelessWidget {
 
                 CustomButton(
                   onClick: () {
-                    context.go(Routes.login);
+                    context.push(Routes.login);
                   },
-                  color: ColorsResource.SECONDARY_COLOR,
                   text: StringResources.STR_LOG_IN,
-                  textColor: ColorsResource.PRIMARY_COLOR,
                 ),
 
                 SizedBox(height: DimensionsResources.D_16.h),
 
                 CustomButton(
                   onClick: () {
-                    context.go(Routes.signup);
+                    context.push(Routes.signup);
                   },
+                  color: ColorsResource.TRANSPARENT_COLOR,
                   text: StringResources.STR_SIGN_UP,
                   textColor: ColorsResource.WHITE_COLOR,
                 ),
@@ -80,7 +79,7 @@ class OnboardingScreen extends StatelessWidget {
                 Text(
                   StringResources.STR_CONTINUE_AS_GUEST,
                   style: TextStyle(
-                    fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                    fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
                     color: ColorsResource.WHITE_COLOR,
                     fontWeight: FontWeight.w500,
                   ),

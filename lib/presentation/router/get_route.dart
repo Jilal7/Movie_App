@@ -65,7 +65,12 @@ class AppRouter {
       ),
       GoRoute(
         path: Routes.otpVerification,
-        builder: (context, state) => const OtpVerificationScreen(),
+        builder: (context, state) {
+          return BlocProvider(
+            create: (_) => AuthBloc(authRepository: AuthRepository()),
+            child: const OtpVerificationScreen(),
+          );
+        },
       ),
       GoRoute(
         path: Routes.newPassword,

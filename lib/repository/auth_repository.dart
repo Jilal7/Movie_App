@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
+import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/helper/util/app_utils.dart';
 
 class AuthRepository {
@@ -13,33 +14,47 @@ class AuthRepository {
   Stream<User?> get userChanges => _auth.authStateChanges();
 
   Future<User?> signUp(String name, String email, String password) async {
-    final result = await _auth.createUserWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    User? user = result.user;
+    try {
+      final result = await _auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      User? user = result.user;
 
-    if (user != null) {
-      await user.updateDisplayName(name);
-      await user.reload();
-      await _fireStore.collection("Users").doc(user.uid).set({
-        "uid": user.uid,
-        "name": name,
-        "email": email,
-        "password": password,
-      });
-      print("user add successfully");
-      return _auth.currentUser;
+      if (user != null) {
+        await user.updateDisplayName(name);
+        await user.reload();
+
+        await _fireStore.collection("Users").doc(user.uid).set({
+          "uid": user.uid,
+          "name": name,
+          "email": email,
+          "createdAt": FieldValue.serverTimestamp(),
+        });
+
+        AppUtils.printMessage(ConstantResources.ACCOUNT_CREATED);
+        return user;
+      }
+      return null;
+    } on FirebaseAuthException catch (e) {
+      AppUtils.printMessage("${ConstantResources.ERROR}: ${e.message}");
+      return null;
+    } catch (e) {
+      AppUtils.printMessage("${ConstantResources.ERROR}: $e");
+      return null;
     }
-    return null;
   }
 
   Future<User?> signIn(String email, String password) async {
-    final result = await _auth.signInWithEmailAndPassword(
-      email: email,
-      password: password,
-    );
-    return result.user;
+    try {
+      final result = await _auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return result.user;
+    } on FirebaseAuthException catch (e) {
+      throw e;
+    }
   }
 
   Future<User?> signInWithGoogle() async {
@@ -78,12 +93,12 @@ class AuthRepository {
     }
   }
 
-  Future<void> verifyOtp(String enteredOtp) async {
+  Future<bool> verifyOtp(String enteredOtp) async {
     bool isVerified = await EmailOTP.verifyOTP(otp: enteredOtp);
     if (isVerified) {
-      AppUtils.printMessage("verified");
+      return true;
     } else {
-      print("Invalid OTP");
+      return false;
     }
   }
 

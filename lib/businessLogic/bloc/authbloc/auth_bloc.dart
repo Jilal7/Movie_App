@@ -13,12 +13,13 @@ part 'auth_state.dart';
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository authRepository;
 
-  AuthBloc({required this.authRepository}) : super(AuthLoading()) {
+  AuthBloc({required this.authRepository}) : super(AuthInitial()) {
     on<AppStarted>(_appStarted);
     on<SignUpRequest>(_signUp);
     on<SignInRequest>(_logIn);
     on<GoogleSignInRequested>(_googleSignIn);
     on<ForgotPasswordRequested>(_onForgotPasswordRequested);
+    on<OtpVerifyRequest>(_onOtpVerify);
   }
 
   Future<void> _appStarted(AppStarted event, Emitter<AuthState> emit) async {
@@ -38,7 +39,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         event.email,
         event.password,
       );
-      emit(Authenticated(user!));
+      if (user != null) {
+        emit(Authenticated(user!));
+      } else {
+        emit(AuthError(StringResources.STR_INVALID_CREDENTIAL));
+      }
     } on FirebaseAuthException catch (e) {
       String errorMessage;
       switch (e.code) {
@@ -69,24 +74,28 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(AuthLoading());
     try {
       final user = await authRepository.signIn(event.email, event.password);
-      emit(Authenticated(user!));
+      if (user != null) {
+        emit(Authenticated(user));
+      } else {
+        emit(AuthError(StringResources.STR_LOGIN_ERROR_MSG));
+      }
     } on FirebaseAuthException catch (e) {
       String errorMessage;
       switch (e.code) {
-        case ConstantResources.EMAIL_ALREADY_IN_USE:
-          errorMessage = StringResources.STR_EMAIL_ALREADY_IN_USE_MSG;
+        case ConstantResources.USER_NOT_FOUND:
+          errorMessage = StringResources.STR_USER_NOT_FOUND_MSG;
+          break;
+        case ConstantResources.WRONG_PASSWORD:
+          errorMessage = StringResources.STR_WRONG_PASSWORD_MSG;
           break;
         case ConstantResources.INVALID_EMAIL:
           errorMessage = StringResources.STR_INVALID_EMAIL_MSG;
           break;
-        case ConstantResources.WEAK_PASSWORD:
-          errorMessage = StringResources.STR_WEAK_PASSWORD_MSG;
-          break;
-        case ConstantResources.OPERATION_NOT_ALLOWED:
-          errorMessage = StringResources.STR_OPERATION_NOT_ALLOWED_MSG;
-          break;
         case ConstantResources.NETWORK_ERROR:
           errorMessage = StringResources.STR_NETWORK_ERROR_MSG;
+          break;
+        case ConstantResources.INVALID_CREDENTIAL:
+          errorMessage = StringResources.STR_INVALID_CREDENTIAL_MSG;
           break;
         default:
           errorMessage = StringResources.STR_LOGIN_ERROR_MSG;
@@ -103,9 +112,25 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(AuthLoading());
     try {
       final user = await authRepository.signInWithGoogle();
-      emit(Authenticated(user!));
+      if (user != null) {
+        emit(Authenticated(user));
+      } else {
+        emit(AuthError(StringResources.STR_GOOGLE_SIGNIN_FAILED));
+      }
     } on FirebaseAuthException catch (e) {
-      emit(AuthError(StringResources.STR_GOOGLE_SIGNIN_FAILED));
+      String errorMessage;
+      switch (e.code) {
+        case ConstantResources.NETWORK_ERROR:
+          errorMessage = StringResources.STR_NETWORK_ERROR_MSG;
+          break;
+        case ConstantResources.INVALID_CREDENTIAL:
+          errorMessage = StringResources.STR_INVALID_CREDENTIAL_MSG;
+          break;
+        default:
+          errorMessage = StringResources.STR_GOOGLE_SIGNIN_FAILED;
+          break;
+      }
+      emit(AuthError(errorMessage));
     }
   }
 
@@ -119,6 +144,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(ForgotPasswordSuccess());
     } catch (e) {
       emit(AuthError(StringResources.STR_SEND_OTP_FAILED));
+    }
+  }
+
+  Future<void> _onOtpVerify(
+    OtpVerifyRequest event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+    try {
+      bool result = await authRepository.verifyOtp(event.otpCode);
+      if (result) {
+        emit((OtpVerifySuccess()));
+      } else {
+        emit(AuthError(StringResources.STR_INVALID_OTP));
+      }
+    } catch (e) {
+      emit(AuthError(StringResources.STR_INVALID_OTP));
     }
   }
 }

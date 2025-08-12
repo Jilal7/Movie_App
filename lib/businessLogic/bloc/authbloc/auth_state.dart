@@ -16,6 +16,8 @@ class Unauthenticated extends AuthState {}
 
 class ForgotPasswordSuccess extends AuthState {}
 
+class OtpVerifySuccess extends AuthState {}
+
 class AuthError extends AuthState {
   final String error;
 
