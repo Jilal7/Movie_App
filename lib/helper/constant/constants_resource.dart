@@ -1,0 +1,31 @@
+class ConstantResources {
+  static const String EMAIL_ALREADY_IN_USE = 'email-already-in-use';
+  static const String INVALID_EMAIL = 'invalid-email';
+  static const String WEAK_PASSWORD = 'weak-password';
+  static const String OPERATION_NOT_ALLOWED = 'operation-not-allowed';
+  static const String NETWORK_ERROR = 'network-request-failed';
+  static const String UNKNOWN_ERROR = 'unknown';
+  static const String WRONG_PASSWORD = 'wrong-password';
+  static const String USER_NOT_FOUND = 'user-not-found';
+  static const String NAME_REQUIRED = 'Name is required';
+  static const String EMAIL_REQUIRED = 'Email is required';
+  static const String ENTER_VALID_EMAIL = 'Enter a valid email';
+  static const String PASSWORD_REQUIRED = 'Password is required';
+  static const String PASSWORD_MUST_EIGHT_CHARACTERS =
+      'Password must be at least 8 characters';
+  static const String PASSWORD_MUST_ONE_UPPERCASE_LETTER =
+      'Must contain at least 1 uppercase letter';
+  static const String PASSWORD_MUST_ONE_LOWERCASE_LETTER =
+      'Must contain at least 1 lowercase letter';
+  static const String PASSWORD_MUST_ONE_NUMBER =
+      'Must contain at least 1 number';
+  static const String PASSWORD_MUST_ONE_SPECIAL_CHARACTER =
+      'Must contain at least 1 special character';
+  static const String OTP_SENT = 'OTP sent successfully to';
+  static const String OTP_SENT_FAILED = 'Failed to send OTP';
+  static const String APP_EMAIL = 'myflutterapp@gmail.com';
+  static const String ACCOUNT_CREATED = 'Account Created';
+  static const String USER = 'user';
+  static const String ERROR = 'error';
+  static const String INVALID_CREDENTIAL = "invalid-credential";
+}
