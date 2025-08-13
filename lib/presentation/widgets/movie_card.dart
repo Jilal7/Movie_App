@@ -10,9 +10,10 @@ class MovieCard extends StatelessWidget {
   final MovieModel movie;
   final double width;
   final double height;
-   const MovieCard({Key? key, required this.movie,
-     this.width=DimensionsResources.D_130,
-     this.height=DimensionsResources.D_130,
+
+  const MovieCard({Key? key, required this.movie,
+    this.width = DimensionsResources.D_130,
+    this.height = DimensionsResources.D_130,
   }) : super(key: key);
 
   @override
@@ -24,16 +25,16 @@ class MovieCard extends StatelessWidget {
         children: [
           Text(
             movie.title,
-            style:  TextStyle(
+            style: TextStyle(
                 fontFamily: AppFontFamily.FontFamily_Poppins,
                 color: ColorsResource.White_Color,
                 fontSize: DimensionsResources.FONT_SIZE_SMALL,
-              fontWeight: FontWeight.w500
+                fontWeight: FontWeight.w500
             ),
-            maxLines: 1,
+            maxLines:DimensionsResources.,
             overflow: TextOverflow.ellipsis,
           ),
-           SizedBox(height: DimensionsResources.D_6.sp),
+          SizedBox(height: DimensionsResources.D_6.sp),
           ClipRRect(
             borderRadius: BorderRadius.circular(DimensionsResources.D_8.sp),
             child: Image.asset(

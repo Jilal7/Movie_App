@@ -31,7 +31,6 @@ class _MovieCarouselState extends State<MovieCarousel> {
               final movie = movies[index];
               return Stack(
                 children: [
-                  // Background image
                   SizedBox(
                     width: DimensionsResources.D_375.w,
                     height: DimensionsResources.D_472.h,
@@ -50,8 +49,8 @@ class _MovieCarouselState extends State<MovieCarousel> {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                            ColorsResource.Transparent_Color,
-                            ColorsResource.blackTransparent,
+                          ColorsResource.Transparent_Color,
+                          ColorsResource.blackTransparent,
                         ],
                         stops: [0.1, 0.7],
                       ),
@@ -80,7 +79,6 @@ class _MovieCarouselState extends State<MovieCarousel> {
                     ),
                   ),
 
-                  // Title and overview
                   Positioned(
                     top: DimensionsResources.D_209.sp,
                     left: DimensionsResources.D_0.sp,
@@ -93,13 +91,14 @@ class _MovieCarouselState extends State<MovieCarousel> {
                           style: TextStyle(
                             fontFamily: AppFontFamily.FontFamily_Poppins,
                             color: ColorsResource.White_Color,
-                            fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+                            fontSize: DimensionsResources
+                                .FONT_SIZE_2X_EXTRA_MEDIUM,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         SizedBox(height: DimensionsResources.D_40.h),
                         Padding(
-                          padding:  EdgeInsets.all(DimensionsResources.D_16.sp),
+                          padding: EdgeInsets.all(DimensionsResources.D_16.sp),
                           child: Container(
                             width: DimensionsResources.D_360.w,
                             height: DimensionsResources.D_60.h,
@@ -123,12 +122,10 @@ class _MovieCarouselState extends State<MovieCarousel> {
                       ],
                     ),
                   ),
-
-                  // Dots at bottom center
                   Positioned(
                     bottom: DimensionsResources.D_12.sp,
                     left: DimensionsResources.D_0.sp,
-                    right:DimensionsResources.D_0.sp,
+                    right: DimensionsResources.D_0.sp,
                     child: Center(
                       child: AnimatedSmoothIndicator(
                         activeIndex: activeIndex,
@@ -148,7 +145,8 @@ class _MovieCarouselState extends State<MovieCarousel> {
             options: CarouselOptions(
               height: DimensionsResources.D_472.h,
               autoPlay: true,
-              autoPlayInterval: const Duration(seconds: DimensionsResources.INT_3),
+              autoPlayInterval: const Duration(
+                  seconds: DimensionsResources.INT_3),
               viewportFraction: DimensionsResources.D_1,
               onPageChanged: (index, reason) {
                 setState(() => activeIndex = index);
@@ -156,7 +154,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
             ),
           );
         } else if (state is HomeLoading) {
-          return  SizedBox(
+          return SizedBox(
             height: DimensionsResources.D_472.h,
             child: Center(child: CircularProgressIndicator()),
           );

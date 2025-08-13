@@ -31,11 +31,10 @@ class _AppBottomBar extends State<AppBottomBar> {
 
   @override
   Widget build(BuildContext context) {
-
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        // Bottom Bar Background with Navigation
+
         Container(
           width: DimensionsResources.D_343.w,
           height: DimensionsResources.D_52.h,
@@ -53,7 +52,7 @@ class _AppBottomBar extends State<AppBottomBar> {
               onTap: (index) => setState(() => _selectedIndex = index),
               elevation: DimensionsResources.D_0,
               selectedFontSize: DimensionsResources.D_0,
-              unselectedFontSize:DimensionsResources.D_0,
+              unselectedFontSize: DimensionsResources.D_0,
               showSelectedLabels: false,
               showUnselectedLabels: false,
               items: List.generate(4, (index) {
@@ -73,17 +72,16 @@ class _AppBottomBar extends State<AppBottomBar> {
             ),
           ),
         ),
-        // Cut Circle Effect
         Positioned(
-          left:(_selectedIndex * (DimensionsResources.D_343.w / 4)) +
+          left: (_selectedIndex * (DimensionsResources.D_343.w / 4)) +
               ((DimensionsResources.D_420.w / 4) / 2) -
               (DimensionsResources.D_2.w / 2),
-    bottom: DimensionsResources.D_6.h,
+          bottom: DimensionsResources.D_6.h,
           child: Container(
             width: DimensionsResources.D_14.w,
             height: DimensionsResources.D_14.h,
             decoration: BoxDecoration(
-              color: ColorsResource.Primary_Color, // background cut color
+              color: ColorsResource.Primary_Color,
               shape: BoxShape.circle,
             ),
           ),

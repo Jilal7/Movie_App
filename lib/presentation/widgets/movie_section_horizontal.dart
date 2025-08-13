@@ -13,7 +13,7 @@ import 'movie_card.dart';
 
 class MovieSectionHorizontal extends StatelessWidget {
   final String title;
-  final String category; // "popular" | "last_month" | "last_6_month"
+  final String category;
 
   const MovieSectionHorizontal({
     super.key,
@@ -61,10 +61,13 @@ class MovieSectionHorizontal extends StatelessWidget {
                 height: DimensionsResources.D_203.h,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp),
+                  padding: EdgeInsets.symmetric(
+                      horizontal: DimensionsResources.D_16.sp),
                   itemCount: movies.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: DimensionsResources.D_12),
-                  itemBuilder: (context, index) => MovieCard(movie: movies[index]),
+                  separatorBuilder: (_, __) =>
+                  const SizedBox(width: DimensionsResources.D_12),
+                  itemBuilder: (context, index) =>
+                      MovieCard(movie: movies[index]),
                 ),
               );
             } else if (state is HomeLoading) {
