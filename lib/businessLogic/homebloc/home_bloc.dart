@@ -1,13 +1,12 @@
-// home_bloc.dart
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:task11/dataProvider/model/movie_model.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/repository/movie_repository.dart';
 
-import '../../helper/constant/constant_resources.dart';
-
 part 'home_event.dart';
+
 part 'home_state.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
@@ -18,22 +17,30 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   Future<void> _loadAllMovies(
-      LoadAllMoviesEvent event, Emitter<HomeState> emit) async {
+    LoadAllMoviesEvent event,
+    Emitter<HomeState> emit,
+  ) async {
     emit(HomeLoading());
     try {
-      final popular = await movieRepository.fetchMoviesByCategory(ConstantResource.PAPULAR_LIST);
-      final lastMonth =
-      await movieRepository.fetchMoviesByCategory(ConstantResource.LAST_MONTH_LIST);
-      final last6Month =
-      await movieRepository.fetchMoviesByCategory(ConstantResource.LAST_SIX_MONTH_LIST);
+      final popular = await movieRepository.fetchMoviesByCategory(
+        ConstantResources.PAPULAR_LIST,
+      );
+      final lastMonth = await movieRepository.fetchMoviesByCategory(
+        ConstantResources.LAST_MONTH_LIST,
+      );
+      final last6Month = await movieRepository.fetchMoviesByCategory(
+        ConstantResources.LAST_SIX_MONTH_LIST,
+      );
 
-      emit(HomeLoaded(
-        popularMovies: popular,
-        lastMonthMovies: lastMonth,
-        last6MonthMovies: last6Month,
-      ));
+      emit(
+        HomeLoaded(
+          popularMovies: popular,
+          lastMonthMovies: lastMonth,
+          last6MonthMovies: last6Month,
+        ),
+      );
     } catch (e) {
-      emit(ErrorMessage(StringsResources.STR_LOAD_MOVIE_ERROR));
+      emit(ErrorMessage(StringResources.STR_LOAD_MOVIE_ERROR));
     }
   }
 }

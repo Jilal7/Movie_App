@@ -7,6 +7,10 @@ import '../../helper/dummy/dummy_data.dart';
 
 class MovieRepository {
   Future<List<MovieModel>> fetchMoviesByCategory(String category) async {
+    // final String response = await rootBundle.loadString(
+    //     'assets/data/movies_dummy.json');
+    // final Map<String, dynamic> jsonData = json.decode(response);
+
     final List<dynamic> moviesJson = dummyMoviesJson[category] ?? [];
 
     return moviesJson

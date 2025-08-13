@@ -2,16 +2,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task11/dataProvider/model/movie_model.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
-import 'package:task11/helper/theme/fonts_family.dart';
 
-import '../../helper/constant/dimention_resources.dart';
+import '../../helper/constant/dimensions_resource.dart';
 
 class MovieCard extends StatelessWidget {
   final MovieModel movie;
   final double width;
   final double height;
 
-  const MovieCard({Key? key, required this.movie,
+  const MovieCard({
+    Key? key,
+    required this.movie,
     this.width = DimensionsResources.D_130,
     this.height = DimensionsResources.D_130,
   }) : super(key: key);
@@ -26,12 +27,11 @@ class MovieCard extends StatelessWidget {
           Text(
             movie.title,
             style: TextStyle(
-                fontFamily: AppFontFamily.FontFamily_Poppins,
-                color: ColorsResource.White_Color,
-                fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                fontWeight: FontWeight.w500
+              color: ColorsResource.WHITE_COLOR,
+              fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
+              fontWeight: FontWeight.w500,
             ),
-            maxLines:DimensionsResources.,
+            maxLines: DimensionsResources.INT_1,
             overflow: TextOverflow.ellipsis,
           ),
           SizedBox(height: DimensionsResources.D_6.sp),
@@ -44,8 +44,6 @@ class MovieCard extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           ),
-
-
         ],
       ),
     );

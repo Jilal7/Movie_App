@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
-import 'package:task11/helper/constant/dimention_resources.dart';
 import 'package:task11/helper/constant/icons_resource.dart';
+
+import '../../helper/constant/dimensions_resource.dart';
 
 class AppBottomBar extends StatefulWidget {
   const AppBottomBar({Key? key}) : super(key: key);
@@ -13,7 +14,6 @@ class AppBottomBar extends StatefulWidget {
 
 class _AppBottomBar extends State<AppBottomBar> {
   int _selectedIndex = DimensionsResources.INT_0;
-
 
   final List<String> _unselectedIcons = [
     IconResource.Icon_Unselected_Home,
@@ -34,19 +34,18 @@ class _AppBottomBar extends State<AppBottomBar> {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-
         Container(
           width: DimensionsResources.D_343.w,
           height: DimensionsResources.D_52.h,
           margin: EdgeInsets.all(DimensionsResources.D_16.sp),
           decoration: BoxDecoration(
-            color: ColorsResource.Secondary_Color,
+            color: ColorsResource.SECONDARY_COLOR,
             borderRadius: BorderRadius.circular(DimensionsResources.D_12.r),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(DimensionsResources.D_12.r),
             child: BottomNavigationBar(
-              backgroundColor: ColorsResource.Secondary_Color,
+              backgroundColor: ColorsResource.SECONDARY_COLOR,
               type: BottomNavigationBarType.fixed,
               currentIndex: _selectedIndex,
               onTap: (index) => setState(() => _selectedIndex = index),
@@ -65,7 +64,7 @@ class _AppBottomBar extends State<AppBottomBar> {
                         : _unselectedIcons[index],
                     width: DimensionsResources.D_24.w,
                     height: DimensionsResources.D_24.h,
-                    color: ColorsResource.Primary_Color,
+                    color: ColorsResource.PRIMARY_COLOR,
                   ),
                 );
               }),
@@ -73,7 +72,8 @@ class _AppBottomBar extends State<AppBottomBar> {
           ),
         ),
         Positioned(
-          left: (_selectedIndex * (DimensionsResources.D_343.w / 4)) +
+          left:
+              (_selectedIndex * (DimensionsResources.D_343.w / 4)) +
               ((DimensionsResources.D_420.w / 4) / 2) -
               (DimensionsResources.D_2.w / 2),
           bottom: DimensionsResources.D_6.h,
@@ -81,7 +81,7 @@ class _AppBottomBar extends State<AppBottomBar> {
             width: DimensionsResources.D_14.w,
             height: DimensionsResources.D_14.h,
             decoration: BoxDecoration(
-              color: ColorsResource.Primary_Color,
+              color: ColorsResource.PRIMARY_COLOR,
               shape: BoxShape.circle,
             ),
           ),

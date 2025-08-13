@@ -28,4 +28,8 @@ class ConstantResources {
   static const String USER = 'user';
   static const String ERROR = 'error';
   static const String INVALID_CREDENTIAL = "invalid-credential";
+
+  static final PAPULAR_LIST = 'popular';
+  static final LAST_MONTH_LIST = 'last_month';
+  static final LAST_SIX_MONTH_LIST = 'last_6_month';
 }

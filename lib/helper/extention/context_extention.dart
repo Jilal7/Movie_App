@@ -26,7 +26,7 @@ extension ContextExtensions on BuildContext {
     ScaffoldMessenger.of(this).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: ColorsResource.RED_GREEN,
+        backgroundColor: ColorsResource.GREEN_COLOR,
         duration: const Duration(seconds: DimensionsResources.INT_2),
       ),
     );

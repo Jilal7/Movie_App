@@ -5,9 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:task11/businessLogic/homebloc/home_bloc.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
-import 'package:task11/helper/constant/dimention_resources.dart';
 import 'package:task11/helper/constant/images_resource.dart';
-import 'package:task11/helper/theme/fonts_family.dart';
+
+import '../../helper/constant/dimensions_resource.dart';
 
 class MovieCarousel extends StatefulWidget {
   const MovieCarousel({super.key});
@@ -37,7 +37,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
                     child: Image.asset(
                       movie.backdropPath.isNotEmpty
                           ? movie.backdropPath
-                          : ImageResource.Image_Spider,
+                          : ImageResource.IMAGE_SPIDER,
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -49,8 +49,8 @@ class _MovieCarouselState extends State<MovieCarousel> {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          ColorsResource.Transparent_Color,
-                          ColorsResource.blackTransparent,
+                          ColorsResource.TRANSPARENT_COLOR,
+                          ColorsResource.TRANSPARENT_COLOR,
                         ],
                         stops: [0.1, 0.7],
                       ),
@@ -66,12 +66,12 @@ class _MovieCarouselState extends State<MovieCarousel> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Image.asset(
-                          ImageResource.Image_Logo,
+                          ImageResource.IMAGE_LOGO,
                           width: DimensionsResources.D_41.sp,
                           height: DimensionsResources.D_39.sp,
                         ),
                         Image.asset(
-                          ImageResource.Image_User_Profile,
+                          ImageResource.IMAGE_USER_PROFILE,
                           width: DimensionsResources.D_40.sp,
                           height: DimensionsResources.D_40.sp,
                         ),
@@ -80,7 +80,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
                   ),
 
                   Positioned(
-                    top: DimensionsResources.D_209.sp,
+                    top: DimensionsResources.D_306.sp,
                     left: DimensionsResources.D_0.sp,
                     right: DimensionsResources.D_0.sp,
                     child: Column(
@@ -89,10 +89,9 @@ class _MovieCarouselState extends State<MovieCarousel> {
                         Text(
                           movie.title,
                           style: TextStyle(
-                            fontFamily: AppFontFamily.FontFamily_Poppins,
-                            color: ColorsResource.White_Color,
-                            fontSize: DimensionsResources
-                                .FONT_SIZE_2X_EXTRA_MEDIUM,
+                            color: ColorsResource.WHITE_COLOR,
+                            fontSize:
+                                DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -110,10 +109,10 @@ class _MovieCarouselState extends State<MovieCarousel> {
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontFamily: AppFontFamily.FontFamily_Poppins,
-                                color: ColorsResource.White_Color,
+                                color: ColorsResource.WHITE_COLOR,
                                 fontSize:
-                                DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
+                                    DimensionsResources
+                                        .FONT_SIZE_1X_EXTRA_SMALL,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
@@ -146,7 +145,8 @@ class _MovieCarouselState extends State<MovieCarousel> {
               height: DimensionsResources.D_472.h,
               autoPlay: true,
               autoPlayInterval: const Duration(
-                  seconds: DimensionsResources.INT_3),
+                seconds: DimensionsResources.INT_3,
+              ),
               viewportFraction: DimensionsResources.D_1,
               onPageChanged: (index, reason) {
                 setState(() => activeIndex = index);

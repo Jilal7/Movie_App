@@ -5,17 +5,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task11/businessLogic/homebloc/home_bloc.dart';
 
 import '../../helper/constant/colors_resource.dart';
-import '../../helper/constant/dimention_resources.dart';
-import '../../helper/theme/fonts_family.dart';
+import '../../helper/constant/dimensions_resource.dart';
 import 'movie_card.dart';
 
 class MovieSectionGrid extends StatelessWidget {
   final String title;
   final String category;
 
-  const MovieSectionGrid({super.key,
-  required this.category,
-    required this.title
+  const MovieSectionGrid({
+    super.key,
+    required this.category,
+    required this.title,
   });
 
   @override
@@ -26,10 +26,17 @@ class MovieSectionGrid extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp, vertical: DimensionsResources.D_12.sp),
+          padding: EdgeInsets.symmetric(
+            horizontal: DimensionsResources.D_16.sp,
+            vertical: DimensionsResources.D_12.sp,
+          ),
           child: Text(
             title,
-            style: TextStyle(fontFamily: AppFontFamily.FontFamily_Poppins,color: ColorsResource.White_Color, fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,fontWeight: FontWeight.w500),
+            style: TextStyle(
+              color: ColorsResource.WHITE_COLOR,
+              fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
         BlocBuilder<HomeBloc, HomeState>(
@@ -38,7 +45,9 @@ class MovieSectionGrid extends StatelessWidget {
             if (state is HomeLoaded) {
               final movies = state.last6MonthMovies;
               return Padding(
-                padding:  EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp),
+                padding: EdgeInsets.symmetric(
+                  horizontal: DimensionsResources.D_16.sp,
+                ),
                 child: GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -50,12 +59,16 @@ class MovieSectionGrid extends StatelessWidget {
                     mainAxisSpacing: DimensionsResources.D_16.sp,
                   ),
                   itemBuilder: (context, index) {
-                    return MovieCard(movie: movies[index],width: DimensionsResources.D_120.w,height:DimensionsResources.D_120.h);
+                    return MovieCard(
+                      movie: movies[index],
+                      width: DimensionsResources.D_120.w,
+                      height: DimensionsResources.D_120.h,
+                    );
                   },
                 ),
               );
             } else if (state is HomeLoading) {
-              return  Padding(
+              return Padding(
                 padding: EdgeInsets.all(DimensionsResources.D_16.sp),
                 child: Center(child: CircularProgressIndicator()),
               );
@@ -66,5 +79,5 @@ class MovieSectionGrid extends StatelessWidget {
         ),
       ],
     );
-
-}}
+  }
+}

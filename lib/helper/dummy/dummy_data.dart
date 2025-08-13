@@ -31,7 +31,8 @@ final dummyMoviesJson = {
     {
       "id": 5,
       "title": "spider man",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
+      "overview":
+          "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
       "posterPath": "assets/images/spider.png",
       "backdropPath": "assets/images/spider.png",
     },
@@ -42,7 +43,6 @@ final dummyMoviesJson = {
       "posterPath": "assets/images/justice.png",
       "backdropPath": "assets/images/justice.png",
     },
-
   ],
   "last_month": [
     {
@@ -62,7 +62,8 @@ final dummyMoviesJson = {
     {
       "id": 9,
       "title": "spider man",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
+      "overview":
+          "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
       "posterPath": "assets/images/spider.png",
       "backdropPath": "assets/images/spider.png",
     },
@@ -86,7 +87,7 @@ final dummyMoviesJson = {
       "overview": "Earth’s mightiest heroes must come together...",
       "posterPath": "assets/images/adventure.png",
       "backdropPath": "assets/images/adventure.png",
-    }
+    },
   ],
   "last_6_month": [
     {
@@ -106,7 +107,8 @@ final dummyMoviesJson = {
     {
       "id": 15,
       "title": "Spider Man",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
+      "overview":
+          "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
       "posterPath": "assets/images/spider.png",
       "backdropPath": "assets/images/spider.png",
     },
@@ -130,6 +132,6 @@ final dummyMoviesJson = {
       "overview": "Earth’s mightiest heroes must come together...",
       "posterPath": "assets/images/adventure.png",
       "backdropPath": "assets/images/adventure.png",
-    }
-  ]
+    },
+  ],
 };
