@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "643267238831",
+    "project_id": "movieapp-fd315",
+    "storage_bucket": "movieapp-fd315.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:643267238831:android:b045696f69984778666d5a",
+        "android_client_info": {
+          "package_name": "com.example.task11"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "643267238831-h2pa24q99avfcka5r60p2cm3uqct8rs3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.task11",
+            "certificate_hash": "253b45d13b815518edab46e1dbefdfb2c528c551"
+          }
+        },
+        {
+          "client_id": "643267238831-oq5psdssvp2drsnerfg1bjhrqr9fq6a3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqBbV4UAlpSQK3uCc1t8Qx_6At0WTc0FY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "643267238831-oq5psdssvp2drsnerfg1bjhrqr9fq6a3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "643267238831-ggr4r554pvsvhq4pc398032s8abo9sod.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.task11"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
