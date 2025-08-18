@@ -32,12 +32,12 @@ class HomeScreen extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: [
                     ColorsResource.TRANSPARENT_COLOR,
-                    ColorsResource.RED_COLOR,
-                    ColorsResource.PRIMARY_COLOR,
+                    ColorsResource.LIGHT_RED_COLOR,
+                    ColorsResource.LIGHT_BLACK_COLOR,
                   ],
-                  begin: Alignment.topCenter,
+                  begin: Alignment.topRight,
                   end: Alignment.bottomCenter,
-                  stops: [0.5, 0.6, 0.75],
+                  stops: [0.4, 0.5, 0.58],
                 ),
               ),
               child: Column(

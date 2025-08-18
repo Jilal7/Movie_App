@@ -46,8 +46,12 @@ dependencies:
   email_otp: any
   carousel_slider: ^5.1.1
   smooth_page_indicator: ^1.2.1
+  dio: ^5.9.0
+  retrofit: ^4.0.1
 
 dev_dependencies:
+  retrofit_generator: ^8.0.4
+  build_runner: ^2.4.9
   flutter_test:
     sdk: flutter
 
@@ -73,6 +77,9 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+    - assets/json/movies_dummy.json
+    - assets/json/response_locator.json
+
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

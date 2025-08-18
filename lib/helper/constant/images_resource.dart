@@ -17,4 +17,12 @@ class ImageResource {
   static const String ICON_GOOGLE = '${DIR_ICON}icon_google.svg';
   static const String ICON_APPLE = '${DIR_ICON}icon_apple.svg';
   static const String ICON_FACEBOOK = '${DIR_ICON}icon_facebook.svg';
+  static const ICON_SELECTED_HOME = '${DIR_ICON}selected_home.svg';
+  static const ICON_SELECTED_FAVOURITE = '${DIR_ICON}selected_fav.svg';
+  static const ICON_SELECTED_SEARCH = '${DIR_ICON}selected_search.svg';
+  static const ICON_SELECTED_GENRES = '${DIR_ICON}selected_genres.svg';
+  static const ICON_UNSELECTED_HOME = '${DIR_ICON}unselected_home.svg';
+  static const ICON_UNSELECTED_FAVOURITE = '${DIR_ICON}unselected_fav.svg';
+  static const ICON_UNSELECTED_SEARCH = '${DIR_ICON}unselected_search.svg';
+  static const ICON_UNSELECTED_GENRES = '${DIR_ICON}unselected_genres.svg';
 }

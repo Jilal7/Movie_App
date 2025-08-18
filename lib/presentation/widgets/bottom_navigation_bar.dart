@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
-import 'package:task11/helper/constant/icons_resource.dart';
+import 'package:task11/helper/constant/images_resource.dart';
 
 import '../../helper/constant/dimensions_resource.dart';
 
 class AppBottomBar extends StatefulWidget {
-  const AppBottomBar({Key? key}) : super(key: key);
+  const AppBottomBar({super.key});
 
   @override
   State<AppBottomBar> createState() => _AppBottomBar();
@@ -16,17 +17,17 @@ class _AppBottomBar extends State<AppBottomBar> {
   int _selectedIndex = DimensionsResources.INT_0;
 
   final List<String> _unselectedIcons = [
-    IconResource.Icon_Unselected_Home,
-    IconResource.Icon_Unselected_Favourite,
-    IconResource.Icon_Unselected_Search,
-    IconResource.Icon_Unselected_Genres,
+    ImageResource.ICON_UNSELECTED_HOME,
+    ImageResource.ICON_UNSELECTED_FAVOURITE,
+    ImageResource.ICON_UNSELECTED_SEARCH,
+    ImageResource.ICON_UNSELECTED_GENRES,
   ];
 
   final List<String> _selectedIcons = [
-    IconResource.Icon_Selected_Home,
-    IconResource.Icon_Selected_Favourite,
-    IconResource.Icon_Selected_Search,
-    IconResource.Icon_Selected_Genres,
+    ImageResource.ICON_SELECTED_HOME,
+    ImageResource.ICON_SELECTED_FAVOURITE,
+    ImageResource.ICON_SELECTED_SEARCH,
+    ImageResource.ICON_SELECTED_GENRES,
   ];
 
   @override
@@ -58,7 +59,7 @@ class _AppBottomBar extends State<AppBottomBar> {
                 bool isSelected = _selectedIndex == index;
                 return BottomNavigationBarItem(
                   label: '',
-                  icon: Image.asset(
+                  icon: SvgPicture.asset(
                     isSelected
                         ? _selectedIcons[index]
                         : _unselectedIcons[index],

@@ -24,12 +24,7 @@ class HomeLoaded extends HomeState {
   });
 
   @override
-  List<Object?> get props =>
-      [
-        popularMovies,
-        lastMonthMovies,
-        last6MonthMovies,
-      ];
+  List<Object?> get props => [popularMovies, lastMonthMovies, last6MonthMovies];
 }
 
 class ErrorMessage extends HomeState {

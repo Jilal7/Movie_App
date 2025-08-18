@@ -1,18 +1,18 @@
+import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task11/dataProvider/model/movie_model.dart';
-import 'package:task11/helper/constant/constants_resource.dart';
-import 'package:task11/helper/constant/strings_resource.dart';
-import 'package:task11/presentation/repository/movie_repository.dart';
+import '../../dataProvider/model/movie_model.dart';
+import '../../helper/constant/constants_resource.dart';
+import '../../helper/constant/strings_resource.dart';
+import '../../repository/data_manager.dart';
 
 part 'home_event.dart';
 
 part 'home_state.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
-  final MovieRepository movieRepository;
+  final DataManager dataManager;
 
-  HomeBloc({required this.movieRepository}) : super(HomeInitial()) {
+  HomeBloc({required this.dataManager}) : super(HomeInitial()) {
     on<LoadAllMoviesEvent>(_loadAllMovies);
   }
 
@@ -22,13 +22,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(HomeLoading());
     try {
-      final popular = await movieRepository.fetchMoviesByCategory(
+      final popular = await dataManager.getMoviesByCategory(
         ConstantResources.PAPULAR_LIST,
       );
-      final lastMonth = await movieRepository.fetchMoviesByCategory(
+      final lastMonth = await dataManager.getMoviesByCategory(
         ConstantResources.LAST_MONTH_LIST,
       );
-      final last6Month = await movieRepository.fetchMoviesByCategory(
+      final last6Month = await dataManager.getMoviesByCategory(
         ConstantResources.LAST_SIX_MONTH_LIST,
       );
 

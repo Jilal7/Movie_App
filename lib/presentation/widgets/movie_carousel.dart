@@ -49,8 +49,8 @@ class _MovieCarouselState extends State<MovieCarousel> {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          ColorsResource.TRANSPARENT_COLOR,
-                          ColorsResource.TRANSPARENT_COLOR,
+                          ColorsResource.LIGHT_WHITE_COLOR,
+                          ColorsResource.LIGHT_BLACK_COLOR,
                         ],
                         stops: [0.1, 0.7],
                       ),

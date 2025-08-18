@@ -11,6 +11,14 @@ class SvgUtils {
     const SvgAssetLoader(ImageResource.ICON_GOOGLE),
     const SvgAssetLoader(ImageResource.ICON_FACEBOOK),
     const SvgAssetLoader(ImageResource.ICON_APPLE),
+    const SvgAssetLoader(ImageResource.ICON_SELECTED_HOME),
+    const SvgAssetLoader(ImageResource.ICON_SELECTED_FAVOURITE),
+    const SvgAssetLoader(ImageResource.ICON_SELECTED_SEARCH),
+    const SvgAssetLoader(ImageResource.ICON_SELECTED_GENRES),
+    const SvgAssetLoader(ImageResource.ICON_UNSELECTED_HOME),
+    const SvgAssetLoader(ImageResource.ICON_UNSELECTED_FAVOURITE),
+    const SvgAssetLoader(ImageResource.ICON_UNSELECTED_SEARCH),
+    const SvgAssetLoader(ImageResource.ICON_UNSELECTED_GENRES),
   ];
 
   static Future<void> preCacheSVGs() async {
