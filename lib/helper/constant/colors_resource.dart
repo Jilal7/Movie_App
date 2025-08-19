@@ -11,6 +11,6 @@ class ColorsResource {
   static const Color GREEN_COLOR = Color(0xFF15E552);
   static const Color BLUE_COLOR = Color(0xFF3686C5);
   static const Color LIGHT_BLACK_COLOR = Color(0xCC000000);
-  static const Color LIGHT_WHITE_COLOR = Color(0x33FFFFFF);
+  static const Color LIGHT_WHITE_COLOR = Color(0x1AFFFFFF);
   static const Color LIGHT_RED_COLOR = Color(0x33FF0000);
 }

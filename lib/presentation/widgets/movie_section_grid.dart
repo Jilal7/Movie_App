@@ -2,8 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:task11/businessLogic/homebloc/home_bloc.dart';
 
+import '../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../helper/constant/colors_resource.dart';
 import '../../helper/constant/dimensions_resource.dart';
 import 'movie_card.dart';

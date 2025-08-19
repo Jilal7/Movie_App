@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:task11/businessLogic/homebloc/home_bloc.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 
+import '../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../helper/constant/dimensions_resource.dart';
 
 class MovieCarousel extends StatefulWidget {
@@ -52,12 +52,14 @@ class _MovieCarouselState extends State<MovieCarousel> {
                           ColorsResource.LIGHT_WHITE_COLOR,
                           ColorsResource.LIGHT_BLACK_COLOR,
                         ],
-                        stops: [0.1, 0.7],
+                        stops: [
+                          DimensionsResources.D_0_1,
+                          DimensionsResources.D_0_7,
+                        ],
                       ),
                     ),
                   ),
 
-                  // Top row icons
                   Positioned(
                     left: DimensionsResources.D_16.sp,
                     right: DimensionsResources.D_16.sp,
@@ -80,29 +82,30 @@ class _MovieCarouselState extends State<MovieCarousel> {
                   ),
 
                   Positioned(
-                    top: DimensionsResources.D_306.sp,
-                    left: DimensionsResources.D_0.sp,
-                    right: DimensionsResources.D_0.sp,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          movie.title,
-                          style: TextStyle(
-                            color: ColorsResource.WHITE_COLOR,
-                            fontSize:
-                                DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-                            fontWeight: FontWeight.w600,
+                    top: 211.h,
+                    left: 0,
+                    right: 0,
+                    child: SizedBox(
+                      height: DimensionsResources.D_306,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            movie.title,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: ColorsResource.WHITE_COLOR,
+                              fontSize:
+                                  DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: DimensionsResources.D_40.h),
-                        Padding(
-                          padding: EdgeInsets.all(DimensionsResources.D_16.sp),
-                          child: Container(
-                            width: DimensionsResources.D_360.w,
-                            height: DimensionsResources.D_60.h,
+                          SizedBox(height: DimensionsResources.D_40.h),
 
-                            alignment: Alignment.center,
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: DimensionsResources.D_16.sp,
+                            ),
                             child: Text(
                               movie.overview,
                               maxLines: DimensionsResources.INT_3,
@@ -117,24 +120,19 @@ class _MovieCarouselState extends State<MovieCarousel> {
                               ),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    bottom: DimensionsResources.D_12.sp,
-                    left: DimensionsResources.D_0.sp,
-                    right: DimensionsResources.D_0.sp,
-                    child: Center(
-                      child: AnimatedSmoothIndicator(
-                        activeIndex: activeIndex,
-                        count: movies.length,
-                        effect: WormEffect(
-                          activeDotColor: Colors.white,
-                          dotColor: Colors.grey.shade500,
-                          dotHeight: DimensionsResources.D_10,
-                          dotWidth: DimensionsResources.D_10,
-                        ),
+                          SizedBox(height: DimensionsResources.D_32.h),
+
+                          AnimatedSmoothIndicator(
+                            activeIndex: activeIndex,
+                            count: movies.length,
+                            effect: WormEffect(
+                              activeDotColor: Colors.white,
+                              dotColor: Colors.grey.shade500,
+                              dotHeight: DimensionsResources.D_10,
+                              dotWidth: DimensionsResources.D_10,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -143,7 +141,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
             },
             options: CarouselOptions(
               height: DimensionsResources.D_472.h,
-              autoPlay: true,
+              autoPlay: false,
               autoPlayInterval: const Duration(
                 seconds: DimensionsResources.INT_3,
               ),

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:task11/businessLogic/homebloc/home_bloc.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/widgets/bottom_navigation_bar.dart';
 
+import '../../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../../helper/constant/constants_resource.dart';
 import '../../../helper/constant/dimensions_resource.dart';
 import '../../widgets/movie_carousel.dart';
@@ -37,14 +37,18 @@ class HomeScreen extends StatelessWidget {
                   ],
                   begin: Alignment.topRight,
                   end: Alignment.bottomCenter,
-                  stops: [0.4, 0.5, 0.58],
+                  stops: [
+                    DimensionsResources.D_0_4,
+                    DimensionsResources.D_0_5,
+                    DimensionsResources.D_0_58,
+                  ],
                 ),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MovieCarousel(),
-                  SizedBox(height: DimensionsResources.D_12.sp),
+                  SizedBox(height: DimensionsResources.D_10.sp),
                   MovieSectionHorizontal(
                     title: StringResources.STR_PAPULAR_TODAY,
                     category: ConstantResources.PAPULAR_LIST,

@@ -1,9 +1,9 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import '../../dataProvider/model/movie_model.dart';
-import '../../helper/constant/constants_resource.dart';
-import '../../helper/constant/strings_resource.dart';
-import '../../repository/data_manager.dart';
+import '../../../dataProvider/model/movie_model.dart';
+import '../../../helper/constant/constants_resource.dart';
+import '../../../helper/constant/strings_resource.dart';
+import '../../../repository/data_manager.dart';
 
 part 'home_event.dart';
 

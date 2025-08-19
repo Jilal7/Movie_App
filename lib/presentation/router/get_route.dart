@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task11/businessLogic/homebloc/home_bloc.dart';
+import 'package:task11/businessLogic/bloc/bottom_nav_bloc/bottom_nav_cubit.dart';
 import 'package:task11/dataProvider/network/network_api_client.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
@@ -17,6 +17,7 @@ import 'package:task11/presentation/screens/authScreen/change_password_screen.da
 import 'package:task11/repository/data_manager.dart';
 
 import '../../businessLogic/bloc/authbloc/auth_bloc.dart';
+import '../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../dataProvider/network/network_interceptor.dart';
 import '../../repository/auth_repository.dart';
 
@@ -61,16 +62,21 @@ class AppRouter {
           final dio = Dio();
           dio.interceptors.add(NetworkInterceptor());
 
-          return BlocProvider(
-            create:
-                (_) => HomeBloc(
-                  dataManager: DataManager(
-                    networkApiClient: NetworkApiClient(
-                      dio,
-                      baseUrl: "https://dummyapi.com/",
-                    ),
-                  ),
-                )..add(LoadAllMoviesEvent()),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create:
+                    (_) => HomeBloc(
+                      dataManager: DataManager(
+                        networkApiClient: NetworkApiClient(
+                          dio,
+                          baseUrl: "https://dummyapi.com/",
+                        ),
+                      ),
+                    )..add(LoadAllMoviesEvent()),
+              ),
+              BlocProvider(create: (_) => BottomNavCubit()),
+            ],
             child: const HomeScreen(),
           );
         },

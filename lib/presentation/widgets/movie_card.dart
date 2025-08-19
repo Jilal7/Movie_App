@@ -34,7 +34,7 @@ class MovieCard extends StatelessWidget {
             maxLines: DimensionsResources.INT_1,
             overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: DimensionsResources.D_6.sp),
+          SizedBox(height: DimensionsResources.D_8.sp),
           ClipRRect(
             borderRadius: BorderRadius.circular(DimensionsResources.D_8.sp),
             child: Image.asset(

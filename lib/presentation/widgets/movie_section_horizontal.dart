@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../businessLogic/homebloc/home_bloc.dart';
+import '../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../dataProvider/model/movie_model.dart';
 import '../../helper/constant/colors_resource.dart';
 import '../../helper/constant/constants_resource.dart';
@@ -30,7 +30,7 @@ class MovieSectionHorizontal extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(
             horizontal: DimensionsResources.D_16.sp,
-            vertical: DimensionsResources.D_12.sp,
+            vertical: DimensionsResources.D_8.sp,
           ),
           child: Text(
             title,
@@ -41,6 +41,7 @@ class MovieSectionHorizontal extends StatelessWidget {
             ),
           ),
         ),
+        SizedBox(height: DimensionsResources.D_10.sp),
         BlocBuilder<HomeBloc, HomeState>(
           bloc: bloc,
           builder: (context, state) {
@@ -64,15 +65,14 @@ class MovieSectionHorizontal extends StatelessWidget {
                   ),
                   itemCount: movies.length,
                   separatorBuilder:
-                      (_, __) =>
-                          const SizedBox(width: DimensionsResources.D_12),
+                      (_, __) => SizedBox(width: DimensionsResources.D_20.w),
                   itemBuilder:
                       (context, index) => MovieCard(movie: movies[index]),
                 ),
               );
             } else if (state is HomeLoading) {
-              return const SizedBox(
-                height: DimensionsResources.D_203,
+              return SizedBox(
+                height: DimensionsResources.D_203.h,
                 child: Center(child: CircularProgressIndicator()),
               );
             } else {
