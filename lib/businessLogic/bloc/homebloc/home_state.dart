@@ -1,16 +1,10 @@
 part of 'home_bloc.dart';
 
-abstract class HomeState extends Equatable {}
+abstract class HomeState {}
 
-class HomeInitial extends HomeState {
-  @override
-  List<Object?> get props => [];
-}
+class HomeInitial extends HomeState {}
 
-class HomeLoading extends HomeState {
-  @override
-  List<Object?> get props => [];
-}
+class HomeLoading extends HomeState {}
 
 class HomeLoaded extends HomeState {
   final List<MovieModel> popularMovies;
@@ -22,16 +16,10 @@ class HomeLoaded extends HomeState {
     required this.lastMonthMovies,
     required this.last6MonthMovies,
   });
-
-  @override
-  List<Object?> get props => [popularMovies, lastMonthMovies, last6MonthMovies];
 }
 
 class ErrorMessage extends HomeState {
   final String message;
 
   ErrorMessage(this.message);
-
-  @override
-  List<Object?> get props => [message];
 }
