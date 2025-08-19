@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
 import '../../../dataProvider/model/movie_model.dart';
-import '../../../helper/constant/constants_resource.dart';
 import '../../../helper/constant/strings_resource.dart';
 import '../../../repository/data_manager.dart';
 
@@ -21,21 +21,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(HomeLoading());
     try {
-      final popular = await dataManager.getMoviesByCategory(
-        ConstantResources.PAPULAR_LIST,
-      );
-      final lastMonth = await dataManager.getMoviesByCategory(
-        ConstantResources.LAST_MONTH_LIST,
-      );
-      final last6Month = await dataManager.getMoviesByCategory(
-        ConstantResources.LAST_SIX_MONTH_LIST,
-      );
-
+      final response = await dataManager.getMovies();
       emit(
         HomeLoaded(
-          popularMovies: popular,
-          lastMonthMovies: lastMonth,
-          last6MonthMovies: last6Month,
+          popularMovies: response.popular,
+          lastMonthMovies: response.lastMonth,
+          last6MonthMovies: response.last6Month,
         ),
       );
     } catch (e) {

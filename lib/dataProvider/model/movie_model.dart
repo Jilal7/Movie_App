@@ -1,3 +1,8 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'movie_model.g.dart';
+
+@JsonSerializable()
 class MovieModel {
   final int id;
   final String title;
@@ -13,13 +18,8 @@ class MovieModel {
     required this.backdropPath,
   });
 
-  factory MovieModel.fromJson(Map<String, dynamic> json) {
-    return MovieModel(
-      id: json['id'],
-      title: json['title'],
-      overview: json['overview'],
-      posterPath: json['posterPath'],
-      backdropPath: json['backdropPath'],
-    );
-  }
+  factory MovieModel.fromJson(Map<String, dynamic> json) =>
+      _$MovieModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MovieModelToJson(this);
 }
