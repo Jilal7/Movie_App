@@ -68,4 +68,9 @@ class StringResources {
   static const String STR_ENTER_ALL_DIGIT = 'Please enter all 4 digits';
   static const String STR_PASSWORD_NOT_MATCH = 'Passwords do not match';
   static const String STR_WAITING = 'Waiting...';
+
+  static final String STR_PAPULAR_TODAY = 'Popular Movies';
+  static final String STR_LAST_MONT = 'Last Month';
+  static final String STR_LAST_SIX_MONTH = 'Last 6 Month';
+  static final String STR_LOAD_MOVIE_ERROR = 'Failed to load movies';
 }

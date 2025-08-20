@@ -4,7 +4,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
-import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/helper/util/app_utils.dart';
 
 class AuthRepository {
@@ -52,8 +51,8 @@ class AuthRepository {
         password: password,
       );
       return result.user;
-    } on FirebaseAuthException catch (e) {
-      throw e;
+    } on FirebaseAuthException {
+      rethrow;
     }
   }
 
@@ -89,7 +88,7 @@ class AuthRepository {
     if (result) {
       AppUtils.printMessage("${ConstantResources.OTP_SENT} $email");
     } else {
-      AppUtils.printMessage("${ConstantResources.OTP_SENT_FAILED}");
+      AppUtils.printMessage(ConstantResources.OTP_SENT_FAILED);
     }
   }
 
