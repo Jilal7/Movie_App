@@ -1,0 +1,29 @@
+{
+  "id": 634649,
+  "cast": [
+    {
+      "name": "Tom Holland",
+      "character": "Peter Parker / Spider-Man",
+      "role": "Hero",
+      "profile_url": "https://image.tmdb.org/t/p/w200/2qhIDp44cAqP2clOgt2afQI07X8.jpg"
+    },
+    {
+      "name": "Zendaya",
+      "character": "MJ",
+      "role": "Heroine",
+      "profile_url": "https://image.tmdb.org/t/p/w200/so3Gf1VJ4FZaqpj3F9wNljVQZsP.jpg"
+    },
+    {
+      "name": "Tom Hardy",
+      "character": "Venom",
+      "role": "Villain",
+      "profile_url": "https://image.tmdb.org/t/p/w200/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg"
+    },
+    {
+      "name": "Max Charles",
+      "character": "Young Peter Parker",
+      "role": "Actor",
+      "profile_url": "https://image.tmdb.org/t/p/w200/3Yk1UoZoI1srpJ4ylOI0d2QwDFK.jpg"
+    }
+  ]
+}

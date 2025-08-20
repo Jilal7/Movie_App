@@ -49,6 +49,7 @@ dependencies:
   dio: ^5.9.0
   retrofit: ^4.0.1
   json_annotation: ^4.9.0
+  flutter_rating_bar: ^4.0.1
 
 dev_dependencies:
   retrofit_generator: ^8.0.4
@@ -80,6 +81,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/json/movies_dummy.json
+    - assets/json/movie_detail.json
     - assets/json/response_locator.json
 
   #   - images/a_dot_ham.jpeg

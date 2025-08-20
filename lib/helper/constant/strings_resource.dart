@@ -73,4 +73,5 @@ class StringResources {
   static final String STR_LAST_MONT = 'Last Month';
   static final String STR_LAST_SIX_MONTH = 'Last 6 Month';
   static final String STR_LOAD_MOVIE_ERROR = 'Failed to load movies';
+  static final String STR_SINOPSIS = 'Sinopsis';
 }

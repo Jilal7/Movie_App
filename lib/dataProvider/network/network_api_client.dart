@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
+import '../model/movie_detail_model.dart';
 import '../model/movies_response_model.dart';
 
 part 'network_api_client.g.dart';
@@ -10,4 +11,7 @@ abstract class NetworkApiClient {
 
   @GET("v1/movies/get-all")
   Future<MoviesResponseModel> getMovies();
+
+  @GET("v1/movies/get-detail/{id}")
+  Future<MovieDetailModel> getMovieDetail(@Path("id") int movieId);
 }

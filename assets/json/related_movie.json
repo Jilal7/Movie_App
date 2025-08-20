@@ -1,0 +1,20 @@
+{
+  "id": 634649,
+  "related_movies": [
+    {
+      "id": 385687,
+      "title": "Fast X",
+      "poster_url": "https://image.tmdb.org/t/p/w200/1E5baAaEse26fej7uHcjOgEE2t2.jpg"
+    },
+    {
+      "id": 439079,
+      "title": "The Nun",
+      "poster_url": "https://image.tmdb.org/t/p/w200/sFC1ElvoKGdHJIWRpNB3xWJ9lJA.jpg"
+    },
+    {
+      "id": 791373,
+      "title": "Justice League",
+      "poster_url": "https://image.tmdb.org/t/p/w200/6Wdl9N6dL0Hi0T1qJLWSz6gMLbd.jpg"
+    }
+  ]
+}

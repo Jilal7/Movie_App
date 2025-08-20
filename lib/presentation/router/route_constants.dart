@@ -7,3 +7,4 @@ const FORGET_PASSWORD_SCREEN_ROUTE = "/forgetPasswordRoute";
 const OTP_VERIFICATION_SCREEN_ROUTE = "/otpVerificationRoute";
 const NEW_PASSWORD_SCREEN_ROUTE = "/newPassword";
 const PASSWORD_CHANGE_SCREEN_ROUTE = "/passwordChangeRoute";
+const DETAIL_SCREEN_ROUTE = "/detailRoute";
