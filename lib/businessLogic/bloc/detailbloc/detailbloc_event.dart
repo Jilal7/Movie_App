@@ -17,6 +17,8 @@ class FetchMovieDetail extends DetailEvent {
   List<Object?> get props => [movieId];
 }
 
+class FetchRelatedMovies extends DetailEvent {}
+
 class ToggleFavorite extends DetailEvent {
   final MovieDetailModel movie;
 

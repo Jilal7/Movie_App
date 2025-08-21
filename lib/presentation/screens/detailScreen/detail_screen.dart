@@ -3,11 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:readmore/readmore.dart';
 import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_bloc.dart';
+import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_event.dart';
+import 'package:task11/dataProvider/model/related_movie_model.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
+import 'package:task11/presentation/widgets/custom_button.dart';
 import '../../../businessLogic/bloc/detailbloc/detailbloc_state.dart';
+import '../../../helper/constant/images_resource.dart';
+import '../../widgets/movie_section_grid.dart';
 
 class DetailScreen extends StatefulWidget {
   const DetailScreen({super.key});
@@ -25,74 +32,264 @@ class _DetailScreenState extends State<DetailScreen> {
       body: BlocBuilder<DetailBloc, DetailState>(
         bloc: bloc,
         builder: (context, state) {
+          if (state is DetailLoaded && state.relatedMovies.isEmpty) {
+            context.read<DetailBloc>().add(FetchRelatedMovies());
+          }
           if (state is DetailLoaded) {
             final movies = state.movie;
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Stack(
-                  children: [
-                    SizedBox(
-                      width: DimensionsResources.D_375.w,
-                      height: DimensionsResources.D_472.h,
-                      child: Image.asset(movies.posterUrl, fit: BoxFit.cover),
-                    ),
-                  ],
-                ),
-                SizedBox(height: DimensionsResources.D_15.sp),
-                Text(
-                  movies.title,
-                  style: TextStyle(
-                    color: ColorsResource.WHITE_COLOR,
-                    fontWeight: FontWeight.w600,
-                    fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-                  ),
-                ),
-                SizedBox(height: DimensionsResources.D_8.sp),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      '${movies.releaseDate}\t|\t${movies.genres[0]}|${movies.rating}',
-                    ),
-                    Container(
-                      width: DimensionsResources.D_100,
-                      height: DimensionsResources.D_16.h,
-                      color: Colors.red,
-                      child: RatingBar.builder(
-                        initialRating: DimensionsResources.D_3,
-                        minRating: DimensionsResources.D_1,
-                        direction: Axis.horizontal,
-                        allowHalfRating: true,
-                        itemCount: DimensionsResources.INT_5,
-                        itemSize: DimensionsResources.D_16,
-                        itemPadding: EdgeInsets.symmetric(
-                          horizontal: DimensionsResources.D_2.w,
-                        ),
-                        itemBuilder:
-                            (context, _) =>
-                                Icon(Icons.star, color: Colors.amber),
-                        onRatingUpdate: (rating) {
-                          print(rating);
-                        },
+            final castList = state.cast;
+            return SingleChildScrollView(
+              scrollDirection: Axis.vertical,
+              child: Column(
+                children: [
+                  Stack(
+                    children: [
+                      SizedBox(
+                        width: DimensionsResources.D_375.w,
+                        height: DimensionsResources.D_472.h,
+                        child: Image.asset(movies.posterUrl, fit: BoxFit.cover),
                       ),
-                    ),
-                  ],
-                ),
+                      Positioned(
+                        left: DimensionsResources.D_16.sp,
+                        right: DimensionsResources.D_16.sp,
+                        top: DimensionsResources.D_56.sp,
+                        child: Row(
+                          children: [
+                            Container(
+                              width: DimensionsResources.D_36.w,
+                              height: DimensionsResources.D_36.w,
+                              decoration: BoxDecoration(
+                                color: ColorsResource.WHITE_COLOR,
+                                borderRadius: BorderRadius.circular(
+                                  DimensionsResources.D_18.r,
+                                ),
+                              ),
+                              child: Center(
+                                child: SvgPicture.asset(
+                                  ImageResource.ICON_BACK,
+                                  width: DimensionsResources.D_24.w,
+                                  height: DimensionsResources.D_24.h,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: DimensionsResources.D_227.w),
+                            SvgPicture.asset(
+                              ImageResource.ICON_SELECTED_FAVOURITE,
+                              width: DimensionsResources.D_24.w,
+                              height: DimensionsResources.D_24.h,
+                              colorFilter: ColorFilter.mode(
+                                ColorsResource.WHITE_COLOR,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                            SizedBox(width: DimensionsResources.D_8.w),
+                            Image.asset(
+                              ImageResource.IMAGE_USER_PROFILE,
+                              width: DimensionsResources.D_40.sp,
+                              height: DimensionsResources.D_40.sp,
+                            ),
+                          ],
+                        ),
+                      ),
 
-                SizedBox(height: DimensionsResources.D_20.sp),
-                Text(
-                  StringResources.STR_SINOPSIS,
-                  style: TextStyle(
-                    color: ColorsResource.WHITE_COLOR,
-                    fontWeight: FontWeight.w600,
-                    fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                      Positioned.fill(
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+
+                            children: [
+                              SvgPicture.asset(
+                                ImageResource.ICON_PLAY,
+                                width: DimensionsResources.D_80.w,
+                                height: DimensionsResources.D_80.h,
+                              ),
+                              SizedBox(height: DimensionsResources.D_10.h),
+                              Text(
+                                StringResources.STR_PLAY_TRAILER,
+                                style: TextStyle(
+                                  color: ColorsResource.WHITE_COLOR,
+                                  fontSize:
+                                      DimensionsResources.FONT_SIZE_SMALL.sp,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                SizedBox(height: DimensionsResources.D_8.sp),
-                Text(movies.synopsis),
-              ],
+
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: DimensionsResources.D_16.sp,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: DimensionsResources.D_15.sp),
+                        Text(
+                          movies.title,
+                          style: TextStyle(
+                            color: ColorsResource.WHITE_COLOR,
+                            fontWeight: FontWeight.w600,
+                            fontSize:
+                                DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+                          ),
+                        ),
+                        SizedBox(height: DimensionsResources.D_8.sp),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              '${movies.releaseDate}\t|\t${movies.genres[0]}|${movies.rating}',
+                              style: TextStyle(
+                                color: ColorsResource.DARK_GREY,
+                                fontWeight: FontWeight.w400,
+                                fontSize:
+                                    DimensionsResources
+                                        .FONT_SIZE_1X_EXTRA_SMALL,
+                              ),
+                            ),
+                            SizedBox(
+                              width: DimensionsResources.D_100,
+                              height: DimensionsResources.D_16.h,
+                              child: RatingBar.builder(
+                                initialRating: DimensionsResources.D_4,
+                                minRating: DimensionsResources.D_1,
+                                direction: Axis.horizontal,
+                                allowHalfRating: true,
+                                itemCount: DimensionsResources.INT_5,
+                                itemSize: DimensionsResources.D_16,
+                                unratedColor: ColorsResource.GREY,
+                                itemPadding: EdgeInsets.symmetric(
+                                  horizontal: DimensionsResources.D_1.w,
+                                ),
+                                itemBuilder:
+                                    (context, _) =>
+                                        Icon(Icons.star, color: Colors.amber),
+                                onRatingUpdate: (rating) {
+                                  print(rating);
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: DimensionsResources.D_20.h),
+                        Text(
+                          StringResources.STR_SINOPSIS,
+                          style: TextStyle(
+                            color: ColorsResource.WHITE_COLOR,
+                            fontWeight: FontWeight.w600,
+                            fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                          ),
+                        ),
+                        SizedBox(height: DimensionsResources.D_8.h),
+                        ReadMoreText(
+                          movies.synopsis,
+                          trimCollapsedText: StringResources.STR_READ_MORE,
+                          trimExpandedText: StringResources.STR_READ_LESS,
+                          style: TextStyle(
+                            color: ColorsResource.DARK_GREY,
+                            fontWeight: FontWeight.w400,
+                            fontSize:
+                                DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
+                          ),
+                          moreStyle: TextStyle(
+                            color: ColorsResource.SECONDARY_COLOR,
+                          ),
+                          lessStyle: TextStyle(
+                            color: ColorsResource.SECONDARY_COLOR,
+                          ),
+                        ),
+
+                        SizedBox(height: DimensionsResources.D_20.h),
+                        Text(
+                          StringResources.STR_CAST,
+                          style: TextStyle(
+                            color: ColorsResource.WHITE_COLOR,
+                            fontWeight: FontWeight.w600,
+                            fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                          ),
+                        ),
+                        SizedBox(height: DimensionsResources.D_8.h),
+                        SizedBox(
+                          height: 150.h,
+                          child: ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: castList.length,
+                            separatorBuilder:
+                                (context, index) =>
+                                    SizedBox(width: DimensionsResources.D_12.w),
+                            itemBuilder: (context, index) {
+                              final actor = castList[index];
+                              return Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  // Role text - center aligned with image
+                                  Text(
+                                    actor.role,
+                                    style: TextStyle(
+                                      color: ColorsResource.WHITE_COLOR,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize:
+                                          DimensionsResources
+                                              .FONT_SIZE_1X_EXTRA_SMALL,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  SizedBox(height: 6.h),
+
+                                  // Actor Image
+                                  ClipRRect(
+                                    child: Image.asset(
+                                      actor.profileUrl,
+                                      width: DimensionsResources.D_72.w,
+                                      height: DimensionsResources.D_72.h,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  SizedBox(height: 6.h),
+                                  SizedBox(
+                                    width: DimensionsResources.D_72.w,
+                                    child: Text(
+                                      actor.name,
+                                      style: TextStyle(
+                                        color: ColorsResource.WHITE_COLOR,
+                                        fontWeight: FontWeight.w400,
+                                        fontSize:
+                                            DimensionsResources
+                                                .FONT_SIZE_1X_EXTRA_SMALL,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                      maxLines: DimensionsResources.INT_2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+                        ),
+                        SizedBox(height: DimensionsResources.D_20.h),
+                        CustomButton(
+                          onClick: () {},
+                          text: StringResources.STR_WATCH_NOW,
+                          isIcon: ImageResource.ICON_PLAY,
+                        ),
+                        SizedBox(height: DimensionsResources.D_20.h),
+                        MovieSectionGrid<RelatedMovieModel>(
+                          title: StringResources.STR_RELATED_MOVIE,
+                          movies: state.relatedMovies,
+                          fontWeight: FontWeight.w600,
+                          fontSize: DimensionsResources.FONT_SIZE_SMALL,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             );
           } else if (state is DetailLoading) {
             return Padding(

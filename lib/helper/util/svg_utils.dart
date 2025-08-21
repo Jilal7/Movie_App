@@ -19,6 +19,8 @@ class SvgUtils {
     const SvgAssetLoader(ImageResource.ICON_UNSELECTED_FAVOURITE),
     const SvgAssetLoader(ImageResource.ICON_UNSELECTED_SEARCH),
     const SvgAssetLoader(ImageResource.ICON_UNSELECTED_GENRES),
+    const SvgAssetLoader(ImageResource.ICON_BACK),
+    const SvgAssetLoader(ImageResource.ICON_PLAY),
   ];
 
   static Future<void> preCacheSVGs() async {

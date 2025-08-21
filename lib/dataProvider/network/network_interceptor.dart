@@ -32,7 +32,6 @@ class NetworkInterceptor extends Interceptor {
     if (_endpointMapping != null) {
       _endpointMapping!.forEach((key, value) {
         if (key.contains('{id}')) {
-          // Base path bana lo (id remove karke)
           final basePath = key.replaceAll('{id}', '');
           if (requestPath.startsWith(basePath)) {
             matchedFilePath = value;

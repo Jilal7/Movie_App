@@ -5,8 +5,8 @@ import 'package:task11/helper/constant/colors_resource.dart';
 
 import '../../helper/constant/dimensions_resource.dart';
 
-class MovieCard extends StatelessWidget {
-  final MovieModel movie;
+class MovieCard<T> extends StatelessWidget {
+  final T movie;
   final double width;
   final double height;
 
@@ -19,26 +19,29 @@ class MovieCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = (movie as dynamic).title;
+    final posterPath = (movie as dynamic).posterPath;
+
     return SizedBox(
       width: width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            movie.title,
+            title,
             style: TextStyle(
               color: ColorsResource.WHITE_COLOR,
-              fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
+              fontSize: DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
               fontWeight: FontWeight.w500,
             ),
             maxLines: DimensionsResources.INT_1,
             overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: DimensionsResources.D_8.sp),
+          SizedBox(height: DimensionsResources.D_8.h),
           ClipRRect(
-            borderRadius: BorderRadius.circular(DimensionsResources.D_8.sp),
+            borderRadius: BorderRadius.circular(DimensionsResources.D_8.h),
             child: Image.asset(
-              movie.posterPath,
+              posterPath,
               width: width,
               height: height,
               fit: BoxFit.cover,

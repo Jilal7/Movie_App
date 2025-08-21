@@ -5,25 +5,25 @@
       "name": "Tom Holland",
       "character": "Peter Parker / Spider-Man",
       "role": "Hero",
-      "profile_url": "https://image.tmdb.org/t/p/w200/2qhIDp44cAqP2clOgt2afQI07X8.jpg"
+      "profile_url": "assets/images/hero.png"
     },
     {
       "name": "Zendaya",
       "character": "MJ",
       "role": "Heroine",
-      "profile_url": "https://image.tmdb.org/t/p/w200/so3Gf1VJ4FZaqpj3F9wNljVQZsP.jpg"
+      "profile_url": "assets/images/heroin.png"
     },
     {
       "name": "Tom Hardy",
       "character": "Venom",
       "role": "Villain",
-      "profile_url": "https://image.tmdb.org/t/p/w200/d81K0RH8UX7tZj49tZaQhZ9ewH.jpg"
+      "profile_url": "assets/images/vilion.png"
     },
     {
       "name": "Max Charles",
       "character": "Young Peter Parker",
       "role": "Actor",
-      "profile_url": "https://image.tmdb.org/t/p/w200/3Yk1UoZoI1srpJ4ylOI0d2QwDFK.jpg"
+      "profile_url": "assets/images/actor.png"
     }
   ]
 }

@@ -6,6 +6,7 @@ import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/widgets/bottom_navigation_bar.dart';
 
 import '../../../businessLogic/bloc/homebloc/home_bloc.dart';
+import '../../../dataProvider/model/movie_model.dart';
 import '../../../helper/constant/constants_resource.dart';
 import '../../../helper/constant/dimensions_resource.dart';
 import '../../widgets/movie_carousel.dart';
@@ -57,9 +58,22 @@ class HomeScreen extends StatelessWidget {
                     title: StringResources.STR_LAST_MONT,
                     category: ConstantResources.LAST_MONTH_LIST,
                   ),
-                  MovieSectionGrid(
-                    title: StringResources.STR_LAST_SIX_MONTH,
-                    category: ConstantResources.LAST_SIX_MONTH_LIST,
+                  BlocBuilder<HomeBloc, HomeState>(
+                    builder: (context, state) {
+                      if (state is HomeLoading) {
+                        return MovieSectionGrid<MovieModel>(
+                          title: StringResources.STR_LAST_SIX_MONTH,
+                          movies: [],
+                          isLoading: true,
+                        );
+                      } else if (state is HomeLoaded) {
+                        return MovieSectionGrid<MovieModel>(
+                          title: StringResources.STR_LAST_SIX_MONTH,
+                          movies: state.last6MonthMovies,
+                        );
+                      }
+                      return SizedBox.shrink();
+                    },
                   ),
                 ],
               ),
