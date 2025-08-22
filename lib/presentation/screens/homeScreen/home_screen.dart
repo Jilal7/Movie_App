@@ -20,7 +20,6 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorsResource.PRIMARY_COLOR,
-      bottomNavigationBar: AppBottomBar(),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () async {
@@ -45,37 +44,42 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  MovieCarousel(),
-                  SizedBox(height: DimensionsResources.D_10.sp),
-                  MovieSectionHorizontal(
-                    title: StringResources.STR_PAPULAR_TODAY,
-                    category: ConstantResources.PAPULAR_LIST,
-                  ),
-                  MovieSectionHorizontal(
-                    title: StringResources.STR_LAST_MONT,
-                    category: ConstantResources.LAST_MONTH_LIST,
-                  ),
-                  BlocBuilder<HomeBloc, HomeState>(
-                    builder: (context, state) {
-                      if (state is HomeLoading) {
-                        return MovieSectionGrid<MovieModel>(
-                          title: StringResources.STR_LAST_SIX_MONTH,
-                          movies: [],
-                          isLoading: true,
-                        );
-                      } else if (state is HomeLoaded) {
-                        return MovieSectionGrid<MovieModel>(
-                          title: StringResources.STR_LAST_SIX_MONTH,
-                          movies: state.last6MonthMovies,
-                        );
-                      }
-                      return SizedBox.shrink();
-                    },
-                  ),
-                ],
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: DimensionsResources.D_16.sp,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    MovieCarousel(),
+                    SizedBox(height: DimensionsResources.D_10.sp),
+                    MovieSectionHorizontal(
+                      title: StringResources.STR_PAPULAR_TODAY,
+                      category: ConstantResources.PAPULAR_LIST,
+                    ),
+                    MovieSectionHorizontal(
+                      title: StringResources.STR_LAST_MONT,
+                      category: ConstantResources.LAST_MONTH_LIST,
+                    ),
+                    BlocBuilder<HomeBloc, HomeState>(
+                      builder: (context, state) {
+                        if (state is HomeLoading) {
+                          return MovieSectionGrid<MovieModel>(
+                            title: StringResources.STR_LAST_SIX_MONTH,
+                            movies: [],
+                            isLoading: true,
+                          );
+                        } else if (state is HomeLoaded) {
+                          return MovieSectionGrid<MovieModel>(
+                            title: StringResources.STR_LAST_SIX_MONTH,
+                            movies: state.last6MonthMovies,
+                          );
+                        }
+                        return SizedBox.shrink();
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

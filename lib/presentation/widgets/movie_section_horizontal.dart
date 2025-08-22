@@ -27,18 +27,12 @@ class MovieSectionHorizontal extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: DimensionsResources.D_16.sp,
-            vertical: DimensionsResources.D_8.sp,
-          ),
-          child: Text(
-            title,
-            style: TextStyle(
-              color: ColorsResource.WHITE_COLOR,
-              fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-              fontWeight: FontWeight.w500,
-            ),
+        Text(
+          title,
+          style: TextStyle(
+            color: ColorsResource.WHITE_COLOR,
+            fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+            fontWeight: FontWeight.w500,
           ),
         ),
         SizedBox(height: DimensionsResources.D_10.sp),
@@ -57,12 +51,10 @@ class MovieSectionHorizontal extends StatelessWidget {
               }
 
               return SizedBox(
-                height: DimensionsResources.D_203.h,
+                height: DimensionsResources.D_190.h,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: DimensionsResources.D_16.sp,
-                  ),
+
                   itemCount: movies.length,
                   separatorBuilder:
                       (_, __) => SizedBox(width: DimensionsResources.D_20.w),

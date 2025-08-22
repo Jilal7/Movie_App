@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:task11/businessLogic/bloc/bottom_nav_bloc/bottom_nav_cubit.dart';
 import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_bloc.dart';
 import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_event.dart';
+import 'package:task11/businessLogic/bloc/favouritebloc/favorite_bloc.dart';
 import 'package:task11/dataProvider/network/network_api_client.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
@@ -13,20 +14,23 @@ import 'package:task11/presentation/screens/authScreen/new_password_screen.dart'
 import 'package:task11/presentation/screens/authScreen/otp_verification_screen.dart';
 import 'package:task11/presentation/screens/authScreen/signup_screen.dart';
 import 'package:task11/presentation/screens/detailScreen/detail_screen.dart';
+import 'package:task11/presentation/screens/favouriteScreen/favourite_screen.dart';
 import 'package:task11/presentation/screens/homeScreen/home_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/onboarding_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/splash_screen.dart';
 import 'package:task11/presentation/screens/authScreen/change_password_screen.dart';
 import 'package:task11/repository/data_manager.dart';
+import 'package:task11/repository/favourite_repository.dart';
 
 import '../../businessLogic/bloc/authbloc/auth_bloc.dart';
 import '../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../dataProvider/network/network_interceptor.dart';
 import '../../repository/auth_repository.dart';
+import '../screens/bottom_Nav/bottom_nav_screen.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: DETAIL_SCREEN_ROUTE,
+    initialLocation: SPLASH_SCREEN_ROUTE,
     routes: [
       GoRoute(
         path: SPLASH_SCREEN_ROUTE,
@@ -80,7 +84,7 @@ class AppRouter {
               ),
               BlocProvider(create: (_) => BottomNavCubit()),
             ],
-            child: const HomeScreen(),
+            child: BottomNavScreen(),
           );
         },
       ),
@@ -120,18 +124,31 @@ class AppRouter {
         builder: (context, state) {
           final dio = Dio();
           dio.interceptors.add(NetworkInterceptor());
-          return BlocProvider(
-            create:
-                (_) => DetailBloc(
-                  dataManager: DataManager(
-                    networkApiClient: NetworkApiClient(
-                      dio,
-                      baseUrl: "https://dummyapi.com/",
-                    ),
-                  ),
-                )..add(FetchMovieDetail(634649)),
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create:
+                    (_) => DetailBloc(
+                      dataManager: DataManager(
+                        networkApiClient: NetworkApiClient(
+                          dio,
+                          baseUrl: "https://dummyapi.com/",
+                        ),
+                      ),
+                    )..add(FetchMovieDetail(634649)),
+              ),
+              BlocProvider(
+                create: (_) => FavoriteBloc(repository: FavoriteRepository()),
+              ),
+            ],
             child: const DetailScreen(),
           );
+        },
+      ),
+      GoRoute(
+        path: Favourite_SCREEN_ROUTE,
+        builder: (context, state) {
+          return const FavouriteScreen();
         },
       ),
     ],

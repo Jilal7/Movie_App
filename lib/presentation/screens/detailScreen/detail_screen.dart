@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:readmore/readmore.dart';
 import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_bloc.dart';
 import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_event.dart';
@@ -11,8 +12,12 @@ import 'package:task11/dataProvider/model/related_movie_model.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
+import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/widgets/custom_button.dart';
 import '../../../businessLogic/bloc/detailbloc/detailbloc_state.dart';
+import '../../../businessLogic/bloc/favouritebloc/favorite_bloc.dart';
+import '../../../businessLogic/bloc/favouritebloc/favorite_event.dart';
+import '../../../businessLogic/bloc/favouritebloc/favorite_state.dart';
 import '../../../helper/constant/images_resource.dart';
 import '../../widgets/movie_section_grid.dart';
 
@@ -55,33 +60,70 @@ class _DetailScreenState extends State<DetailScreen> {
                         top: DimensionsResources.D_56.sp,
                         child: Row(
                           children: [
-                            Container(
-                              width: DimensionsResources.D_36.w,
-                              height: DimensionsResources.D_36.w,
-                              decoration: BoxDecoration(
-                                color: ColorsResource.WHITE_COLOR,
-                                borderRadius: BorderRadius.circular(
-                                  DimensionsResources.D_18.r,
+                            GestureDetector(
+                              onTap: () {
+                                context.push(HOME_SCREEN_ROUTE);
+                              },
+                              child: Container(
+                                width: DimensionsResources.D_36.w,
+                                height: DimensionsResources.D_36.w,
+                                decoration: BoxDecoration(
+                                  color: ColorsResource.WHITE_COLOR,
+                                  borderRadius: BorderRadius.circular(
+                                    DimensionsResources.D_18.r,
+                                  ),
                                 ),
-                              ),
-                              child: Center(
-                                child: SvgPicture.asset(
-                                  ImageResource.ICON_BACK,
-                                  width: DimensionsResources.D_24.w,
-                                  height: DimensionsResources.D_24.h,
+                                child: Center(
+                                  child: SvgPicture.asset(
+                                    ImageResource.ICON_BACK,
+                                    width: DimensionsResources.D_24.w,
+                                    height: DimensionsResources.D_24.h,
+                                  ),
                                 ),
                               ),
                             ),
                             SizedBox(width: DimensionsResources.D_227.w),
-                            SvgPicture.asset(
-                              ImageResource.ICON_SELECTED_FAVOURITE,
-                              width: DimensionsResources.D_24.w,
-                              height: DimensionsResources.D_24.h,
-                              colorFilter: ColorFilter.mode(
-                                ColorsResource.WHITE_COLOR,
-                                BlendMode.srcIn,
-                              ),
+                            BlocBuilder<FavoriteBloc, FavoriteState>(
+                              builder: (context, favState) {
+                                final detailState =
+                                    context.watch<DetailBloc>().state;
+
+                                if (detailState is! DetailLoaded) {
+                                  return const SizedBox.shrink();
+                                }
+
+                                final movie = detailState.movie;
+
+                                // ✅ favState ke andar se favorites list check karo
+                                final isFav =
+                                    favState is FavoriteLoaded &&
+                                    favState.favorites.any(
+                                      (m) => m.id == movie.id,
+                                    );
+
+                                return GestureDetector(
+                                  onTap: () {
+                                    context.read<FavoriteBloc>().add(
+                                      ToggleFavorite(movie),
+                                    );
+                                  },
+                                  child: SvgPicture.asset(
+                                    ImageResource.ICON_SELECTED_FAVOURITE,
+                                    width: DimensionsResources.D_24.w,
+                                    height: DimensionsResources.D_24.h,
+                                    colorFilter: ColorFilter.mode(
+                                      isFav
+                                          ? ColorsResource
+                                              .SECONDARY_COLOR // favourite = secondary
+                                          : ColorsResource.WHITE_COLOR,
+                                      // not favourite = white
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
+
                             SizedBox(width: DimensionsResources.D_8.w),
                             Image.asset(
                               ImageResource.IMAGE_USER_PROFILE,

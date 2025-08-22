@@ -34,16 +34,18 @@ class MovieSectionGrid<T> extends StatelessWidget {
             fontWeight: fontWeight ?? FontWeight.w500,
           ),
         ),
+        SizedBox(height: DimensionsResources.D_10.h),
         isLoading
             ? Center(child: CircularProgressIndicator())
             : GridView.builder(
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
               itemCount: movies.length,
+              padding: EdgeInsets.zero,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: DimensionsResources.INT_3,
                 mainAxisExtent: DimensionsResources.D_130,
-                crossAxisSpacing: DimensionsResources.D_16.sp,
+                crossAxisSpacing: DimensionsResources.D_21.sp,
               ),
               itemBuilder: (context, index) {
                 return MovieCard<T>(

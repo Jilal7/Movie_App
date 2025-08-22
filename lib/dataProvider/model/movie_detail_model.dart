@@ -1,15 +1,41 @@
+import 'package:hive/hive.dart';
+
+part 'movie_detail_model.g.dart';
+
+@HiveType(typeId: 0)
 class MovieDetailModel {
+  @HiveField(0)
   final int id;
+
+  @HiveField(1)
   final String title;
+
+  @HiveField(2)
   final String tagline;
+
+  @HiveField(3)
   final String releaseDate;
-  final int runtime; // int instead of String
+
+  @HiveField(4)
+  final int runtime;
+
+  @HiveField(5)
   final double rating;
-  final String synopsis; // match with JSON key
+
+  @HiveField(6)
+  final String synopsis;
+
+  @HiveField(7)
   final String posterUrl;
+
+  @HiveField(8)
   final String backdropUrl;
+
+  @HiveField(9)
   final List<String> genres;
-  final String? trailerUrl; // optional (nullable)
+
+  @HiveField(10)
+  final String? trailerUrl;
 
   MovieDetailModel({
     required this.id,
@@ -32,14 +58,11 @@ class MovieDetailModel {
       tagline: json['tagline'],
       releaseDate: json['release_date'],
       runtime: json['runtime'],
-      // correct key
       rating: (json['rating'] as num).toDouble(),
       synopsis: json['synopsis'],
-      // correct key
       posterUrl: json['poster_url'],
       backdropUrl: json['backdrop_url'],
       trailerUrl: json['trailer_url'],
-      // optional
       genres: List<String>.from(json['genres']),
     );
   }

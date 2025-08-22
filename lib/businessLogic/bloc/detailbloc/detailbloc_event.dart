@@ -18,12 +18,3 @@ class FetchMovieDetail extends DetailEvent {
 }
 
 class FetchRelatedMovies extends DetailEvent {}
-
-class ToggleFavorite extends DetailEvent {
-  final MovieDetailModel movie;
-
-  const ToggleFavorite(this.movie);
-
-  @override
-  List<Object?> get props => [movie];
-}

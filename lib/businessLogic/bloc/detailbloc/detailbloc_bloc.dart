@@ -32,7 +32,7 @@ class DetailBloc extends Bloc<DetailEvent, DetailState> {
     Emitter<DetailState> emit,
   ) async {
     try {
-      final currentState = state; // <-- pehle state store karo
+      final currentState = state;
       if (currentState is DetailLoaded) {
         emit(RelatedMoviesLoading());
         final response = await dataManager.getRelatedMovies();

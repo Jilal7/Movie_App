@@ -6,6 +6,7 @@ import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/router/get_route.dart';
 import 'firebase_options.dart';
+import 'helper/util/hive_utils.dart';
 import 'helper/util/svg_utils.dart';
 import 'helper/util/themes.dart';
 
@@ -13,6 +14,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await SvgUtils.preCacheSVGs();
+  await HiveUtils.initHive();
   SystemTheme.apply(SystemTheme.light);
   runApp(const MyApp());
 }

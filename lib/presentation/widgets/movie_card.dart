@@ -1,7 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:task11/dataProvider/model/movie_model.dart';
+import 'package:go_router/go_router.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
+import 'package:task11/presentation/router/route_constants.dart';
 
 import '../../helper/constant/dimensions_resource.dart';
 
@@ -38,13 +39,18 @@ class MovieCard<T> extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
           ),
           SizedBox(height: DimensionsResources.D_8.h),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(DimensionsResources.D_8.h),
-            child: Image.asset(
-              posterPath,
-              width: width,
-              height: height,
-              fit: BoxFit.cover,
+          GestureDetector(
+            onTap: () {
+              context.push(DETAIL_SCREEN_ROUTE);
+            },
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(DimensionsResources.D_8.h),
+              child: Image.asset(
+                posterPath,
+                width: width,
+                height: height,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ],

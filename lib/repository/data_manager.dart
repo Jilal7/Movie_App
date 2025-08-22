@@ -1,7 +1,4 @@
-import 'package:dio/dio.dart';
 import 'package:task11/dataProvider/model/cast_response_model.dart';
-
-import '../dataProvider/model/cast_model.dart';
 import '../dataProvider/model/movie_detail_model.dart';
 import '../dataProvider/model/movies_response_model.dart';
 import '../dataProvider/model/related_movie_response_model.dart';
