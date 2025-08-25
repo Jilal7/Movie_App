@@ -14,6 +14,7 @@ import 'package:task11/presentation/screens/homeScreen/home_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/onboarding_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/splash_screen.dart';
 import 'package:task11/presentation/screens/authScreen/change_password_screen.dart';
+import 'package:task11/presentation/screens/searchScreen/search_screen.dart';
 import 'package:task11/repository/data_manager.dart';
 
 import '../../businessLogic/bloc/authbloc/auth_bloc.dart';
@@ -23,7 +24,7 @@ import '../../repository/auth_repository.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: SPLASH_SCREEN_ROUTE,
+    initialLocation: Search_SCREEN_ROUTE,
     routes: [
       GoRoute(
         path: SPLASH_SCREEN_ROUTE,
@@ -111,6 +112,31 @@ class AppRouter {
       GoRoute(
         path: PASSWORD_CHANGE_SCREEN_ROUTE,
         builder: (context, state) => const ChangePasswordScreen(),
+      ),
+      GoRoute(
+        path: Search_SCREEN_ROUTE,
+        builder: (context, state) {
+          final dio = Dio();
+          dio.interceptors.add(NetworkInterceptor());
+
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create:
+                    (_) => HomeBloc(
+                      dataManager: DataManager(
+                        networkApiClient: NetworkApiClient(
+                          dio,
+                          baseUrl: "https://dummyapi.com/",
+                        ),
+                      ),
+                    )..add(LoadAllMoviesEvent()),
+              ),
+              BlocProvider(create: (_) => BottomNavCubit()),
+            ],
+            child: const SearchScreen(),
+          );
+        },
       ),
     ],
     errorBuilder:
