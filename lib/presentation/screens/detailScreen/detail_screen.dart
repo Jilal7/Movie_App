@@ -120,7 +120,6 @@ class _DetailScreenState extends State<DetailScreen> {
                                       isFav
                                           ? ColorsResource.SECONDARY_COLOR
                                           : ColorsResource.WHITE_COLOR,
-                                      // not favourite = white
                                       BlendMode.srcIn,
                                     ),
                                   ),
