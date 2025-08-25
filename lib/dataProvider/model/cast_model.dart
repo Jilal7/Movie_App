@@ -1,7 +1,14 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'cast_model.g.dart';
+
+@JsonSerializable()
 class CastModel {
   final String name;
   final String character;
   final String role;
+
+  @JsonKey(name: "profile_url", defaultValue: "")
   final String profileUrl;
 
   CastModel({
@@ -11,12 +18,8 @@ class CastModel {
     required this.profileUrl,
   });
 
-  factory CastModel.fromJson(Map<String, dynamic> json) {
-    return CastModel(
-      name: json['name'] ?? '',
-      character: json['character'] ?? '',
-      role: json['role'] ?? '',
-      profileUrl: json['profile_url'] ?? '',
-    );
-  }
+  factory CastModel.fromJson(Map<String, dynamic> json) =>
+      _$CastModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CastModelToJson(this);
 }

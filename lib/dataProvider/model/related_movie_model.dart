@@ -1,18 +1,45 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'related_movie_model.g.dart';
+
+@JsonSerializable()
 class RelatedMovieModel {
+  @JsonKey(name: "backdrop_path", defaultValue: "")
   final String backdropPath;
+
   final int id;
   final String title;
+
+  @JsonKey(name: "original_title")
   final String originalTitle;
+
   final List<String> overview;
+
+  @JsonKey(name: "poster_path", defaultValue: "")
   final String posterPath;
+
+  @JsonKey(name: "media_type", defaultValue: "")
   final String mediaType;
+
   final bool adult;
+
+  @JsonKey(name: "original_language", defaultValue: "")
   final String originalLanguage;
+
+  @JsonKey(name: "genre_ids")
   final List<int> genreIds;
+
   final double popularity;
+
+  @JsonKey(name: "release_date", defaultValue: "")
   final String releaseDate;
+
   final bool video;
+
+  @JsonKey(name: "vote_average")
   final double voteAverage;
+
+  @JsonKey(name: "vote_count")
   final int voteCount;
 
   RelatedMovieModel({
@@ -33,41 +60,8 @@ class RelatedMovieModel {
     required this.voteCount,
   });
 
-  factory RelatedMovieModel.fromJson(Map<String, dynamic> json) {
-    return RelatedMovieModel(
-      backdropPath: json["backdrop_path"],
-      id: json["id"],
-      title: json["title"],
-      originalTitle: json["original_title"],
-      overview: List<String>.from(json["overview"].map((x) => x)),
-      posterPath: json["poster_path"],
-      mediaType: json["media_type"],
-      adult: json["adult"],
-      originalLanguage: json["original_language"],
-      genreIds: List<int>.from(json["genre_ids"].map((x) => x)),
-      popularity: (json["popularity"] as num).toDouble(),
-      releaseDate: json["release_date"],
-      video: json["video"],
-      voteAverage: (json["vote_average"] as num).toDouble(),
-      voteCount: json["vote_count"],
-    );
-  }
+  factory RelatedMovieModel.fromJson(Map<String, dynamic> json) =>
+      _$RelatedMovieModelFromJson(json);
 
-  Map<String, dynamic> toJson() => {
-    "backdrop_path": backdropPath,
-    "id": id,
-    "title": title,
-    "original_title": originalTitle,
-    "overview": List<dynamic>.from(overview.map((x) => x)),
-    "poster_path": posterPath,
-    "media_type": mediaType,
-    "adult": adult,
-    "original_language": originalLanguage,
-    "genre_ids": List<dynamic>.from(genreIds.map((x) => x)),
-    "popularity": popularity,
-    "release_date": releaseDate,
-    "video": video,
-    "vote_average": voteAverage,
-    "vote_count": voteCount,
-  };
+  Map<String, dynamic> toJson() => _$RelatedMovieModelToJson(this);
 }

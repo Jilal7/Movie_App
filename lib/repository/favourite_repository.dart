@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:hive_flutter/adapters.dart';
 import '../../dataProvider/model/movie_detail_model.dart';
+import '../helper/constant/constant_key.dart';
 import '../helper/util/hive_utils.dart';
 
 class FavoriteRepository {
@@ -17,9 +17,9 @@ class FavoriteRepository {
       await _hiveBox.delete(movie.id);
       if (userId != null) {
         await _firebase
-            .collection("Users")
+            .collection(ConstantKeys.usersCollection)
             .doc(userId)
-            .collection("favorites")
+            .collection(ConstantKeys.favoritesCollection)
             .doc(movie.id.toString())
             .delete();
       }
@@ -27,9 +27,9 @@ class FavoriteRepository {
       await _hiveBox.put(movie.id, movie);
       if (userId != null) {
         await _firebase
-            .collection("Users")
+            .collection(ConstantKeys.usersCollection)
             .doc(userId)
-            .collection("favorites")
+            .collection(ConstantKeys.favoritesCollection)
             .doc(movie.id.toString())
             .set(movie.toJson());
       }
@@ -41,9 +41,9 @@ class FavoriteRepository {
     if (userId == null) return [];
     final snapshot =
         await _firebase
-            .collection("Users")
+            .collection(ConstantKeys.usersCollection)
             .doc(userId)
-            .collection("favorites")
+            .collection(ConstantKeys.favoritesCollection)
             .get();
     return snapshot.docs
         .map((doc) => MovieDetailModel.fromJson(doc.data()))
@@ -52,12 +52,5 @@ class FavoriteRepository {
 
   List<MovieDetailModel> getLocalFavorites() {
     return _hiveBox.values.toList();
-  }
-
-  void saveLocalFavorites(List<MovieDetailModel> favorites) {
-    _hiveBox.clear();
-    for (var movie in favorites) {
-      _hiveBox.put(movie.id, movie);
-    }
   }
 }

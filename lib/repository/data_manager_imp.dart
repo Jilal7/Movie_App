@@ -12,5 +12,5 @@ abstract class DataManagerImp {
 
   Future<CastResponse> getMovieCast(int movieId);
 
-  Future<RelatedMoviesResponseModel> getRelatedMovies();
+  Future<RelatedMovieResponseModel> getRelatedMovies();
 }

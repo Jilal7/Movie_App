@@ -6,7 +6,7 @@ abstract class FavoriteEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class LoadFavorites extends FavoriteEvent {} // screen open
+class LoadFavorites extends FavoriteEvent {}
 
 class ToggleFavorite extends FavoriteEvent {
   final MovieDetailModel movie;

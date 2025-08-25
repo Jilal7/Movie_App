@@ -35,15 +35,13 @@ class DataManager implements DataManagerImp {
     try {
       final response = await _networkApiClient.getMovieCast(movieId);
       return response;
-    } catch (e, s) {
-      print("Error in getMovieCast: $e");
-      print("StackTrace: $s");
+    } catch (e) {
       rethrow;
     }
   }
 
   @override
-  Future<RelatedMoviesResponseModel> getRelatedMovies() async {
+  Future<RelatedMovieResponseModel> getRelatedMovies() async {
     try {
       final response = await _networkApiClient.getRelatedMovies();
       return response;

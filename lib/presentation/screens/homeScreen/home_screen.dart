@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
-import 'package:task11/presentation/widgets/bottom_navigation_bar.dart';
 
 import '../../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../../dataProvider/model/movie_model.dart';

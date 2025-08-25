@@ -1,33 +1,26 @@
+import 'package:json_annotation/json_annotation.dart';
 import 'package:task11/dataProvider/model/related_movie_model.dart';
 
-class RelatedMoviesResponseModel {
-  final int page;
-  final int totalPages;
-  final int totalResults;
-  final List<RelatedMovieModel> results; // ← Correct
+part 'related_movie_response_model.g.dart';
 
-  RelatedMoviesResponseModel({
+@JsonSerializable()
+class RelatedMovieResponseModel {
+  final int page;
+  @JsonKey(name: "total_pages")
+  final int totalPages;
+  @JsonKey(name: "total_results")
+  final int totalResults;
+  final List<RelatedMovieModel> results;
+
+  RelatedMovieResponseModel({
     required this.page,
     required this.totalPages,
     required this.totalResults,
     required this.results,
   });
 
-  factory RelatedMoviesResponseModel.fromJson(Map<String, dynamic> json) {
-    return RelatedMoviesResponseModel(
-      page: json["page"],
-      totalPages: json["total_pages"],
-      totalResults: json["total_results"],
-      results: List<RelatedMovieModel>.from(
-        json["results"].map((x) => RelatedMovieModel.fromJson(x)), // ← Correct
-      ),
-    );
-  }
+  factory RelatedMovieResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$RelatedMovieResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() => {
-    "page": page,
-    "total_pages": totalPages,
-    "total_results": totalResults,
-    "results": List<dynamic>.from(results.map((x) => x.toJson())),
-  };
+  Map<String, dynamic> toJson() => _$RelatedMovieResponseModelToJson(this);
 }

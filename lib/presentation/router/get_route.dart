@@ -7,6 +7,7 @@ import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_bloc.dart';
 import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_event.dart';
 import 'package:task11/businessLogic/bloc/favouritebloc/favorite_bloc.dart';
 import 'package:task11/dataProvider/network/network_api_client.dart';
+import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
 import 'package:task11/presentation/screens/authScreen/login_screen.dart';
@@ -135,7 +136,7 @@ class AppRouter {
                           baseUrl: "https://dummyapi.com/",
                         ),
                       ),
-                    )..add(FetchMovieDetail(634649)),
+                    )..add(FetchMovieDetail(DimensionsResources.INT_634649)),
               ),
               BlocProvider(
                 create: (_) => FavoriteBloc(repository: FavoriteRepository()),

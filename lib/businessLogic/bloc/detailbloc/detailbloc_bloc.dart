@@ -1,4 +1,6 @@
 import 'package:bloc/bloc.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
+import 'package:task11/helper/constant/dimensions_resource.dart';
 
 import '../../../repository/data_manager_imp.dart';
 import 'detailbloc_event.dart';
@@ -23,7 +25,7 @@ class DetailBloc extends Bloc<DetailEvent, DetailState> {
       emit(DetailLoaded(movie: movie, cast: castResponse.cast));
       add(FetchRelatedMovies());
     } catch (e) {
-      emit(DetailError(e.toString()));
+      emit(DetailError(ConstantResources.MOVIE_DETAILED_ERROR));
     }
   }
 
@@ -45,7 +47,7 @@ class DetailBloc extends Bloc<DetailEvent, DetailState> {
         );
       }
     } catch (e) {
-      emit(RelatedMoviesError(e.toString()));
+      emit(RelatedMoviesError(ConstantResources.MOVIE_RELATED_MOVIE_ERROR));
     }
   }
 }

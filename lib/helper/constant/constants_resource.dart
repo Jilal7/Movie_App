@@ -28,6 +28,10 @@ class ConstantResources {
   static const String USER = 'user';
   static const String ERROR = 'error';
   static const String INVALID_CREDENTIAL = "invalid-credential";
+  static const String MOVIE_DETAILED_ERROR = "Failed a movie detail";
+  static const String MOVIE_RELATED_MOVIE_ERROR = "Failed Load Related Movie";
+  static const String MOVIE_FAVOURITE_ERROR = "Failed Load Movie Favourite";
+  static const String MOVIE_ADD_FAVOURITE_ERROR = "Failed Add Movie Favourite";
 
   static const PAPULAR_LIST = "popular";
   static const LAST_MONTH_LIST = "last_month";

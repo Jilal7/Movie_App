@@ -121,12 +121,12 @@ class _NetworkApiClient implements NetworkApiClient {
   }
 
   @override
-  Future<RelatedMoviesResponseModel> getRelatedMovies() async {
+  Future<RelatedMovieResponseModel> getRelatedMovies() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<RelatedMoviesResponseModel>(Options(
+    final _options = _setStreamType<RelatedMovieResponseModel>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -143,9 +143,9 @@ class _NetworkApiClient implements NetworkApiClient {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late RelatedMoviesResponseModel _value;
+    late RelatedMovieResponseModel _value;
     try {
-      _value = RelatedMoviesResponseModel.fromJson(_result.data!);
+      _value = RelatedMovieResponseModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

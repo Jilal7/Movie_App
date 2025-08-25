@@ -22,5 +22,5 @@ abstract class NetworkApiClient {
   Future<CastResponse> getMovieCast(@Path("id") int movieId);
 
   @GET("v1/movies/get-related")
-  Future<RelatedMoviesResponseModel> getRelatedMovies();
+  Future<RelatedMovieResponseModel> getRelatedMovies();
 }

@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import '../../../helper/constant/constants_resource.dart';
 import '../../../repository/favourite_repository.dart';
 import 'favorite_event.dart';
 import 'favorite_state.dart';
@@ -22,19 +23,15 @@ class FavoriteBloc extends Bloc<FavoriteEvent, FavoriteState> {
       final connectivity = await Connectivity().checkConnectivity();
       List<MovieDetailModel> favorites;
 
-      if (connectivity != ConnectivityResult.none) {
-        // internet available → get from Firestore
+      if (connectivity.any((c) => c != ConnectivityResult.none)) {
         favorites = await repository.getFirebaseFavorites();
-        // sync to local Hive
-        repository.saveLocalFavorites(favorites);
       } else {
-        // offline → get from Hive
         favorites = repository.getLocalFavorites();
       }
 
       emit(FavoriteLoaded(favorites));
     } catch (e) {
-      emit(FavoriteError(e.toString()));
+      emit(FavoriteError(ConstantResources.MOVIE_FAVOURITE_ERROR));
     }
   }
 
@@ -43,10 +40,23 @@ class FavoriteBloc extends Bloc<FavoriteEvent, FavoriteState> {
     Emitter<FavoriteState> emit,
   ) async {
     try {
+      final currentState = state;
+
+      if (currentState is FavoriteLoaded) {
+        final favorites = List<MovieDetailModel>.from(currentState.favorites);
+
+        final isFav = favorites.any((m) => m.id == event.movie.id);
+        if (isFav) {
+          favorites.removeWhere((m) => m.id == event.movie.id);
+        } else {
+          favorites.add(event.movie);
+        }
+
+        emit(FavoriteLoaded(favorites));
+      }
       await repository.toggleFavorite(event.movie);
-      add(LoadFavorites());
     } catch (e) {
-      emit(FavoriteError("Failed to toggle favorite: $e"));
+      emit(FavoriteError(ConstantResources.MOVIE_ADD_FAVOURITE_ERROR));
     }
   }
 }

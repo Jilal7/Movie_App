@@ -6,6 +6,8 @@ import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/util/app_utils.dart';
 
+import '../helper/constant/constant_key.dart';
+
 class AuthRepository {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _fireStore = FirebaseFirestore.instance;
@@ -24,12 +26,15 @@ class AuthRepository {
         await user.updateDisplayName(name);
         await user.reload();
 
-        await _fireStore.collection("Users").doc(user.uid).set({
-          "uid": user.uid,
-          "name": name,
-          "email": email,
-          "createdAt": FieldValue.serverTimestamp(),
-        });
+        await _fireStore
+            .collection(ConstantKeys.usersCollection)
+            .doc(user.uid)
+            .set({
+              "uid": user.uid,
+              "name": name,
+              "email": email,
+              "createdAt": FieldValue.serverTimestamp(),
+            });
 
         AppUtils.printMessage(ConstantResources.ACCOUNT_CREATED);
         return user;

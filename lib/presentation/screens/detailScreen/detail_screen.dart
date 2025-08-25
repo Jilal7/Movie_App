@@ -12,6 +12,8 @@ import 'package:task11/dataProvider/model/related_movie_model.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
+import 'package:task11/helper/extention/int_extention.dart';
+import 'package:task11/helper/util/app_utils.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/widgets/custom_button.dart';
 import '../../../businessLogic/bloc/detailbloc/detailbloc_state.dart';
@@ -29,6 +31,12 @@ class DetailScreen extends StatefulWidget {
 }
 
 class _DetailScreenState extends State<DetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<FavoriteBloc>().add(LoadFavorites());
+  }
+
   @override
   Widget build(BuildContext context) {
     final bloc = BlocProvider.of<DetailBloc>(context);
@@ -91,10 +99,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                 if (detailState is! DetailLoaded) {
                                   return const SizedBox.shrink();
                                 }
-
                                 final movie = detailState.movie;
-
-                                // ✅ favState ke andar se favorites list check karo
                                 final isFav =
                                     favState is FavoriteLoaded &&
                                     favState.favorites.any(
@@ -113,8 +118,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                     height: DimensionsResources.D_24.h,
                                     colorFilter: ColorFilter.mode(
                                       isFav
-                                          ? ColorsResource
-                                              .SECONDARY_COLOR // favourite = secondary
+                                          ? ColorsResource.SECONDARY_COLOR
                                           : ColorsResource.WHITE_COLOR,
                                       // not favourite = white
                                       BlendMode.srcIn,
@@ -185,7 +189,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              '${movies.releaseDate}\t|\t${movies.genres[0]}|${movies.rating}',
+                              '${movies.releaseDate}\t|\t${movies.genres[0]}\t|\t${movies.runtime.toRuntimeString()}',
                               style: TextStyle(
                                 color: ColorsResource.DARK_GREY,
                                 fontWeight: FontWeight.w400,
@@ -194,6 +198,16 @@ class _DetailScreenState extends State<DetailScreen> {
                                         .FONT_SIZE_1X_EXTRA_SMALL,
                               ),
                             ),
+                            SvgPicture.asset(
+                              ImageResource.ICON_WATCH,
+                              width: DimensionsResources.D_16.w,
+                              height: DimensionsResources.D_16.h,
+                              colorFilter: ColorFilter.mode(
+                                ColorsResource.DARK_GREY,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+
                             SizedBox(
                               width: DimensionsResources.D_100,
                               height: DimensionsResources.D_16.h,
@@ -209,10 +223,17 @@ class _DetailScreenState extends State<DetailScreen> {
                                   horizontal: DimensionsResources.D_1.w,
                                 ),
                                 itemBuilder:
-                                    (context, _) =>
-                                        Icon(Icons.star, color: Colors.amber),
+                                    (context, _) => SvgPicture.asset(
+                                      ImageResource.ICON_STAR,
+                                      width: DimensionsResources.D_16.w,
+                                      height: DimensionsResources.D_16.h,
+                                      colorFilter: ColorFilter.mode(
+                                        ColorsResource.AMBER_COLOR,
+                                        BlendMode.srcIn,
+                                      ),
+                                    ),
                                 onRatingUpdate: (rating) {
-                                  print(rating);
+                                  AppUtils.printMessage(rating.toString());
                                 },
                               ),
                             ),
@@ -257,7 +278,7 @@ class _DetailScreenState extends State<DetailScreen> {
                         ),
                         SizedBox(height: DimensionsResources.D_8.h),
                         SizedBox(
-                          height: 150.h,
+                          height: DimensionsResources.D_150.h,
                           child: ListView.separated(
                             scrollDirection: Axis.horizontal,
                             itemCount: castList.length,
@@ -269,7 +290,6 @@ class _DetailScreenState extends State<DetailScreen> {
                               return Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  // Role text - center aligned with image
                                   Text(
                                     actor.role,
                                     style: TextStyle(
@@ -283,7 +303,6 @@ class _DetailScreenState extends State<DetailScreen> {
                                   ),
                                   SizedBox(height: 6.h),
 
-                                  // Actor Image
                                   ClipRRect(
                                     child: Image.asset(
                                       actor.profileUrl,
