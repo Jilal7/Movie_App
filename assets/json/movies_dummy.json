@@ -3,132 +3,294 @@
     {
       "id": 1,
       "title": "The Nun",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/nun.png",
-      "backdropPath": "assets/images/nun.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "A priest and a novice investigate the mysterious suicide of a young nun in Romania, uncovering a dark secret within the abbey.",
+      "release_date": "2018",
+      "runtime": 148,
+      "genres": [
+        "Horror",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/nun.png",
+      "backdrop_url": "assets/images/nun.png"
     },
     {
       "id": 2,
       "title": "Avengers",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/adventure.png",
-      "backdropPath": "assets/images/adventure.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "Earth’s mightiest heroes unite to stop Loki and his alien army from enslaving humanity.",
+      "release_date": "2023",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/adventure.png",
+      "backdrop_url": "assets/images/adventure.png"
     },
     {
       "id": 3,
       "title": "Squid Game",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/squid.png",
-      "backdropPath": "assets/images/squid.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "Hundreds of desperate contestants compete in deadly children’s games for a chance at a life-changing prize.",
+      "release_date": "2024",
+      "runtime": 148,
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Survival"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/squid.png",
+      "backdrop_url": "assets/images/squid.png"
     },
     {
       "id": 4,
       "title": "Money Heist",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/money.png",
-      "backdropPath": "assets/images/money.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "A group of robbers led by 'The Professor' carry out the biggest heist in Spanish history while facing intense challenges.",
+      "release_date": "2022",
+      "runtime": 148,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/money.png",
+      "backdrop_url": "assets/images/money.png"
     },
     {
       "id": 5,
       "title": "spider man",
+      "tagline": "The Multiverse unleashed.",
       "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/spider.png",
-      "backdropPath": "assets/images/spider.png"
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/spider.png",
+      "backdrop_url": "assets/images/spider.png"
     },
     {
       "id": 6,
       "title": "Justice League",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/justice.png",
-      "backdropPath": "assets/images/justice.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "Batman and Wonder Woman assemble a team of superheroes to save Earth from a catastrophic invasion led by Steppenwolf.",
+      "release_date": "2024",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/justice.png",
+      "backdrop_url": "assets/images/justice.png"
     }
   ],
   "last_month": [
     {
       "id": 7,
       "title": "Squid Game",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/squid.png",
-      "backdropPath": "assets/images/squid.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "Desperate players risk their lives in a deadly contest, where survival depends on winning traditional children's games.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Survival"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/squid.png",
+      "backdrop_url": "assets/images/squid.png"
     },
     {
       "id": 8,
       "title": "Money Heist",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/money.png",
-      "backdropPath": "assets/images/money.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "As the heist unfolds, relationships and loyalties are tested within the group of robbers.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/money.png",
+      "backdrop_url": "assets/images/money.png"
     },
     {
       "id": 9,
       "title": "spider man",
+      "tagline": "The Multiverse unleashed.",
       "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/spider.png",
-      "backdropPath": "assets/images/spider.png"
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/spider.png",
+      "backdrop_url": "assets/images/spider.png"
     },
     {
       "id": 10,
       "title": "Justice League",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/justice.png",
-      "backdropPath": "assets/images/justice.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "Superman returns to help the Justice League defeat a powerful alien threat before Earth is destroyed.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/justice.png",
+      "backdrop_url": "assets/images/justice.png"
     },
     {
       "id": 11,
       "title": "The Nun",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/nun.png",
-      "backdropPath": "assets/images/nun.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "The horrifying origin of Valak is revealed when investigators explore a cursed abbey in Romania.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Horror",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/nun.png",
+      "backdrop_url": "assets/images/nun.png"
     },
     {
       "id": 12,
       "title": "Avengers",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/adventure.png",
-      "backdropPath": "assets/images/adventure.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "The Avengers assemble for the first time to face an intergalactic invasion led by Loki.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/adventure.png",
+      "backdrop_url": "assets/images/adventure.png"
     }
   ],
   "last_6_month": [
     {
       "id": 13,
       "title": "Squid Game",
+      "tagline": "The Multiverse unleashed.",
       "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/squid.png",
-      "backdropPath": "assets/images/squid.png"
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Survival"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/squid.png",
+      "backdrop_url": "assets/images/squid.png"
     },
     {
       "id": 14,
       "title": "Money Heist",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/money.png",
-      "backdropPath": "assets/images/money.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "The Professor’s meticulous plan is put to the test as police close in and tensions rise inside the Royal Mint.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/money.png",
+      "backdrop_url": "assets/images/money.png"
     },
     {
       "id": 15,
       "title": "Spider Man:No Way Home",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/spider.png",
-      "backdropPath": "assets/images/spider.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "Peter Parker turns to Doctor Strange to erase the world’s memory of his identity, unleashing chaos in the multiverse.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Sci-Fi",
+        "Adventure"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/spider.png",
+      "backdrop_url": "assets/images/spider.png"
     },
     {
       "id": 16,
       "title": "Justice League",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/justice.png",
-      "backdropPath": "assets/images/justice.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "The Justice League must overcome their differences to save the planet from an ancient cosmic threat.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/justice.png",
+      "backdrop_url": "assets/images/justice.png"
     },
     {
       "id": 17,
       "title": "The Nun",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/nun.png",
-      "backdropPath": "assets/images/nun.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "A haunting evil emerges as the origins of the demon Valak are revealed in terrifying detail.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Horror",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/nun.png",
+      "backdrop_url": "assets/images/nun.png"
     },
     {
       "id": 18,
       "title": "Avengers",
-      "overview": "spider man explores Peter Parker’s journey after his identity as Spider-Man is exposed, throwing his life into chaos.",
-      "posterPath": "assets/images/adventure.png",
-      "backdropPath": "assets/images/adventure.png"
+      "tagline": "The Multiverse unleashed.",
+      "overview": "Heroes from across the globe must set aside their differences and unite to defend Earth.",
+      "release_date": "2021",
+      "runtime": 148,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Sci-Fi"
+      ],
+      "rating": 8.7,
+      "poster_url": "assets/images/adventure.png",
+      "backdrop_url": "assets/images/adventure.png"
     }
   ]
 }

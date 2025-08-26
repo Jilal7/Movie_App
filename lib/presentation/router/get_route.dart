@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task11/businessLogic/bloc/bottom_nav_bloc/bottom_nav_cubit.dart';
+import 'package:task11/businessLogic/bloc/searchbloc/search_bloc.dart';
 import 'package:task11/dataProvider/network/network_api_client.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
@@ -10,6 +11,7 @@ import 'package:task11/presentation/screens/authScreen/login_screen.dart';
 import 'package:task11/presentation/screens/authScreen/new_password_screen.dart';
 import 'package:task11/presentation/screens/authScreen/otp_verification_screen.dart';
 import 'package:task11/presentation/screens/authScreen/signup_screen.dart';
+import 'package:task11/presentation/screens/genresScreen/genres_screen.dart';
 import 'package:task11/presentation/screens/homeScreen/home_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/onboarding_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/splash_screen.dart';
@@ -132,11 +134,15 @@ class AppRouter {
                       ),
                     )..add(LoadAllMoviesEvent()),
               ),
-              BlocProvider(create: (_) => BottomNavCubit()),
+              BlocProvider(create: (_) => SearchBloc()),
             ],
             child: const SearchScreen(),
           );
         },
+      ),
+      GoRoute(
+        path: Genres_SCREEN_ROUTE,
+        builder: (context, state) => const GenresScreen(),
       ),
     ],
     errorBuilder:

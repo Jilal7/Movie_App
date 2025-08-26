@@ -25,4 +25,8 @@ class ImageResource {
   static const ICON_UNSELECTED_FAVOURITE = '${DIR_ICON}unselected_fav.svg';
   static const ICON_UNSELECTED_SEARCH = '${DIR_ICON}unselected_search.svg';
   static const ICON_UNSELECTED_GENRES = '${DIR_ICON}unselected_genres.svg';
+  static const ICON_CROSS = '${DIR_ICON}cross.svg';
+  static const ICON_PLAY = '${DIR_ICON}play.svg';
+  static const ICON_RECORDER = '${DIR_ICON}recorder.svg';
+  static const ICON_BACK = '${DIR_ICON}back.svg';
 }
