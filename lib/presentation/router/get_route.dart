@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task11/businessLogic/bloc/bottom_nav_bloc/bottom_nav_cubit.dart';
+import 'package:task11/businessLogic/bloc/genresbloc/genres_bloc.dart';
 import 'package:task11/businessLogic/bloc/searchbloc/search_bloc.dart';
 import 'package:task11/dataProvider/network/network_api_client.dart';
 import 'package:task11/presentation/router/route_constants.dart';
@@ -142,7 +143,27 @@ class AppRouter {
       ),
       GoRoute(
         path: Genres_SCREEN_ROUTE,
-        builder: (context, state) => const GenresScreen(),
+        builder: (context, state) {
+          final dio = Dio();
+          dio.interceptors.add(NetworkInterceptor());
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => GenreBloc()),
+              BlocProvider(
+                create:
+                    (_) => HomeBloc(
+                      dataManager: DataManager(
+                        networkApiClient: NetworkApiClient(
+                          dio,
+                          baseUrl: "https://dummyapi.com/",
+                        ),
+                      ),
+                    )..add(LoadAllMoviesEvent()),
+              ),
+            ],
+            child: const GenresScreen(),
+          );
+        },
       ),
     ],
     errorBuilder:

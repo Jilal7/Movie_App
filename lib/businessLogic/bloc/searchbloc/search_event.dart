@@ -14,6 +14,5 @@ class SearchMovies extends SearchEvent {
 
 class ClearSearch extends SearchEvent {
   @override
-  // TODO: implement props
   List<Object?> get props => [];
 }

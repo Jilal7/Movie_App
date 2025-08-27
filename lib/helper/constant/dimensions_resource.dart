@@ -79,6 +79,7 @@ class DimensionsResources {
   static const double D_741 = 741.0;
 
   static const double D_1_2 = 1.2;
+  static const double D_1_4 = 1.4;
 
   static const int INT_0 = 0;
   static const int INT_1 = 1;

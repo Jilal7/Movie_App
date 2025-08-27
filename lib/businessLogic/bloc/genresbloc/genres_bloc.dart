@@ -1,6 +1,5 @@
-// genres_bloc.dart
-
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task11/helper/constant/strings_resource.dart';
 import 'genres_event.dart';
 import 'genres_state.dart';
 
@@ -9,38 +8,38 @@ class GenreBloc extends Bloc<GenreEvent, GenreState> {
     : super(
         GenreState(
           genres: {
-            "All": false,
-            "Horror": false,
-            "Action": false,
-            "Thriller": false,
-            "Drama": false,
-            "Comedy": false,
-            "Fantasy": false,
-            "Sci-fi": false,
-            "History": false,
-            "Anime": false,
-            "Romantic": false,
-            "Crime": false,
+            StringResources.STR_ALL: true,
+            StringResources.STR_FANTASY: false,
+            StringResources.STR_HORROR: false,
+            StringResources.STR_SCIFI: false,
+            StringResources.STR_ACTION: false,
+            StringResources.STR_HISTORY: false,
+            StringResources.STR_THRILLER: false,
+            StringResources.STR_ANIME: false,
+            StringResources.STR_DRAMA: false,
+            StringResources.STR_ROMANTIC: false,
+            StringResources.STR_COMEDY: false,
+            StringResources.STR_CRIME: false,
           },
-          sortBy: null, // No default sort
+          selectedSort: StringResources.STR_MOST_POPULAR,
         ),
       ) {
-    // Toggle genre logic
-    on<ToggleGenre>((event, emit) {
-      final current = Map<String, bool>.from(state.genres);
+    on<ToggleGenreEvent>((event, emit) {
+      final updatedGenres = Map<String, bool>.from(state.genres);
 
-      if (event.genreName == "All") {
-        current.updateAll((key, value) => key == "All");
+      if (event.genreName == StringResources.STR_ALL) {
+        updatedGenres.updateAll((key, value) => key == StringResources.STR_ALL);
       } else {
-        current["All"] = false;
-        current[event.genreName] = !(current[event.genreName] ?? false);
+        updatedGenres[StringResources.STR_ALL] = false;
+        updatedGenres[event.genreName] =
+            !(updatedGenres[event.genreName] ?? false);
       }
 
-      emit(state.copyWith(genres: current));
+      emit(state.copyWith(genres: updatedGenres));
     });
 
-    on<ChangeSort>((event, emit) {
-      emit(state.copyWith(sortBy: event.sortBy));
+    on<ChangeSortEvent>((event, emit) {
+      emit(state.copyWith(selectedSort: event.sort));
     });
   }
 }

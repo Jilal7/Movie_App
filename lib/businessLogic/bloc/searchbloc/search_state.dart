@@ -13,4 +13,7 @@ class SearchLoaded extends SearchState {
   final List<dynamic> filteredMovies;
 
   SearchLoaded(this.filteredMovies);
+
+  @override
+  List<Object?> get props => [filteredMovies];
 }

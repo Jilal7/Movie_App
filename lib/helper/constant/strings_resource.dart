@@ -75,5 +75,24 @@ class StringResources {
   static final String STR_LAST_SIX_MONTH = 'Last 6 Month';
   static final String STR_LOAD_MOVIE_ERROR = 'Failed to load movies';
   static final String STR_RESULT = 'Results';
-  static final String STR_GENRES = 'Genres';
+  static final String STR_GENRES_TITLE = 'Genres';
+  static final String STR_SORT_BY = 'SORT BY';
+  static final String STR_GENRES = 'GENRES';
+  static final String SRR_APPLY_SETTING = 'Apply Settings';
+  static final String STR_MOST_RELEVANT = 'Most Relevant';
+  static final String STR_MOST_POPULAR = 'Most Popular';
+  static final String STR_MOST_RECENT = 'Most Recent';
+
+  static const String STR_ALL = "All";
+  static const String STR_FANTASY = "Fantasy";
+  static const String STR_HORROR = "Horror";
+  static const String STR_SCIFI = "Sci-fi";
+  static const String STR_ACTION = "Action";
+  static const String STR_HISTORY = "History";
+  static const String STR_THRILLER = "Thriller";
+  static const String STR_ANIME = "Anime";
+  static const String STR_DRAMA = "Drama";
+  static const String STR_ROMANTIC = "Romantic";
+  static const String STR_COMEDY = "Comedy";
+  static const String STR_CRIME = "Crime";
 }

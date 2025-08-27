@@ -1,15 +1,22 @@
+import 'package:equatable/equatable.dart';
 import 'package:task11/helper/enum/sort_movie.dart';
 
-abstract class GenreEvent {}
+abstract class GenreEvent extends Equatable {}
 
-class ToggleGenre extends GenreEvent {
+class ToggleGenreEvent extends GenreEvent {
   final String genreName;
 
-  ToggleGenre(this.genreName);
+  ToggleGenreEvent(this.genreName);
+
+  @override
+  List<Object?> get props => [genreName];
 }
 
-class ChangeSort extends GenreEvent {
-  final SortBy sortBy;
+class ChangeSortEvent extends GenreEvent {
+  final String sort;
 
-  ChangeSort(this.sortBy);
+  ChangeSortEvent(this.sort);
+
+  @override
+  List<Object?> get props => [sort];
 }
