@@ -7,6 +7,8 @@ import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_bloc.dart';
 import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_event.dart';
 import 'package:task11/businessLogic/bloc/favouritebloc/favorite_bloc.dart';
 import 'package:task11/dataProvider/network/network_api_client.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
@@ -78,7 +80,7 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: "https://dummyapi.com/",
+                          baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
                     )..add(LoadAllMoviesEvent()),
@@ -133,10 +135,10 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: "https://dummyapi.com/",
+                          baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
-                    )..add(FetchMovieDetail(DimensionsResources.INT_634649)),
+                    ),
               ),
               BlocProvider(
                 create: (_) => FavoriteBloc(repository: FavoriteRepository()),
@@ -147,7 +149,7 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: Favourite_SCREEN_ROUTE,
+        path: FAVOURITE_SCREEN_ROUTE,
         builder: (context, state) {
           return const FavouriteScreen();
         },

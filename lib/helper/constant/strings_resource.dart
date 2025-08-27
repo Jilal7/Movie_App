@@ -82,4 +82,5 @@ class StringResources {
   static final String STR_RELATED_MOVIE = 'Related Movies';
   static final String STR_FAVOURITE = 'Favorites';
   static final String STR_NO_FAVOURITE_YET = 'No favorites yet';
+  static final String STR_REMOVE_FAVOURITE = 'Remove Favorite';
 }

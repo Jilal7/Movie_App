@@ -50,3 +50,5 @@ class RelatedMoviesError extends DetailState {
   @override
   List<Object?> get props => [message];
 }
+
+class DetailTempLoading extends DetailState {}

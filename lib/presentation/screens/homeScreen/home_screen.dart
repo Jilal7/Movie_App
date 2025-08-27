@@ -19,67 +19,69 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorsResource.PRIMARY_COLOR,
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () async {
-            context.read<HomeBloc>().add(LoadAllMoviesEvent());
-          },
-          child: SingleChildScrollView(
-            physics: AlwaysScrollableScrollPhysics(),
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    ColorsResource.TRANSPARENT_COLOR,
-                    ColorsResource.LIGHT_RED_COLOR,
-                    ColorsResource.LIGHT_BLACK_COLOR,
-                  ],
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomCenter,
-                  stops: [
-                    DimensionsResources.D_0_4,
-                    DimensionsResources.D_0_5,
-                    DimensionsResources.D_0_58,
-                  ],
-                ),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          context.read<HomeBloc>().add(LoadAllMoviesEvent());
+        },
+        child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  ColorsResource.TRANSPARENT_COLOR,
+                  ColorsResource.LIGHT_RED_COLOR,
+                  ColorsResource.LIGHT_BLACK_COLOR,
+                ],
+                begin: Alignment.topRight,
+                end: Alignment.bottomCenter,
+                stops: [
+                  DimensionsResources.D_0_4,
+                  DimensionsResources.D_0_5,
+                  DimensionsResources.D_0_58,
+                ],
               ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: DimensionsResources.D_16.sp,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MovieCarousel(),
+                SizedBox(height: DimensionsResources.D_10.sp),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: DimensionsResources.D_16.sp,
+                  ),
+                  child: Column(
+                    children: [
+                      MovieSectionHorizontal(
+                        title: StringResources.STR_PAPULAR_TODAY,
+                        category: ConstantResources.PAPULAR_LIST,
+                      ),
+                      MovieSectionHorizontal(
+                        title: StringResources.STR_LAST_MONT,
+                        category: ConstantResources.LAST_MONTH_LIST,
+                      ),
+                      BlocBuilder<HomeBloc, HomeState>(
+                        builder: (context, state) {
+                          if (state is HomeLoading) {
+                            return MovieSectionGrid<MovieModel>(
+                              title: StringResources.STR_LAST_SIX_MONTH,
+                              movies: [],
+                              isLoading: true,
+                            );
+                          } else if (state is HomeLoaded) {
+                            return MovieSectionGrid<MovieModel>(
+                              title: StringResources.STR_LAST_SIX_MONTH,
+                              movies: state.last6MonthMovies,
+                            );
+                          }
+                          return SizedBox.shrink();
+                        },
+                      ),
+                    ],
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MovieCarousel(),
-                    SizedBox(height: DimensionsResources.D_10.sp),
-                    MovieSectionHorizontal(
-                      title: StringResources.STR_PAPULAR_TODAY,
-                      category: ConstantResources.PAPULAR_LIST,
-                    ),
-                    MovieSectionHorizontal(
-                      title: StringResources.STR_LAST_MONT,
-                      category: ConstantResources.LAST_MONTH_LIST,
-                    ),
-                    BlocBuilder<HomeBloc, HomeState>(
-                      builder: (context, state) {
-                        if (state is HomeLoading) {
-                          return MovieSectionGrid<MovieModel>(
-                            title: StringResources.STR_LAST_SIX_MONTH,
-                            movies: [],
-                            isLoading: true,
-                          );
-                        } else if (state is HomeLoaded) {
-                          return MovieSectionGrid<MovieModel>(
-                            title: StringResources.STR_LAST_SIX_MONTH,
-                            movies: state.last6MonthMovies,
-                          );
-                        }
-                        return SizedBox.shrink();
-                      },
-                    ),
-                  ],
-                ),
-              ),
+              ],
             ),
           ),
         ),

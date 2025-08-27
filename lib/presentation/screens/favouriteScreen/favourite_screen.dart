@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/presentation/router/route_constants.dart';
@@ -42,7 +43,7 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
                 borderRadius: BorderRadius.circular(
                   DimensionsResources.D_12.sp,
                 ),
-                color: ColorsResource.GREY,
+                color: ColorsResource.DARK_GREY,
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(
@@ -139,13 +140,59 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
                             ),
                           ),
                           subtitle: Text(movie.releaseDate),
-                          trailing: SvgPicture.asset(
-                            ImageResource.ICON_VERT,
-                            width: DimensionsResources.D_24.w,
-                            height: DimensionsResources.D_24.h,
-                            colorFilter: ColorFilter.mode(
-                              ColorsResource.WHITE_COLOR,
-                              BlendMode.srcIn,
+                          trailing: PopupMenuButton<String>(
+                            color: Colors.white,
+                            elevation: DimensionsResources.D_6,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(
+                                DimensionsResources.D_12.r,
+                              ),
+                            ),
+
+                            onSelected: (value) {
+                              if (value == ConstantResources.REMOVE_FAVOURITE) {
+                                context.read<FavoriteBloc>().add(
+                                  ToggleFavorite(movie),
+                                );
+                              }
+                            },
+                            itemBuilder:
+                                (context) => [
+                                  PopupMenuItem(
+                                    value: ConstantResources.REMOVE_FAVOURITE,
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: DimensionsResources.D_6.sp,
+                                      vertical: DimensionsResources.D_6.sp,
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        SizedBox(
+                                          width: DimensionsResources.D_8,
+                                        ),
+                                        Text(
+                                          StringResources.STR_REMOVE_FAVOURITE,
+                                          style: TextStyle(
+                                            color:
+                                                ColorsResource.SECONDARY_COLOR,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize:
+                                                DimensionsResources
+                                                    .FONT_SIZE_SMALL
+                                                    .sp,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                            child: SvgPicture.asset(
+                              ImageResource.ICON_VERT,
+                              width: DimensionsResources.D_24.w,
+                              height: DimensionsResources.D_24.h,
+                              colorFilter: ColorFilter.mode(
+                                ColorsResource.WHITE_COLOR,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           ),
                         );

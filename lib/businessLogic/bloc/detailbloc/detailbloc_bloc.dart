@@ -12,13 +12,22 @@ class DetailBloc extends Bloc<DetailEvent, DetailState> {
   DetailBloc({required this.dataManager}) : super(DetailInitial()) {
     on<FetchMovieDetail>(_onFetchMovieDetail);
     on<FetchRelatedMovies>(_onFetchRelatedMovies);
+    on<ShowLoader>(_onShowLoader);
+  }
+
+  Future<void> _onShowLoader(
+    ShowLoader event,
+    Emitter<DetailState> emit,
+  ) async {
+    emit(DetailLoading()); // bas ek loader state
+    await Future.delayed(const Duration(seconds: 3));
+    add(FetchMovieDetail(event.movieId));
   }
 
   Future<void> _onFetchMovieDetail(
     FetchMovieDetail event,
     Emitter<DetailState> emit,
   ) async {
-    emit(DetailLoading());
     try {
       final movie = await dataManager.getMovieDetail(event.movieId);
       final castResponse = await dataManager.getMovieCast(event.movieId);

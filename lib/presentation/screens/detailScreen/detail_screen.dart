@@ -34,6 +34,7 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   void initState() {
     super.initState();
+    context.read<DetailBloc>().add(ShowLoader(DimensionsResources.INT_634649));
     context.read<FavoriteBloc>().add(LoadFavorites());
   }
 
@@ -45,6 +46,13 @@ class _DetailScreenState extends State<DetailScreen> {
       body: BlocBuilder<DetailBloc, DetailState>(
         bloc: bloc,
         builder: (context, state) {
+          if (state is DetailTempLoading || state is DetailLoading) {
+            return Center(
+              child: CircularProgressIndicator(
+                color: ColorsResource.SECONDARY_COLOR,
+              ),
+            );
+          }
           if (state is DetailLoaded && state.relatedMovies.isEmpty) {
             context.read<DetailBloc>().add(FetchRelatedMovies());
           }
@@ -188,7 +196,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              '${movies.releaseDate}\t|\t${movies.genres[0]}\t|\t${movies.runtime.toRuntimeString()}',
+                              '${movies.releaseDate}\t|\t${movies.genres[DimensionsResources.INT_0]}\t|\t${movies.runtime.toRuntimeString()}',
                               style: TextStyle(
                                 color: ColorsResource.DARK_GREY,
                                 fontWeight: FontWeight.w400,
@@ -300,7 +308,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                     ),
                                     textAlign: TextAlign.center,
                                   ),
-                                  SizedBox(height: 6.h),
+                                  SizedBox(height: DimensionsResources.D_6.h),
 
                                   ClipRRect(
                                     child: Image.asset(
@@ -310,7 +318,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                       fit: BoxFit.cover,
                                     ),
                                   ),
-                                  SizedBox(height: 6.h),
+                                  SizedBox(height: DimensionsResources.D_6.h),
                                   SizedBox(
                                     width: DimensionsResources.D_72.w,
                                     child: Text(
