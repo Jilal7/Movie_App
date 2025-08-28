@@ -73,4 +73,14 @@ class StringResources {
   static final String STR_LAST_MONT = 'Last Month';
   static final String STR_LAST_SIX_MONTH = 'Last 6 Month';
   static final String STR_LOAD_MOVIE_ERROR = 'Failed to load movies';
+  static final String STR_SINOPSIS = 'Sinopsis';
+  static final String STR_CAST = 'Cast';
+  static final String STR_PLAY_TRAILER = 'Play Trailer';
+  static final String STR_READ_MORE = 'Read More';
+  static final String STR_READ_LESS = 'Read Less';
+  static final String STR_WATCH_NOW = 'Watch Now';
+  static final String STR_RELATED_MOVIE = 'Related Movies';
+  static final String STR_FAVOURITE = 'Favorites';
+  static final String STR_NO_FAVOURITE_YET = 'No favorites yet';
+  static final String STR_REMOVE_FAVOURITE = 'Remove Favorite';
 }

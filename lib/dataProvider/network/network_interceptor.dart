@@ -18,16 +18,32 @@ class NetworkInterceptor extends Interceptor {
   }
 
   @override
+  @override
   void onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
     await _ensureMappingLoaded();
 
-    final path = options.path;
-    if (_endpointMapping != null && _endpointMapping!.containsKey(path)) {
-      final mockFilePath = _endpointMapping![path];
-      final String jsonStr = await rootBundle.loadString(mockFilePath);
+    final requestPath = options.path;
+
+    String? matchedFilePath;
+
+    if (_endpointMapping != null) {
+      _endpointMapping!.forEach((key, value) {
+        if (key.contains('{id}')) {
+          final basePath = key.replaceAll('{id}', '');
+          if (requestPath.startsWith(basePath)) {
+            matchedFilePath = value;
+          }
+        } else if (key == requestPath) {
+          matchedFilePath = value;
+        }
+      });
+    }
+
+    if (matchedFilePath != null) {
+      final String jsonStr = await rootBundle.loadString(matchedFilePath!);
       final jsonResponse = json.decode(jsonStr);
 
       return handler.resolve(
