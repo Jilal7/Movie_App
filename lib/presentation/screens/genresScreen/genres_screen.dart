@@ -42,7 +42,7 @@ class GenresScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(
                           DimensionsResources.D_12.sp,
                         ),
-                        color: ColorsResource.DARK_GREY,
+                        color: ColorsResource.TOP_BAR_COLOR,
                       ),
                       child: Padding(
                         padding: EdgeInsets.symmetric(

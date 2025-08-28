@@ -57,7 +57,7 @@ class _SearchScreen extends State<SearchScreen> {
                     borderRadius: BorderRadius.circular(
                       DimensionsResources.D_12.sp,
                     ),
-                    color: ColorsResource.SEARCH_BAR_COLOR,
+                    color: ColorsResource.TOP_BAR_COLOR,
                   ),
                   child: Padding(
                     padding: EdgeInsets.symmetric(

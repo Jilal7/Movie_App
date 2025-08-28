@@ -43,7 +43,7 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
                 borderRadius: BorderRadius.circular(
                   DimensionsResources.D_12.sp,
                 ),
-                color: ColorsResource.DARK_GREY,
+                color: ColorsResource.TOP_BAR_COLOR,
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(
