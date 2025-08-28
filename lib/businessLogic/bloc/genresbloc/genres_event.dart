@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:task11/helper/enum/sort_movie.dart';
 
 abstract class GenreEvent extends Equatable {}
 

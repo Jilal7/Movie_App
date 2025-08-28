@@ -155,7 +155,7 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: Search_SCREEN_ROUTE,
+        path: SEARCH_SCREEN_ROUTE,
         builder: (context, state) {
           final dio = Dio();
           dio.interceptors.add(NetworkInterceptor());
@@ -180,7 +180,7 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: Genres_SCREEN_ROUTE,
+        path: GENRES_SCREEN_ROUTE,
         builder: (context, state) {
           final dio = Dio();
           dio.interceptors.add(NetworkInterceptor());

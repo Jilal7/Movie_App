@@ -47,39 +47,34 @@ class HomeScreen extends StatelessWidget {
               children: [
                 MovieCarousel(),
                 SizedBox(height: DimensionsResources.D_10.sp),
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: DimensionsResources.D_16.sp,
-                  ),
-                  child: Column(
-                    children: [
-                      MovieSectionHorizontal(
-                        title: StringResources.STR_PAPULAR_TODAY,
-                        category: ConstantResources.PAPULAR_LIST,
-                      ),
-                      MovieSectionHorizontal(
-                        title: StringResources.STR_LAST_MONT,
-                        category: ConstantResources.LAST_MONTH_LIST,
-                      ),
-                      BlocBuilder<HomeBloc, HomeState>(
-                        builder: (context, state) {
-                          if (state is HomeLoading) {
-                            return MovieSectionGrid<MovieModel>(
-                              title: StringResources.STR_LAST_SIX_MONTH,
-                              movies: [],
-                              isLoading: true,
-                            );
-                          } else if (state is HomeLoaded) {
-                            return MovieSectionGrid<MovieModel>(
-                              title: StringResources.STR_LAST_SIX_MONTH,
-                              movies: state.last6MonthMovies,
-                            );
-                          }
-                          return SizedBox.shrink();
-                        },
-                      ),
-                    ],
-                  ),
+                Column(
+                  children: [
+                    MovieSectionHorizontal(
+                      title: StringResources.STR_PAPULAR_TODAY,
+                      category: ConstantResources.PAPULAR_LIST,
+                    ),
+                    MovieSectionHorizontal(
+                      title: StringResources.STR_LAST_MONT,
+                      category: ConstantResources.LAST_MONTH_LIST,
+                    ),
+                    BlocBuilder<HomeBloc, HomeState>(
+                      builder: (context, state) {
+                        if (state is HomeLoading) {
+                          return MovieSectionGrid<MovieModel>(
+                            title: StringResources.STR_LAST_SIX_MONTH,
+                            movies: [],
+                            isLoading: true,
+                          );
+                        } else if (state is HomeLoaded) {
+                          return MovieSectionGrid<MovieModel>(
+                            title: StringResources.STR_LAST_SIX_MONTH,
+                            movies: state.last6MonthMovies,
+                          );
+                        }
+                        return SizedBox.shrink();
+                      },
+                    ),
+                  ],
                 ),
               ],
             ),

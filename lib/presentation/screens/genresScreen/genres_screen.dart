@@ -9,6 +9,7 @@ import 'package:task11/businessLogic/bloc/genresbloc/genres_event.dart';
 import 'package:task11/businessLogic/bloc/genresbloc/genres_state.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/presentation/widgets/custom_button.dart';
+import 'package:task11/presentation/widgets/custom_checkbox.dart';
 
 import '../../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../../helper/constant/colors_resource.dart';
@@ -112,44 +113,12 @@ class GenresScreen extends StatelessWidget {
                                       children: [
                                         Transform.scale(
                                           scale: DimensionsResources.D_1_4,
-                                          child: Checkbox(
+                                          child: CustomCheckbox(
                                             value: isSelected,
                                             onChanged:
                                                 (value) => context
                                                     .read<GenreBloc>()
                                                     .add(ChangeSortEvent(sort)),
-                                            materialTapTargetSize:
-                                                MaterialTapTargetSize
-                                                    .shrinkWrap,
-                                            visualDensity:
-                                                VisualDensity.compact,
-                                            activeColor:
-                                                ColorsResource.SECONDARY_COLOR,
-                                            checkColor:
-                                                ColorsResource.PRIMARY_COLOR,
-                                            fillColor:
-                                                WidgetStateProperty.resolveWith(
-                                                  (states) {
-                                                    if (states.contains(
-                                                      WidgetState.selected,
-                                                    )) {
-                                                      return ColorsResource
-                                                          .SECONDARY_COLOR;
-                                                    }
-                                                    return ColorsResource
-                                                        .DARK_GREY;
-                                                  },
-                                                ),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(
-                                                    DimensionsResources.D_10.r,
-                                                  ),
-                                              side: BorderSide.none,
-                                            ),
-                                            side: BorderSide(
-                                              color: Colors.transparent,
-                                            ),
                                           ),
                                         ),
                                         SizedBox(
@@ -172,7 +141,7 @@ class GenresScreen extends StatelessWidget {
                                 }).toList(),
                           ),
                           const Divider(
-                            color: ColorsResource.DARK_GREY,
+                            color: ColorsResource.DIVIDER_COLOR,
                             thickness: DimensionsResources.D_2,
                           ),
                           SizedBox(height: DimensionsResources.D_20.h),
@@ -208,7 +177,7 @@ class GenresScreen extends StatelessWidget {
                                           children: [
                                             Transform.scale(
                                               scale: DimensionsResources.D_1_4,
-                                              child: Checkbox(
+                                              child: CustomCheckbox(
                                                 value:
                                                     state.genres[genre] ??
                                                     false,
@@ -217,39 +186,6 @@ class GenresScreen extends StatelessWidget {
                                                     ToggleGenreEvent(genre),
                                                   );
                                                 },
-                                                materialTapTargetSize:
-                                                    MaterialTapTargetSize
-                                                        .shrinkWrap,
-                                                visualDensity:
-                                                    VisualDensity.compact,
-                                                checkColor:
-                                                    ColorsResource
-                                                        .PRIMARY_COLOR,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                        DimensionsResources
-                                                            .D_10
-                                                            .r,
-                                                      ),
-                                                  side: BorderSide.none,
-                                                ),
-                                                side: BorderSide(
-                                                  color: Colors.transparent,
-                                                ),
-                                                fillColor:
-                                                    WidgetStateProperty.resolveWith(
-                                                      (states) {
-                                                        if (states.contains(
-                                                          WidgetState.selected,
-                                                        )) {
-                                                          return ColorsResource
-                                                              .SECONDARY_COLOR;
-                                                        }
-                                                        return ColorsResource
-                                                            .DARK_GREY;
-                                                      },
-                                                    ),
                                               ),
                                             ),
                                             SizedBox(
@@ -396,7 +332,9 @@ class GenresScreen extends StatelessWidget {
                                           },
                                           separatorBuilder:
                                               (context, index) => Divider(
-                                                color: ColorsResource.DARK_GREY,
+                                                color:
+                                                    ColorsResource
+                                                        .DIVIDER_COLOR,
                                                 thickness:
                                                     DimensionsResources.D_1,
                                               ),

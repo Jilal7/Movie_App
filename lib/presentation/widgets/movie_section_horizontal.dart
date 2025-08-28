@@ -24,55 +24,58 @@ class MovieSectionHorizontal extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = BlocProvider.of<HomeBloc>(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: TextStyle(
-            color: ColorsResource.WHITE_COLOR,
-            fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-            fontWeight: FontWeight.w500,
+    return Padding(
+      padding: EdgeInsets.only(left: DimensionsResources.D_16.sp),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              color: ColorsResource.WHITE_COLOR,
+              fontSize: DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-        ),
-        SizedBox(height: DimensionsResources.D_10.sp),
-        BlocBuilder<HomeBloc, HomeState>(
-          bloc: bloc,
-          builder: (context, state) {
-            if (state is HomeLoaded) {
-              List<MovieModel> movies = [];
+          SizedBox(height: DimensionsResources.D_10.sp),
+          BlocBuilder<HomeBloc, HomeState>(
+            bloc: bloc,
+            builder: (context, state) {
+              if (state is HomeLoaded) {
+                List<MovieModel> movies = [];
 
-              if (category == ConstantResources.PAPULAR_LIST) {
-                movies = state.popularMovies;
-              } else if (category == ConstantResources.LAST_MONTH_LIST) {
-                movies = state.lastMonthMovies;
-              } else if (category == ConstantResources.LAST_SIX_MONTH_LIST) {
-                movies = state.last6MonthMovies;
+                if (category == ConstantResources.PAPULAR_LIST) {
+                  movies = state.popularMovies;
+                } else if (category == ConstantResources.LAST_MONTH_LIST) {
+                  movies = state.lastMonthMovies;
+                } else if (category == ConstantResources.LAST_SIX_MONTH_LIST) {
+                  movies = state.last6MonthMovies;
+                }
+
+                return SizedBox(
+                  height: DimensionsResources.D_190.h,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+
+                    itemCount: movies.length,
+                    separatorBuilder:
+                        (_, __) => SizedBox(width: DimensionsResources.D_20.w),
+                    itemBuilder:
+                        (context, index) => MovieCard(movie: movies[index]),
+                  ),
+                );
+              } else if (state is HomeLoading) {
+                return SizedBox(
+                  height: DimensionsResources.D_203.h,
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              } else {
+                return const SizedBox.shrink();
               }
-
-              return SizedBox(
-                height: DimensionsResources.D_190.h,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-
-                  itemCount: movies.length,
-                  separatorBuilder:
-                      (_, __) => SizedBox(width: DimensionsResources.D_20.w),
-                  itemBuilder:
-                      (context, index) => MovieCard(movie: movies[index]),
-                ),
-              );
-            } else if (state is HomeLoading) {
-              return SizedBox(
-                height: DimensionsResources.D_203.h,
-                child: Center(child: CircularProgressIndicator()),
-              );
-            } else {
-              return const SizedBox.shrink();
-            }
-          },
-        ),
-      ],
+            },
+          ),
+        ],
+      ),
     );
   }
 }

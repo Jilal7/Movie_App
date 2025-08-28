@@ -14,6 +14,7 @@ import 'package:task11/presentation/router/route_constants.dart';
 import '../../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../../businessLogic/bloc/searchbloc/search_event.dart';
 import '../../../helper/constant/images_resource.dart';
+import '../../widgets/custom_textfield.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -74,35 +75,21 @@ class _SearchScreen extends State<SearchScreen> {
                             BlendMode.srcIn,
                           ),
                         ),
-
+                        SizedBox(width: DimensionsResources.D_12.w),
                         Expanded(
                           child: BlocBuilder<SearchBloc, SearchState>(
                             builder: (context, state) {
-                              return TextField(
-                                controller: _controller,
-                                style: TextStyle(
-                                  color: ColorsResource.WHITE_COLOR,
-                                  fontSize:
-                                      DimensionsResources.FONT_SIZE_SMALL.sp,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                cursorColor: ColorsResource.WHITE_COLOR,
-                                decoration: InputDecoration(
+                              return Expanded(
+                                child: CustomTextField(
+                                  controller: _controller,
                                   hintText: StringResources.STR_HINT_SEARCH,
-                                  hintStyle: TextStyle(
-                                    color: ColorsResource.WHITE_COLOR,
+                                  style: TextStyle(
                                     fontSize:
-                                        DimensionsResources
-                                            .FONT_SIZE_1X_EXTRA_SMALL
-                                            .sp,
-                                    fontWeight: FontWeight.w400,
+                                        DimensionsResources.FONT_SIZE_SMALL.sp,
+                                    color: ColorsResource.WHITE_COLOR,
+                                    fontWeight: FontWeight.w500,
                                   ),
-                                  border: InputBorder.none,
-                                  isDense: true,
-                                  contentPadding: EdgeInsets.symmetric(
-                                    vertical: DimensionsResources.D_12.h,
-                                    horizontal: DimensionsResources.D_8.w,
-                                  ),
+                                  showBorder: false,
                                   suffixIcon:
                                       _controller.text.isNotEmpty
                                           ? GestureDetector(
@@ -136,17 +123,17 @@ class _SearchScreen extends State<SearchScreen> {
                                     maxWidth: DimensionsResources.D_24.w,
                                     maxHeight: DimensionsResources.D_24.h,
                                   ),
+                                  onChanged: (value) async {
+                                    final response =
+                                        await context
+                                            .read<HomeBloc>()
+                                            .dataManager
+                                            .getMovies();
+                                    context.read<SearchBloc>().add(
+                                      SearchMovies(value, response.popular),
+                                    );
+                                  },
                                 ),
-                                onChanged: (value) async {
-                                  final response =
-                                      await context
-                                          .read<HomeBloc>()
-                                          .dataManager
-                                          .getMovies();
-                                  context.read<SearchBloc>().add(
-                                    SearchMovies(value, response.popular),
-                                  );
-                                },
                               );
                             },
                           ),
@@ -277,7 +264,7 @@ class _SearchScreen extends State<SearchScreen> {
                                   },
                                   separatorBuilder:
                                       (context, index) => Divider(
-                                        color: ColorsResource.DARK_GREY,
+                                        color: ColorsResource.DIVIDER_COLOR,
                                         thickness: DimensionsResources.D_1,
                                       ),
                                 ),

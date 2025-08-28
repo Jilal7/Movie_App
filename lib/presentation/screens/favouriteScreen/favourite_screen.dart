@@ -34,183 +34,196 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
     return SafeArea(
       child: Scaffold(
         backgroundColor: ColorsResource.PRIMARY_COLOR,
-        body: Column(
-          children: [
-            Container(
-              width: DimensionsResources.D_343.w,
-              height: DimensionsResources.D_52.h,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(
-                  DimensionsResources.D_12.sp,
-                ),
-                color: ColorsResource.TOP_BAR_COLOR,
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: DimensionsResources.D_14.sp,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    GestureDetector(
-                      onTap: () => context.push(HOME_SCREEN_ROUTE),
-                      child: SvgPicture.asset(
-                        ImageResource.ICON_BACK,
-                        width: DimensionsResources.D_24.w,
-                        height: DimensionsResources.D_24.h,
-                        colorFilter: ColorFilter.mode(
-                          ColorsResource.WHITE_COLOR,
-                          BlendMode.srcIn,
-                        ),
-                      ),
+        body: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: DimensionsResources.D_16.sp,
+          ),
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.only(top: DimensionsResources.D_12.sp),
+                child: Container(
+                  width: DimensionsResources.D_343.w,
+                  height: DimensionsResources.D_52.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(
+                      DimensionsResources.D_12.sp,
                     ),
-                    Text(
-                      StringResources.STR_FAVOURITE,
-                      style: TextStyle(
-                        color: ColorsResource.WHITE_COLOR,
-                        fontSize: DimensionsResources.FONT_SIZE_MEDIUM.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    color: ColorsResource.TOP_BAR_COLOR,
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: DimensionsResources.D_14.sp,
                     ),
-                    SvgPicture.asset(
-                      ImageResource.ICON_SELECTED_FAVOURITE,
-                      width: DimensionsResources.D_24.w,
-                      height: DimensionsResources.D_24.h,
-                      colorFilter: ColorFilter.mode(
-                        ColorsResource.WHITE_COLOR,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(height: DimensionsResources.D_30),
-            BlocBuilder<FavoriteBloc, FavoriteState>(
-              builder: (context, state) {
-                if (state is FavoriteLoading) {
-                  return Center(child: CircularProgressIndicator());
-                } else if (state is FavoriteLoaded) {
-                  final favorites = state.favorites;
-                  if (favorites.isEmpty) {
-                    return Center(
-                      child: Text(
-                        StringResources.STR_NO_FAVOURITE_YET,
-                        style: TextStyle(
-                          color: ColorsResource.WHITE_COLOR,
-                          fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    );
-                  }
-                  return Expanded(
-                    child: ListView.separated(
-                      itemCount: favorites.length,
-                      itemBuilder: (context, index) {
-                        final movie = favorites[index];
-                        return ListTile(
-                          onTap: () {
-                            context.push(DETAIL_SCREEN_ROUTE);
-                          },
-                          leading: ClipRRect(
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                Image.asset(
-                                  movie.posterUrl,
-                                  width: DimensionsResources.D_60.w,
-                                  height: DimensionsResources.D_70.h,
-                                  fit: BoxFit.cover,
-                                ),
-                                SvgPicture.asset(
-                                  ImageResource.ICON_PLAY,
-                                  width: DimensionsResources.D_24.w,
-                                  height: DimensionsResources.D_24.h,
-                                ),
-                              ],
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        GestureDetector(
+                          onTap: () => context.push(HOME_SCREEN_ROUTE),
+                          child: SvgPicture.asset(
+                            ImageResource.ICON_BACK,
+                            width: DimensionsResources.D_24.w,
+                            height: DimensionsResources.D_24.h,
+                            colorFilter: ColorFilter.mode(
+                              ColorsResource.WHITE_COLOR,
+                              BlendMode.srcIn,
                             ),
                           ),
-                          title: Text(
-                            movie.title,
-                            style: TextStyle(
-                              color: ColorsResource.WHITE_COLOR,
-                              fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        ),
+                        Text(
+                          StringResources.STR_FAVOURITE,
+                          style: TextStyle(
+                            color: ColorsResource.WHITE_COLOR,
+                            fontSize: DimensionsResources.FONT_SIZE_MEDIUM.sp,
+                            fontWeight: FontWeight.w600,
                           ),
-                          subtitle: Text(movie.releaseDate),
-                          trailing: PopupMenuButton<String>(
-                            color: Colors.white,
-                            elevation: DimensionsResources.D_6,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                DimensionsResources.D_12.r,
-                              ),
-                            ),
-
-                            onSelected: (value) {
-                              if (value == ConstantResources.REMOVE_FAVOURITE) {
-                                context.read<FavoriteBloc>().add(
-                                  ToggleFavorite(movie),
-                                );
-                              }
+                        ),
+                        SvgPicture.asset(
+                          ImageResource.ICON_SELECTED_FAVOURITE,
+                          width: DimensionsResources.D_24.w,
+                          height: DimensionsResources.D_24.h,
+                          colorFilter: ColorFilter.mode(
+                            ColorsResource.WHITE_COLOR,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: DimensionsResources.D_30),
+              BlocBuilder<FavoriteBloc, FavoriteState>(
+                builder: (context, state) {
+                  if (state is FavoriteLoading) {
+                    return Center(child: CircularProgressIndicator());
+                  } else if (state is FavoriteLoaded) {
+                    final favorites = state.favorites;
+                    if (favorites.isEmpty) {
+                      return Center(
+                        child: Text(
+                          StringResources.STR_NO_FAVOURITE_YET,
+                          style: TextStyle(
+                            color: ColorsResource.WHITE_COLOR,
+                            fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      );
+                    }
+                    return Expanded(
+                      child: ListView.separated(
+                        padding: EdgeInsets.zero,
+                        itemCount: favorites.length,
+                        itemBuilder: (context, index) {
+                          final movie = favorites[index];
+                          return ListTile(
+                            onTap: () {
+                              context.push(DETAIL_SCREEN_ROUTE);
                             },
-                            itemBuilder:
-                                (context) => [
-                                  PopupMenuItem(
-                                    value: ConstantResources.REMOVE_FAVOURITE,
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: DimensionsResources.D_6.sp,
-                                      vertical: DimensionsResources.D_6.sp,
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        SizedBox(
-                                          width: DimensionsResources.D_8,
-                                        ),
-                                        Text(
-                                          StringResources.STR_REMOVE_FAVOURITE,
-                                          style: TextStyle(
-                                            color:
-                                                ColorsResource.SECONDARY_COLOR,
-                                            fontWeight: FontWeight.w500,
-                                            fontSize:
-                                                DimensionsResources
-                                                    .FONT_SIZE_SMALL
-                                                    .sp,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                            leading: ClipRRect(
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  Image.asset(
+                                    movie.posterUrl,
+                                    width: DimensionsResources.D_60.w,
+                                    height: DimensionsResources.D_70.h,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  SvgPicture.asset(
+                                    ImageResource.ICON_PLAY,
+                                    width: DimensionsResources.D_24.w,
+                                    height: DimensionsResources.D_24.h,
                                   ),
                                 ],
-                            child: SvgPicture.asset(
-                              ImageResource.ICON_VERT,
-                              width: DimensionsResources.D_24.w,
-                              height: DimensionsResources.D_24.h,
-                              colorFilter: ColorFilter.mode(
-                                ColorsResource.WHITE_COLOR,
-                                BlendMode.srcIn,
                               ),
                             ),
-                          ),
-                        );
-                      },
-                      separatorBuilder:
-                          (context, index) => Divider(
-                            color: ColorsResource.DARK_GREY,
-                            thickness: DimensionsResources.D_1,
-                          ),
-                    ),
-                  );
-                } else if (state is FavoriteError) {
-                  return Center(child: Text(state.message));
-                }
-                return const SizedBox.shrink();
-              },
-            ),
-          ],
+                            title: Text(
+                              movie.title,
+                              style: TextStyle(
+                                color: ColorsResource.WHITE_COLOR,
+                                fontSize:
+                                    DimensionsResources.FONT_SIZE_SMALL.sp,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: Text(movie.releaseDate),
+                            trailing: PopupMenuButton<String>(
+                              color: Colors.white,
+                              elevation: DimensionsResources.D_6,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  DimensionsResources.D_12.r,
+                                ),
+                              ),
+
+                              onSelected: (value) {
+                                if (value ==
+                                    ConstantResources.REMOVE_FAVOURITE) {
+                                  context.read<FavoriteBloc>().add(
+                                    ToggleFavorite(movie),
+                                  );
+                                }
+                              },
+                              itemBuilder:
+                                  (context) => [
+                                    PopupMenuItem(
+                                      value: ConstantResources.REMOVE_FAVOURITE,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: DimensionsResources.D_6.sp,
+                                        vertical: DimensionsResources.D_6.sp,
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          SizedBox(
+                                            width: DimensionsResources.D_8,
+                                          ),
+                                          Text(
+                                            StringResources
+                                                .STR_REMOVE_FAVOURITE,
+                                            style: TextStyle(
+                                              color:
+                                                  ColorsResource
+                                                      .SECONDARY_COLOR,
+                                              fontWeight: FontWeight.w500,
+                                              fontSize:
+                                                  DimensionsResources
+                                                      .FONT_SIZE_SMALL
+                                                      .sp,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                              child: SvgPicture.asset(
+                                ImageResource.ICON_VERT,
+                                width: DimensionsResources.D_24.w,
+                                height: DimensionsResources.D_24.h,
+                                colorFilter: ColorFilter.mode(
+                                  ColorsResource.WHITE_COLOR,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                        separatorBuilder:
+                            (context, index) => Divider(
+                              color: ColorsResource.DIVIDER_COLOR,
+                              thickness: DimensionsResources.D_1,
+                            ),
+                      ),
+                    );
+                  } else if (state is FavoriteError) {
+                    return Center(child: Text(state.message));
+                  }
+                  return const SizedBox.shrink();
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
