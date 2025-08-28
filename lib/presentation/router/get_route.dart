@@ -4,14 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task11/businessLogic/bloc/bottom_nav_bloc/bottom_nav_cubit.dart';
 import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_bloc.dart';
-import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_event.dart';
 import 'package:task11/businessLogic/bloc/favouritebloc/favorite_bloc.dart';
 import 'package:task11/businessLogic/bloc/genresbloc/genres_bloc.dart';
 import 'package:task11/businessLogic/bloc/searchbloc/search_bloc.dart';
 import 'package:task11/dataProvider/network/network_api_client.dart';
 import 'package:task11/helper/constant/constants_resource.dart';
-import 'package:task11/helper/constant/constants_resource.dart';
-import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
 import 'package:task11/presentation/screens/authScreen/login_screen.dart';
@@ -21,7 +18,6 @@ import 'package:task11/presentation/screens/authScreen/signup_screen.dart';
 import 'package:task11/presentation/screens/genresScreen/genres_screen.dart';
 import 'package:task11/presentation/screens/detailScreen/detail_screen.dart';
 import 'package:task11/presentation/screens/favouriteScreen/favourite_screen.dart';
-import 'package:task11/presentation/screens/homeScreen/home_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/onboarding_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/splash_screen.dart';
 import 'package:task11/presentation/screens/authScreen/change_password_screen.dart';
@@ -172,7 +168,7 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: "https://dummyapi.com/",
+                          baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
                     )..add(LoadAllMoviesEvent()),
@@ -197,7 +193,7 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: "https://dummyapi.com/",
+                          baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
                     )..add(LoadAllMoviesEvent()),

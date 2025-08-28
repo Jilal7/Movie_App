@@ -32,7 +32,5 @@ class ImageResource {
   static const ICON_WATCH = '${DIR_ICON}watch.svg';
   static const ICON_STAR = '${DIR_ICON}star.svg';
   static const ICON_CROSS = '${DIR_ICON}cross.svg';
-  static const ICON_PLAY = '${DIR_ICON}play.svg';
   static const ICON_RECORDER = '${DIR_ICON}recorder.svg';
-  static const ICON_BACK = '${DIR_ICON}back.svg';
 }

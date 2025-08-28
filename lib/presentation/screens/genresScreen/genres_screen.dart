@@ -298,6 +298,11 @@ class GenresScreen extends StatelessWidget {
                                           itemBuilder: (context, index) {
                                             final movie = movies[index];
                                             return ListTile(
+                                              onTap: () {
+                                                context.push(
+                                                  DETAIL_SCREEN_ROUTE,
+                                                );
+                                              },
                                               contentPadding: EdgeInsets.zero,
                                               leading: ClipRRect(
                                                 child: Image.asset(

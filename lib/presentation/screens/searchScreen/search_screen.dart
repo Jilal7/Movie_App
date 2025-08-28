@@ -211,7 +211,7 @@ class _SearchScreen extends State<SearchScreen> {
                                       contentPadding: EdgeInsets.zero,
                                       onTap:
                                           () =>
-                                              context.push(Genres_SCREEN_ROUTE),
+                                              context.push(DETAIL_SCREEN_ROUTE),
                                       leading: ClipRRect(
                                         child: Image.asset(
                                           movie.posterPath,

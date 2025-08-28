@@ -23,7 +23,6 @@ class SvgUtils {
     const SvgAssetLoader(ImageResource.ICON_PLAY),
     const SvgAssetLoader(ImageResource.ICON_RECORDER),
     const SvgAssetLoader(ImageResource.ICON_BACK),
-    const SvgAssetLoader(ImageResource.ICON_PLAY),
     const SvgAssetLoader(ImageResource.ICON_KEBAB),
     const SvgAssetLoader(ImageResource.ICON_STAR),
   ];
