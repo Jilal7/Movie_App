@@ -76,6 +76,10 @@ class CustomButton extends StatelessWidget {
                   isIcon!,
                   height: DimensionsResources.D_20.h,
                   width: DimensionsResources.D_20.w,
+                  colorFilter: ColorFilter.mode(
+                    ColorsResource.PRIMARY_COLOR,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
               SizedBox(width: DimensionsResources.D_6.w),

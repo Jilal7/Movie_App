@@ -9,3 +9,5 @@ const NEW_PASSWORD_SCREEN_ROUTE = "/newPassword";
 const PASSWORD_CHANGE_SCREEN_ROUTE = "/passwordChangeRoute";
 const Search_SCREEN_ROUTE = "/searchRoute";
 const Genres_SCREEN_ROUTE = "/genresRoute";
+const DETAIL_SCREEN_ROUTE = "/detailRoute";
+const FAVOURITE_SCREEN_ROUTE = "/favouriteRoute";

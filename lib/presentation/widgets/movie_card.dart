@@ -1,12 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:task11/dataProvider/model/movie_model.dart';
+import 'package:go_router/go_router.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
+import 'package:task11/presentation/router/route_constants.dart';
 
 import '../../helper/constant/dimensions_resource.dart';
 
-class MovieCard extends StatelessWidget {
-  final MovieModel movie;
+class MovieCard<T> extends StatelessWidget {
+  final T movie;
   final double width;
   final double height;
 
@@ -19,29 +20,37 @@ class MovieCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final title = (movie as dynamic).title;
+    final posterPath = (movie as dynamic).posterPath;
+
     return SizedBox(
       width: width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            movie.title,
+            title,
             style: TextStyle(
               color: ColorsResource.WHITE_COLOR,
-              fontSize: DimensionsResources.FONT_SIZE_SMALL.sp,
+              fontSize: DimensionsResources.FONT_SIZE_1X_EXTRA_SMALL,
               fontWeight: FontWeight.w500,
             ),
             maxLines: DimensionsResources.INT_1,
             overflow: TextOverflow.ellipsis,
           ),
-          SizedBox(height: DimensionsResources.D_8.sp),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(DimensionsResources.D_8.sp),
-            child: Image.asset(
-              movie.posterPath,
-              width: width,
-              height: height,
-              fit: BoxFit.cover,
+          SizedBox(height: DimensionsResources.D_8.h),
+          GestureDetector(
+            onTap: () {
+              context.push(DETAIL_SCREEN_ROUTE);
+            },
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(DimensionsResources.D_8.h),
+              child: Image.asset(
+                posterPath,
+                width: width,
+                height: height,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ],

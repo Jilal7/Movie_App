@@ -3,9 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task11/businessLogic/bloc/bottom_nav_bloc/bottom_nav_cubit.dart';
+import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_bloc.dart';
+import 'package:task11/businessLogic/bloc/detailbloc/detailbloc_event.dart';
+import 'package:task11/businessLogic/bloc/favouritebloc/favorite_bloc.dart';
 import 'package:task11/businessLogic/bloc/genresbloc/genres_bloc.dart';
 import 'package:task11/businessLogic/bloc/searchbloc/search_bloc.dart';
 import 'package:task11/dataProvider/network/network_api_client.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
+import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/screens/authScreen/forget_password_screen.dart';
 import 'package:task11/presentation/screens/authScreen/login_screen.dart';
@@ -13,21 +19,25 @@ import 'package:task11/presentation/screens/authScreen/new_password_screen.dart'
 import 'package:task11/presentation/screens/authScreen/otp_verification_screen.dart';
 import 'package:task11/presentation/screens/authScreen/signup_screen.dart';
 import 'package:task11/presentation/screens/genresScreen/genres_screen.dart';
+import 'package:task11/presentation/screens/detailScreen/detail_screen.dart';
+import 'package:task11/presentation/screens/favouriteScreen/favourite_screen.dart';
 import 'package:task11/presentation/screens/homeScreen/home_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/onboarding_screen.dart';
 import 'package:task11/presentation/screens/onboardingScreen/splash_screen.dart';
 import 'package:task11/presentation/screens/authScreen/change_password_screen.dart';
 import 'package:task11/presentation/screens/searchScreen/search_screen.dart';
 import 'package:task11/repository/data_manager.dart';
+import 'package:task11/repository/favourite_repository.dart';
 
 import '../../businessLogic/bloc/authbloc/auth_bloc.dart';
 import '../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../dataProvider/network/network_interceptor.dart';
 import '../../repository/auth_repository.dart';
+import '../screens/bottom_Nav/bottom_nav_screen.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: Search_SCREEN_ROUTE,
+    initialLocation: SPLASH_SCREEN_ROUTE,
     routes: [
       GoRoute(
         path: SPLASH_SCREEN_ROUTE,
@@ -74,14 +84,14 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: "https://dummyapi.com/",
+                          baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
                     )..add(LoadAllMoviesEvent()),
               ),
               BlocProvider(create: (_) => BottomNavCubit()),
             ],
-            child: const HomeScreen(),
+            child: BottomNavScreen(),
           );
         },
       ),
@@ -115,6 +125,38 @@ class AppRouter {
       GoRoute(
         path: PASSWORD_CHANGE_SCREEN_ROUTE,
         builder: (context, state) => const ChangePasswordScreen(),
+      ),
+      GoRoute(
+        path: DETAIL_SCREEN_ROUTE,
+        builder: (context, state) {
+          final dio = Dio();
+          dio.interceptors.add(NetworkInterceptor());
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create:
+                    (_) => DetailBloc(
+                      dataManager: DataManager(
+                        networkApiClient: NetworkApiClient(
+                          dio,
+                          baseUrl: ConstantResources.BASE_URL,
+                        ),
+                      ),
+                    ),
+              ),
+              BlocProvider(
+                create: (_) => FavoriteBloc(repository: FavoriteRepository()),
+              ),
+            ],
+            child: const DetailScreen(),
+          );
+        },
+      ),
+      GoRoute(
+        path: FAVOURITE_SCREEN_ROUTE,
+        builder: (context, state) {
+          return const FavouriteScreen();
+        },
       ),
       GoRoute(
         path: Search_SCREEN_ROUTE,
