@@ -38,7 +38,6 @@ class StringResources {
   static final String STR_PASSWORD = 'Password';
   static final String STR_CONFIRM_PASSWORD = 'Confirm Password';
   static final String STR_HOME_SCREEN = 'Home Screen';
-  static final String STR_FONTS = 'Poppins';
   static String STR_HINT_TEXT_Email = 'ali@gmail.com';
   static String STR_INVALID_CREDENTIAL = 'Invalid email or password';
 
