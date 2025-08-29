@@ -13,7 +13,9 @@ class _NetworkApiClient implements NetworkApiClient {
     this._dio, {
     this.baseUrl,
     this.errorLogger,
-  });
+  }) {
+    baseUrl ??= 'https://api.themoviedb.org/3/';
+  }
 
   final Dio _dio;
 
@@ -22,9 +24,9 @@ class _NetworkApiClient implements NetworkApiClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<MoviesResponseModel> getMovies() async {
+  Future<MoviesResponseModel> getMovies(int page) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'page': page};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<MoviesResponseModel>(Options(
@@ -34,7 +36,7 @@ class _NetworkApiClient implements NetworkApiClient {
     )
         .compose(
           _dio.options,
-          'v1/movies/get-all',
+          'trending/movie/day',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -55,6 +57,39 @@ class _NetworkApiClient implements NetworkApiClient {
   }
 
   @override
+  Future<PopularMoviesResponseModel> getPopularMovies(int page) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'page': page};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PopularMoviesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'movie/popular',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PopularMoviesResponseModel _value;
+    try {
+      _value = PopularMoviesResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<MovieDetailModel> getMovieDetail(int movieId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -67,7 +102,7 @@ class _NetworkApiClient implements NetworkApiClient {
     )
         .compose(
           _dio.options,
-          'v1/movies/get-detail/${movieId}',
+          'movie/${movieId}',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -100,7 +135,7 @@ class _NetworkApiClient implements NetworkApiClient {
     )
         .compose(
           _dio.options,
-          'v1/movies/get-cast/${movieId}',
+          'movie/${movieId}/credits',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -121,7 +156,7 @@ class _NetworkApiClient implements NetworkApiClient {
   }
 
   @override
-  Future<RelatedMovieResponseModel> getRelatedMovies() async {
+  Future<RelatedMovieResponseModel> getRelatedMovies(int movieId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -133,7 +168,7 @@ class _NetworkApiClient implements NetworkApiClient {
     )
         .compose(
           _dio.options,
-          'v1/movies/get-related',
+          'movie/${movieId}/similar',
           queryParameters: queryParameters,
           data: _data,
         )

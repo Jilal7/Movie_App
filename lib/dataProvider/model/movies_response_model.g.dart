@@ -8,21 +8,19 @@ part of 'movies_response_model.dart';
 
 MoviesResponseModel _$MoviesResponseModelFromJson(Map<String, dynamic> json) =>
     MoviesResponseModel(
-      popular: (json['popular'] as List<dynamic>)
+      page: (json['page'] as num).toInt(),
+      results: (json['results'] as List<dynamic>)
           .map((e) => MovieModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      lastMonth: (json['last_month'] as List<dynamic>)
-          .map((e) => MovieModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      last6Month: (json['last_6_month'] as List<dynamic>)
-          .map((e) => MovieModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      totalPages: (json['total_pages'] as num).toInt(),
+      totalResults: (json['total_results'] as num).toInt(),
     );
 
 Map<String, dynamic> _$MoviesResponseModelToJson(
         MoviesResponseModel instance) =>
     <String, dynamic>{
-      'popular': instance.popular,
-      'last_month': instance.lastMonth,
-      'last_6_month': instance.last6Month,
+      'page': instance.page,
+      'results': instance.results,
+      'total_pages': instance.totalPages,
+      'total_results': instance.totalResults,
     };

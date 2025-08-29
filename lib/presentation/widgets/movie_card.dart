@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 
+import '../../helper/constant/constants_resource.dart';
 import '../../helper/constant/dimensions_resource.dart';
 
 class MovieCard<T> extends StatelessWidget {
@@ -45,8 +46,8 @@ class MovieCard<T> extends StatelessWidget {
             },
             child: ClipRRect(
               borderRadius: BorderRadius.circular(DimensionsResources.D_8.h),
-              child: Image.asset(
-                posterPath,
+              child: Image.network(
+                "${ConstantResources.IMAGE_URL}$posterPath",
                 width: width,
                 height: height,
                 fit: BoxFit.cover,

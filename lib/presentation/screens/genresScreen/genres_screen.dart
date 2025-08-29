@@ -241,8 +241,8 @@ class GenresScreen extends StatelessWidget {
                                               },
                                               contentPadding: EdgeInsets.zero,
                                               leading: ClipRRect(
-                                                child: Image.asset(
-                                                  movie.posterPath,
+                                                child: Image.network(
+                                                  movie.posterPath!,
                                                   width:
                                                       DimensionsResources
                                                           .D_60
@@ -268,7 +268,7 @@ class GenresScreen extends StatelessWidget {
                                                 ),
                                               ),
                                               subtitle: Text(
-                                                movie.releaseDate,
+                                                movie.releaseDate!,
                                                 style: TextStyle(
                                                   color:
                                                       ColorsResource.DARK_GREY,

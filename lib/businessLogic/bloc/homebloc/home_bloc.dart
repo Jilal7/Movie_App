@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:task11/helper/constant/dimensions_resource.dart';
 import '../../../dataProvider/model/movie_model.dart';
 import '../../../helper/constant/strings_resource.dart';
 import '../../../repository/data_manager.dart';
@@ -21,12 +22,17 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(HomeLoading());
     try {
-      final response = await dataManager.getMovies();
+      final response = await dataManager.getMovies(DimensionsResources.INT_1);
+      final papularResponse = await dataManager.getPopularMovies(
+        DimensionsResources.INT_1,
+      );
+
       emit(
         HomeLoaded(
-          popularMovies: response.popular,
-          lastMonthMovies: response.lastMonth,
-          last6MonthMovies: response.last6Month,
+          todayTrending: response.results,
+          popularMovies: papularResponse.results,
+          lastMonthMovies: papularResponse.results,
+          last6MonthMovies: papularResponse.results,
         ),
       );
     } catch (e) {

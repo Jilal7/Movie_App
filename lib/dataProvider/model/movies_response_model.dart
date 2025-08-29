@@ -5,16 +5,18 @@ part 'movies_response_model.g.dart';
 
 @JsonSerializable()
 class MoviesResponseModel {
-  final List<MovieModel> popular;
-  @JsonKey(name: 'last_month')
-  final List<MovieModel> lastMonth;
-  @JsonKey(name: 'last_6_month')
-  final List<MovieModel> last6Month;
+  final int page;
+  final List<MovieModel> results;
+  @JsonKey(name: "total_pages")
+  final int totalPages;
+  @JsonKey(name: "total_results")
+  final int totalResults;
 
   MoviesResponseModel({
-    required this.popular,
-    required this.lastMonth,
-    required this.last6Month,
+    required this.page,
+    required this.results,
+    required this.totalPages,
+    required this.totalResults,
   });
 
   factory MoviesResponseModel.fromJson(Map<String, dynamic> json) =>

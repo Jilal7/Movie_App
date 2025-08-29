@@ -46,7 +46,7 @@ class DetailBloc extends Bloc<DetailEvent, DetailState> {
       final currentState = state;
       if (currentState is DetailLoaded) {
         emit(RelatedMoviesLoading());
-        final response = await dataManager.getRelatedMovies();
+        final response = await dataManager.getRelatedMovies(315635);
         emit(
           DetailLoaded(
             movie: currentState.movie,

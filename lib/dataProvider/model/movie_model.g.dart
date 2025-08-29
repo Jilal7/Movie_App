@@ -7,29 +7,40 @@ part of 'movie_model.dart';
 // **************************************************************************
 
 MovieModel _$MovieModelFromJson(Map<String, dynamic> json) => MovieModel(
+      adult: json['adult'] as bool,
+      backdropPath: json['backdrop_path'] as String?,
       id: (json['id'] as num).toInt(),
       title: json['title'] as String,
-      tagline: json['tagline'] as String,
+      originalTitle: json['original_title'] as String,
       overview: json['overview'] as String,
-      releaseDate: json['release_date'] as String,
-      runtime: (json['runtime'] as num).toInt(),
-      genres:
-          (json['genres'] as List<dynamic>).map((e) => e as String).toList(),
-      rating: (json['rating'] as num).toDouble(),
-      posterPath: json['poster_url'] as String,
-      backdropPath: json['backdrop_url'] as String,
+      posterPath: json['poster_path'] as String?,
+      mediaType: json['media_type'] as String?,
+      originalLanguage: json['original_language'] as String,
+      genreIds: (json['genre_ids'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
+      popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
+      releaseDate: json['release_date'] as String?,
+      video: json['video'] as bool,
+      voteAverage: (json['vote_average'] as num?)?.toDouble() ?? 0.0,
+      voteCount: (json['vote_count'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$MovieModelToJson(MovieModel instance) =>
     <String, dynamic>{
+      'adult': instance.adult,
+      'backdrop_path': instance.backdropPath,
       'id': instance.id,
       'title': instance.title,
-      'tagline': instance.tagline,
+      'original_title': instance.originalTitle,
       'overview': instance.overview,
+      'poster_path': instance.posterPath,
+      'media_type': instance.mediaType,
+      'original_language': instance.originalLanguage,
+      'genre_ids': instance.genreIds,
+      'popularity': instance.popularity,
       'release_date': instance.releaseDate,
-      'runtime': instance.runtime,
-      'genres': instance.genres,
-      'rating': instance.rating,
-      'poster_url': instance.posterPath,
-      'backdrop_url': instance.backdropPath,
+      'video': instance.video,
+      'vote_average': instance.voteAverage,
+      'vote_count': instance.voteCount,
     };

@@ -4,31 +4,61 @@ part 'movie_model.g.dart';
 
 @JsonSerializable()
 class MovieModel {
+  final bool adult;
+
+  @JsonKey(name: "backdrop_path")
+  final String? backdropPath;
+
   final int id;
   final String title;
-  final String tagline;
+
+  @JsonKey(name: "original_title")
+  final String originalTitle;
+
   final String overview;
-  @JsonKey(name: 'release_date')
-  final String releaseDate;
-  final int runtime;
-  final List<String> genres;
-  final double rating;
-  @JsonKey(name: 'poster_url')
-  final String posterPath;
-  @JsonKey(name: 'backdrop_url')
-  final String backdropPath;
+
+  @JsonKey(name: "poster_path")
+  final String? posterPath;
+
+  @JsonKey(name: "media_type")
+  final String? mediaType;
+
+  @JsonKey(name: "original_language")
+  final String originalLanguage;
+
+  @JsonKey(name: "genre_ids")
+  final List<int> genreIds;
+
+  @JsonKey(name: "popularity", defaultValue: 0.0)
+  final double popularity;
+
+  @JsonKey(name: "release_date")
+  final String? releaseDate;
+
+  final bool video;
+
+  @JsonKey(name: "vote_average", defaultValue: 0.0)
+  final double voteAverage;
+
+  @JsonKey(name: "vote_count", defaultValue: 0)
+  final int voteCount;
 
   MovieModel({
+    required this.adult,
+    this.backdropPath,
     required this.id,
     required this.title,
-    required this.tagline,
+    required this.originalTitle,
     required this.overview,
-    required this.releaseDate,
-    required this.runtime,
-    required this.genres,
-    required this.rating,
-    required this.posterPath,
-    required this.backdropPath,
+    this.posterPath,
+    this.mediaType,
+    required this.originalLanguage,
+    required this.genreIds,
+    this.popularity = 0.0,
+    this.releaseDate,
+    required this.video,
+    this.voteAverage = 0.0,
+    this.voteCount = 0,
   });
 
   factory MovieModel.fromJson(Map<String, dynamic> json) =>

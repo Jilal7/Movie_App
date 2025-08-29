@@ -1,6 +1,2 @@
 {
-  "v1/movies/get-all": "assets/json/movies_dummy.json",
-  "v1/movies/get-detail/{id}": "assets/json/movie_detail.json",
-  "v1/movies/get-cast/{id}": "assets/json/cast.json",
-  "v1/movies/get-related": "assets/json/related_movie.json"
 }

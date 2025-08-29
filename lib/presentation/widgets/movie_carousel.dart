@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:task11/helper/constant/colors_resource.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/images_resource.dart';
 
 import '../../businessLogic/bloc/homebloc/home_bloc.dart';
@@ -24,7 +25,7 @@ class _MovieCarouselState extends State<MovieCarousel> {
     return BlocBuilder<HomeBloc, HomeState>(
       builder: (context, state) {
         if (state is HomeLoaded) {
-          final movies = state.last6MonthMovies;
+          final movies = state.todayTrending;
           return CarouselSlider.builder(
             itemCount: movies.length,
             itemBuilder: (context, index, realIndex) {
@@ -36,10 +37,8 @@ class _MovieCarouselState extends State<MovieCarousel> {
                       SizedBox(
                         width: DimensionsResources.D_375.w,
                         height: DimensionsResources.D_472.h,
-                        child: Image.asset(
-                          movie.backdropPath.isNotEmpty
-                              ? movie.backdropPath
-                              : ImageResource.IMAGE_SPIDER,
+                        child: Image.network(
+                          "${ConstantResources.IMAGE_URL}${movie.posterPath}",
                           fit: BoxFit.cover,
                         ),
                       ),

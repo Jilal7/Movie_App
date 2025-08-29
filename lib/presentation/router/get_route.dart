@@ -80,7 +80,7 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: ConstantResources.BASE_URL,
+                          // baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
                     )..add(LoadAllMoviesEvent()),
@@ -135,7 +135,7 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: ConstantResources.BASE_URL,
+                          // baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
                     ),
@@ -168,7 +168,7 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: ConstantResources.BASE_URL,
+                          // baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
                     )..add(LoadAllMoviesEvent()),
@@ -193,7 +193,7 @@ class AppRouter {
                       dataManager: DataManager(
                         networkApiClient: NetworkApiClient(
                           dio,
-                          baseUrl: ConstantResources.BASE_URL,
+                          // baseUrl: ConstantResources.BASE_URL,
                         ),
                       ),
                     )..add(LoadAllMoviesEvent()),

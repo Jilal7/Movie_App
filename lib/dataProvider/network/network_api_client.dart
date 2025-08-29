@@ -1,26 +1,29 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
-import '../model/cast_model.dart';
-import '../model/cast_response_model.dart';
-import '../model/movie_detail_model.dart';
 import '../model/movies_response_model.dart';
+import '../model/movie_detail_model.dart';
+import '../model/cast_response_model.dart';
+import '../model/popular_movies_response_model.dart';
 import '../model/related_movie_response_model.dart';
 
 part 'network_api_client.g.dart';
 
-@RestApi()
+@RestApi(baseUrl: "https://api.themoviedb.org/3/")
 abstract class NetworkApiClient {
   factory NetworkApiClient(Dio dio, {String baseUrl}) = _NetworkApiClient;
 
-  @GET("v1/movies/get-all")
-  Future<MoviesResponseModel> getMovies();
+  @GET("trending/movie/day")
+  Future<MoviesResponseModel> getMovies(@Query("page") int page);
 
-  @GET("v1/movies/get-detail/{id}")
+  @GET("movie/popular")
+  Future<PopularMoviesResponseModel> getPopularMovies(@Query("page") int page);
+
+  @GET("movie/{id}")
   Future<MovieDetailModel> getMovieDetail(@Path("id") int movieId);
 
-  @GET("v1/movies/get-cast/{id}")
+  @GET("movie/{id}/credits")
   Future<CastResponse> getMovieCast(@Path("id") int movieId);
 
-  @GET("v1/movies/get-related")
-  Future<RelatedMovieResponseModel> getRelatedMovies();
+  @GET("movie/{id}/similar")
+  Future<RelatedMovieResponseModel> getRelatedMovies(@Path("id") int movieId);
 }

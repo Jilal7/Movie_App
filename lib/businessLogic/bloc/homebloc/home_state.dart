@@ -16,18 +16,25 @@ class HomeLoading extends HomeState {
 }
 
 class HomeLoaded extends HomeState {
+  final List<MovieModel> todayTrending;
   final List<MovieModel> popularMovies;
   final List<MovieModel> lastMonthMovies;
   final List<MovieModel> last6MonthMovies;
 
   const HomeLoaded({
+    required this.todayTrending,
     required this.popularMovies,
     required this.lastMonthMovies,
     required this.last6MonthMovies,
   });
 
   @override
-  List<Object?> get props => [popularMovies, lastMonthMovies, last6MonthMovies];
+  List<Object?> get props => [
+    todayTrending,
+    popularMovies,
+    lastMonthMovies,
+    last6MonthMovies,
+  ];
 }
 
 class ErrorMessage extends HomeState {

@@ -32,10 +32,12 @@ class ConstantResources {
   static const String MOVIE_RELATED_MOVIE_ERROR = "Failed Load Related Movie";
   static const String MOVIE_FAVOURITE_ERROR = "Failed Load Movie Favourite";
   static const String MOVIE_ADD_FAVOURITE_ERROR = "Failed Add Movie Favourite";
-
+  static const TRENDING_TODAY_LIST = "trending_today";
   static const PAPULAR_LIST = "popular";
   static const LAST_MONTH_LIST = "last_month";
   static const LAST_SIX_MONTH_LIST = "last_6_month";
   static const BASE_URL = "https://dummyapi.com/";
   static const REMOVE_FAVOURITE = "remove";
+  static const String TMDB_API_KEY = "0364a2e3ac8ca91b793af42178bff9dd";
+  static const String IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 }

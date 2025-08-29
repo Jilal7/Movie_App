@@ -124,13 +124,12 @@ class _SearchScreen extends State<SearchScreen> {
                                     maxHeight: DimensionsResources.D_24.h,
                                   ),
                                   onChanged: (value) async {
-                                    final response =
-                                        await context
-                                            .read<HomeBloc>()
-                                            .dataManager
-                                            .getMovies();
+                                    final response = await context
+                                        .read<HomeBloc>()
+                                        .dataManager
+                                        .getMovies(DimensionsResources.INT_1);
                                     context.read<SearchBloc>().add(
-                                      SearchMovies(value, response.popular),
+                                      SearchMovies(value, response.results),
                                     );
                                   },
                                 ),
