@@ -19,8 +19,8 @@ class DetailBloc extends Bloc<DetailEvent, DetailState> {
     ShowLoader event,
     Emitter<DetailState> emit,
   ) async {
-    emit(DetailLoading()); // bas ek loader state
-    await Future.delayed(const Duration(seconds: 3));
+    emit(DetailLoading());
+    await Future.delayed(Duration(seconds: DimensionsResources.INT_2));
     add(FetchMovieDetail(event.movieId));
   }
 

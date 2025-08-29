@@ -34,7 +34,9 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<DetailBloc>().add(ShowLoader(DimensionsResources.INT_634649));
+    final bloc = context.read<DetailBloc>();
+    bloc.add(ShowLoader(DimensionsResources.INT_634649));
+    bloc.add(FetchRelatedMovies());
     context.read<FavoriteBloc>().add(LoadFavorites());
   }
 
@@ -52,11 +54,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 color: ColorsResource.SECONDARY_COLOR,
               ),
             );
-          }
-          if (state is DetailLoaded && state.relatedMovies.isEmpty) {
-            context.read<DetailBloc>().add(FetchRelatedMovies());
-          }
-          if (state is DetailLoaded) {
+          } else if (state is DetailLoaded) {
             final movies = state.movie;
             final castList = state.cast;
             return SingleChildScrollView(
@@ -172,6 +170,11 @@ class _DetailScreenState extends State<DetailScreen> {
                         ),
                       ),
                     ],
+                  ),
+                  Divider(
+                    color: ColorsResource.DETAIL_DIVIDER_COLOR,
+                    thickness: DimensionsResources.D_1,
+                    height: DimensionsResources.D_0,
                   ),
 
                   Padding(
@@ -346,15 +349,15 @@ class _DetailScreenState extends State<DetailScreen> {
                           text: StringResources.STR_WATCH_NOW,
                           isIcon: ImageResource.ICON_PLAY,
                         ),
-                        SizedBox(height: DimensionsResources.D_20.h),
-                        MovieSectionGrid<RelatedMovieModel>(
-                          title: StringResources.STR_RELATED_MOVIE,
-                          movies: state.relatedMovies,
-                          fontWeight: FontWeight.w600,
-                          fontSize: DimensionsResources.FONT_SIZE_SMALL,
-                        ),
                       ],
                     ),
+                  ),
+                  SizedBox(height: DimensionsResources.D_20.h),
+                  MovieSectionGrid<RelatedMovieModel>(
+                    title: StringResources.STR_RELATED_MOVIE,
+                    movies: state.relatedMovies,
+                    fontWeight: FontWeight.w600,
+                    fontSize: DimensionsResources.FONT_SIZE_SMALL,
                   ),
                 ],
               ),

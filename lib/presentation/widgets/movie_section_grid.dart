@@ -23,39 +23,43 @@ class MovieSectionGrid<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: TextStyle(
-            color: ColorsResource.WHITE_COLOR,
-            fontSize: fontSize ?? DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
-            fontWeight: fontWeight ?? FontWeight.w500,
-          ),
-        ),
-        SizedBox(height: DimensionsResources.D_10.h),
-        isLoading
-            ? Center(child: CircularProgressIndicator())
-            : GridView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemCount: movies.length,
-              padding: EdgeInsets.zero,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: DimensionsResources.INT_3,
-                mainAxisExtent: DimensionsResources.D_130,
-                crossAxisSpacing: DimensionsResources.D_21.sp,
-              ),
-              itemBuilder: (context, index) {
-                return MovieCard<T>(
-                  movie: movies[index],
-                  width: DimensionsResources.D_100,
-                  height: DimensionsResources.D_100,
-                );
-              },
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: DimensionsResources.D_16.sp),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              color: ColorsResource.WHITE_COLOR,
+              fontSize:
+                  fontSize ?? DimensionsResources.FONT_SIZE_2X_EXTRA_MEDIUM,
+              fontWeight: fontWeight ?? FontWeight.w500,
             ),
-      ],
+          ),
+          SizedBox(height: DimensionsResources.D_10.h),
+          isLoading
+              ? Center(child: CircularProgressIndicator())
+              : GridView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: movies.length,
+                padding: EdgeInsets.zero,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: DimensionsResources.INT_3,
+                  mainAxisExtent: DimensionsResources.D_150,
+                  crossAxisSpacing: DimensionsResources.D_21.sp,
+                ),
+                itemBuilder: (context, index) {
+                  return MovieCard<T>(
+                    movie: movies[index],
+                    width: DimensionsResources.D_100,
+                    height: DimensionsResources.D_100,
+                  );
+                },
+              ),
+        ],
+      ),
     );
   }
 }

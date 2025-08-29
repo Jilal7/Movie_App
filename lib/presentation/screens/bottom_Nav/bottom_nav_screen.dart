@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task11/businessLogic/bloc/searchbloc/search_bloc.dart';
 
 import '../../../businessLogic/bloc/bottom_nav_bloc/bottom_nav_cubit.dart';
 import '../../../businessLogic/bloc/favouritebloc/favorite_bloc.dart';
+import '../../../businessLogic/bloc/genresbloc/genres_bloc.dart';
 import '../../../helper/constant/colors_resource.dart';
 import '../../../repository/favourite_repository.dart';
 import '../../widgets/bottom_navigation_bar.dart';
@@ -21,8 +23,8 @@ class BottomNavScreen extends StatelessWidget {
       create: (_) => FavoriteBloc(repository: FavoriteRepository()),
       child: const FavouriteScreen(),
     ),
-    const SearchScreen(),
-    const GenresScreen(),
+    BlocProvider(create: (_) => SearchBloc(), child: const SearchScreen()),
+    BlocProvider(create: (_) => GenreBloc(), child: const GenresScreen()),
   ];
 
   @override

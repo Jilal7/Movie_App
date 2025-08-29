@@ -15,7 +15,6 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await SvgUtils.preCacheSVGs();
   await HiveUtils.initHive();
-  SystemTheme.apply(SystemTheme.light);
   runApp(const MyApp());
 }
 
@@ -32,7 +31,8 @@ class MyApp extends StatelessWidget {
         return MaterialApp.router(
           routerConfig: AppRouter.router,
           debugShowCheckedModeBanner: false,
-          theme: ThemeData(fontFamily: StringResources.STR_FONTS),
+          theme: AppThemes.lightTheme,
+          darkTheme: AppThemes.darkTheme,
         );
       },
     );
