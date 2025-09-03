@@ -32,4 +32,14 @@ extension StringExtension on String {
     }
     return null;
   }
+
+  String toYearOnly() {
+    if (trim().isEmpty) return "N/A";
+    try {
+      final date = DateTime.parse(this);
+      return date.year.toString();
+    } catch (e) {
+      return "N/A";
+    }
+  }
 }

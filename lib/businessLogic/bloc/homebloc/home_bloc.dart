@@ -26,13 +26,44 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       final papularResponse = await dataManager.getPopularMovies(
         DimensionsResources.INT_1,
       );
+      DateTime now = DateTime.now();
+
+      DateTime firstDayLastMonth = DateTime(
+        now.year,
+        now.month - DimensionsResources.INT_1,
+        DimensionsResources.INT_1,
+      );
+      DateTime lastDayLastMonth = DateTime(
+        now.year,
+        now.month,
+        DimensionsResources.INT_1,
+      );
+
+      DateTime sixMonthsAgo = DateTime(
+        now.year,
+        now.month - DimensionsResources.INT_6,
+        now.day,
+      );
+
+      String formatDate(DateTime date) =>
+          "${date.year}-${date.month.toString().padLeft(DimensionsResources.INT_2, '0')}-${date.day.toString().padLeft(DimensionsResources.INT_2, '0')}";
+
+      final lastMonthResponse = await dataManager.getLastMonthMovies(
+        formatDate(firstDayLastMonth),
+        formatDate(lastDayLastMonth),
+      );
+
+      final lastSixMonthResponse = await dataManager.getLastSixMonthMovies(
+        formatDate(sixMonthsAgo),
+        formatDate(now),
+      );
 
       emit(
         HomeLoaded(
           todayTrending: response.results,
           popularMovies: papularResponse.results,
-          lastMonthMovies: papularResponse.results,
-          last6MonthMovies: papularResponse.results,
+          lastMonthMovies: lastMonthResponse.results,
+          last6MonthMovies: lastSixMonthResponse.results,
         ),
       );
     } catch (e) {

@@ -11,7 +11,7 @@ class FavoriteInitial extends FavoriteState {}
 class FavoriteLoading extends FavoriteState {}
 
 class FavoriteLoaded extends FavoriteState {
-  final List<MovieDetailModel> favorites;
+  final List<MovieDetails> favorites;
 
   FavoriteLoaded(this.favorites);
 

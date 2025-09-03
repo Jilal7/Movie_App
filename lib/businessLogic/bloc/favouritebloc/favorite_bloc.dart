@@ -21,7 +21,7 @@ class FavoriteBloc extends Bloc<FavoriteEvent, FavoriteState> {
     emit(FavoriteLoading());
     try {
       final connectivity = await Connectivity().checkConnectivity();
-      List<MovieDetailModel> favorites;
+      List<MovieDetails> favorites;
 
       if (connectivity.any((c) => c != ConnectivityResult.none)) {
         favorites = await repository.getFirebaseFavorites();
@@ -43,7 +43,7 @@ class FavoriteBloc extends Bloc<FavoriteEvent, FavoriteState> {
       final currentState = state;
 
       if (currentState is FavoriteLoaded) {
-        final favorites = List<MovieDetailModel>.from(currentState.favorites);
+        final favorites = List<MovieDetails>.from(currentState.favorites);
 
         final isFav = favorites.any((m) => m.id == event.movie.id);
         if (isFav) {

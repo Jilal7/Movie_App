@@ -18,12 +18,34 @@ abstract class NetworkApiClient {
   @GET("movie/popular")
   Future<PopularMoviesResponseModel> getPopularMovies(@Query("page") int page);
 
+  @GET("discover/movie")
+  Future<PopularMoviesResponseModel> getLastMonthMovies(
+    @Query("primary_release_date.gte") String startDate,
+    @Query("primary_release_date.lte") String endDate,
+    @Query("sort_by") String sortBy,
+  );
+
+  @GET("discover/movie")
+  Future<PopularMoviesResponseModel> getLastSixMonthMovies(
+    @Query("primary_release_date.gte") String startDate,
+    @Query("primary_release_date.lte") String endDate,
+    @Query("sort_by") String sortBy,
+  );
+
   @GET("movie/{id}")
-  Future<MovieDetailModel> getMovieDetail(@Path("id") int movieId);
+  Future<MovieDetails> getMovieDetail(@Path("id") int movieId);
 
   @GET("movie/{id}/credits")
   Future<CastResponse> getMovieCast(@Path("id") int movieId);
 
-  @GET("movie/{id}/similar")
+  @GET("movie/{id}/recommendations")
   Future<RelatedMovieResponseModel> getRelatedMovies(@Path("id") int movieId);
+
+  @GET("search/movie")
+  Future<PopularMoviesResponseModel> searchMovies(
+    @Query("query") String query,
+    @Query("include_adult") bool includeAdult,
+    @Query("language") String language,
+    @Query("page") int page,
+  );
 }

@@ -9,7 +9,7 @@ abstract class FavoriteEvent extends Equatable {
 class LoadFavorites extends FavoriteEvent {}
 
 class ToggleFavorite extends FavoriteEvent {
-  final MovieDetailModel movie;
+  final MovieDetails movie;
 
   ToggleFavorite(this.movie);
 

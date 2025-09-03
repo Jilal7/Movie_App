@@ -9,9 +9,21 @@ abstract class DataManagerImp {
 
   Future<PopularMoviesResponseModel> getPopularMovies(int page);
 
-  Future<MovieDetailModel> getMovieDetail(int movieId);
+  Future<PopularMoviesResponseModel> getLastMonthMovies(
+    String startDate,
+    String endDate,
+  );
+
+  Future<PopularMoviesResponseModel> getLastSixMonthMovies(
+    String startDate,
+    String endDate,
+  );
+
+  Future<MovieDetails> getMovieDetail(int movieId);
 
   Future<CastResponse> getMovieCast(int movieId);
 
   Future<RelatedMovieResponseModel> getRelatedMovies(int movieId);
+
+  Future<PopularMoviesResponseModel> searchMovies(String query, int page);
 }

@@ -13,6 +13,7 @@ import 'package:task11/helper/constant/colors_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/helper/constant/strings_resource.dart';
 import 'package:task11/helper/extention/int_extention.dart';
+import 'package:task11/helper/extention/string_extention.dart';
 import 'package:task11/helper/util/app_utils.dart';
 import 'package:task11/presentation/router/route_constants.dart';
 import 'package:task11/presentation/widgets/custom_button.dart';
@@ -20,11 +21,14 @@ import '../../../businessLogic/bloc/detailbloc/detailbloc_state.dart';
 import '../../../businessLogic/bloc/favouritebloc/favorite_bloc.dart';
 import '../../../businessLogic/bloc/favouritebloc/favorite_event.dart';
 import '../../../businessLogic/bloc/favouritebloc/favorite_state.dart';
+import '../../../helper/constant/constants_resource.dart';
 import '../../../helper/constant/images_resource.dart';
 import '../../widgets/movie_section_grid.dart';
 
 class DetailScreen extends StatefulWidget {
-  const DetailScreen({super.key});
+  final int? movieId;
+
+  const DetailScreen({super.key, this.movieId});
 
   @override
   State<DetailScreen> createState() => _DetailScreenState();
@@ -34,10 +38,10 @@ class _DetailScreenState extends State<DetailScreen> {
   @override
   void initState() {
     super.initState();
-    final bloc = context.read<DetailBloc>();
-    bloc.add(ShowLoader(DimensionsResources.INT_634649));
-    bloc.add(FetchRelatedMovies());
-    context.read<FavoriteBloc>().add(LoadFavorites());
+    if (widget.movieId != null) {
+      context.read<DetailBloc>().add(ShowLoader(widget.movieId!));
+      context.read<FavoriteBloc>().add(LoadFavorites());
+    }
   }
 
   @override
@@ -57,6 +61,7 @@ class _DetailScreenState extends State<DetailScreen> {
           } else if (state is DetailLoaded) {
             final movies = state.movie;
             final castList = state.cast;
+            final genres = state.movie.genres;
             return SingleChildScrollView(
               scrollDirection: Axis.vertical,
               child: Column(
@@ -66,7 +71,10 @@ class _DetailScreenState extends State<DetailScreen> {
                       SizedBox(
                         width: DimensionsResources.D_375.w,
                         height: DimensionsResources.D_472.h,
-                        child: Image.asset(movies.posterUrl, fit: BoxFit.cover),
+                        child: Image.network(
+                          "${ConstantResources.IMAGE_URL}${movies.posterPath}",
+                          fit: BoxFit.cover,
+                        ),
                       ),
                       Positioned(
                         left: DimensionsResources.D_16.sp,
@@ -199,7 +207,7 @@ class _DetailScreenState extends State<DetailScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              '${movies.releaseDate}\t|\t${movies.genres[DimensionsResources.INT_0]}\t|\t${movies.runtime.toRuntimeString()}',
+                              '${movies.releaseDate.toYearOnly()}\t|\t${genres[DimensionsResources.INT_0].name}\t|\t${movies.runtime.toRuntimeString()}',
                               style: TextStyle(
                                 color: ColorsResource.DARK_GREY,
                                 fontWeight: FontWeight.w400,
@@ -222,7 +230,12 @@ class _DetailScreenState extends State<DetailScreen> {
                               width: DimensionsResources.D_100,
                               height: DimensionsResources.D_16.h,
                               child: RatingBar.builder(
-                                initialRating: DimensionsResources.D_4,
+                                initialRating: (movies.voteAverage /
+                                        DimensionsResources.D_2)
+                                    .clamp(
+                                      DimensionsResources.D_0,
+                                      DimensionsResources.D_5,
+                                    ),
                                 minRating: DimensionsResources.D_1,
                                 direction: Axis.horizontal,
                                 allowHalfRating: true,
@@ -260,7 +273,7 @@ class _DetailScreenState extends State<DetailScreen> {
                         ),
                         SizedBox(height: DimensionsResources.D_8.h),
                         ReadMoreText(
-                          movies.synopsis,
+                          movies.overview,
                           trimCollapsedText: StringResources.STR_READ_MORE,
                           trimExpandedText: StringResources.STR_READ_LESS,
                           style: TextStyle(
@@ -301,7 +314,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    actor.role,
+                                    actor.knownForDepartment,
                                     style: TextStyle(
                                       color: ColorsResource.WHITE_COLOR,
                                       fontWeight: FontWeight.w400,
@@ -314,12 +327,22 @@ class _DetailScreenState extends State<DetailScreen> {
                                   SizedBox(height: DimensionsResources.D_6.h),
 
                                   ClipRRect(
-                                    child: Image.asset(
-                                      actor.profileUrl,
-                                      width: DimensionsResources.D_72.w,
-                                      height: DimensionsResources.D_72.h,
-                                      fit: BoxFit.cover,
-                                    ),
+                                    child:
+                                        actor.profilePath == null
+                                            ? Image.asset(
+                                              ImageResource.IMAGE_NOT_AVAILABLE,
+                                              width: DimensionsResources.D_72.w,
+                                              height:
+                                                  DimensionsResources.D_72.h,
+                                              fit: BoxFit.cover,
+                                            )
+                                            : Image.network(
+                                              "${ConstantResources.IMAGE_URL}${actor.profilePath}",
+                                              width: DimensionsResources.D_72.w,
+                                              height:
+                                                  DimensionsResources.D_72.h,
+                                              fit: BoxFit.cover,
+                                            ),
                                   ),
                                   SizedBox(height: DimensionsResources.D_6.h),
                                   SizedBox(

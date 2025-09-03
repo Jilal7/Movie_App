@@ -17,7 +17,14 @@ class FetchMovieDetail extends DetailEvent {
   List<Object?> get props => [movieId];
 }
 
-class FetchRelatedMovies extends DetailEvent {}
+class FetchRelatedMovies extends DetailEvent {
+  final int movieId;
+
+  const FetchRelatedMovies(this.movieId);
+
+  @override
+  List<Object?> get props => [movieId];
+}
 
 class ShowLoader extends DetailEvent {
   final int movieId;

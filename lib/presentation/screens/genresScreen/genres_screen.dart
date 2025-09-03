@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:task11/businessLogic/bloc/genresbloc/genres_bloc.dart';
 import 'package:task11/businessLogic/bloc/genresbloc/genres_event.dart';
 import 'package:task11/businessLogic/bloc/genresbloc/genres_state.dart';
+import 'package:task11/helper/constant/constants_resource.dart';
 import 'package:task11/helper/constant/dimensions_resource.dart';
 import 'package:task11/presentation/widgets/custom_button.dart';
 import 'package:task11/presentation/widgets/custom_checkbox.dart';
@@ -236,13 +237,13 @@ class GenresScreen extends StatelessWidget {
                                             return ListTile(
                                               onTap: () {
                                                 context.push(
-                                                  DETAIL_SCREEN_ROUTE,
+                                                  "$DETAIL_SCREEN_ROUTE?id=${movie.id}",
                                                 );
                                               },
                                               contentPadding: EdgeInsets.zero,
                                               leading: ClipRRect(
                                                 child: Image.network(
-                                                  movie.posterPath!,
+                                                  '${ConstantResources.IMAGE_URL}${movie.posterPath!}',
                                                   width:
                                                       DimensionsResources
                                                           .D_60

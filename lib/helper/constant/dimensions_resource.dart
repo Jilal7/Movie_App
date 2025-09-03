@@ -76,6 +76,7 @@ class DimensionsResources {
   static const double D_400 = 400.0;
   static const double D_420 = 420.0;
   static const double D_421 = 421.0;
+  static const double D_462 = 462.0;
   static const double D_472 = 472.0;
   static const double D_580 = 580.0;
   static const double D_645 = 645.0;

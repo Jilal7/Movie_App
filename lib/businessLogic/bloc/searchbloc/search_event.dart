@@ -1,15 +1,16 @@
 import 'package:equatable/equatable.dart';
 
-abstract class SearchEvent extends Equatable {}
+abstract class SearchEvent extends Equatable {
+  const SearchEvent();
+}
 
 class SearchMovies extends SearchEvent {
   final String query;
-  final List<dynamic> movies;
 
-  SearchMovies(this.query, this.movies);
+  const SearchMovies(this.query);
 
   @override
-  List<Object?> get props => [query, movies];
+  List<Object?> get props => [query];
 }
 
 class ClearSearch extends SearchEvent {

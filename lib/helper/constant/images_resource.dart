@@ -8,6 +8,7 @@ class ImageResource {
   static const String IMAGE_CHANGE = '${DIR_IMAGE}changepassword.png';
   static const String IMAGE_USER_PROFILE = '${DIR_IMAGE}user_profile.png';
   static const String IMAGE_SPIDER = '${DIR_IMAGE}spider.png';
+  static const String IMAGE_NOT_AVAILABLE = '${DIR_IMAGE}no_profile.png';
 
   static const String DIR_ICON = 'assets/icons/';
   static const String ICON_EMAIL = '${DIR_ICON}icon_email.svg';

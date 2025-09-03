@@ -119,14 +119,16 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
                           final movie = favorites[index];
                           return ListTile(
                             onTap: () {
-                              context.push(DETAIL_SCREEN_ROUTE);
+                              context.push(
+                                "$DETAIL_SCREEN_ROUTE?id=${movie.id}",
+                              );
                             },
                             leading: ClipRRect(
                               child: Stack(
                                 alignment: Alignment.center,
                                 children: [
-                                  Image.asset(
-                                    movie.posterUrl,
+                                  Image.network(
+                                    '${ConstantResources.IMAGE_URL}${movie.posterPath!}',
                                     width: DimensionsResources.D_60.w,
                                     height: DimensionsResources.D_70.h,
                                     fit: BoxFit.cover,

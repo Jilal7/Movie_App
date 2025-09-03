@@ -40,6 +40,7 @@ class AppRouter {
         builder: (context, state) {
           return BlocProvider(
             create: (_) => AuthBloc(authRepository: AuthRepository()),
+
             child: const SplashScreen(),
           );
         },
@@ -85,7 +86,20 @@ class AppRouter {
                       ),
                     )..add(LoadAllMoviesEvent()),
               ),
+
               BlocProvider(create: (_) => BottomNavCubit()),
+
+              BlocProvider(
+                create:
+                    (_) => DetailBloc(
+                      dataManager: DataManager(
+                        networkApiClient: NetworkApiClient(
+                          dio,
+                          // baseUrl: ConstantResources.BASE_URL,
+                        ),
+                      ),
+                    ),
+              ),
             ],
             child: BottomNavScreen(),
           );
@@ -127,16 +141,16 @@ class AppRouter {
         builder: (context, state) {
           final dio = Dio();
           dio.interceptors.add(NetworkInterceptor());
+
+          final movieId = state.uri.queryParameters['id']; // 'id' parameter
+
           return MultiBlocProvider(
             providers: [
               BlocProvider(
                 create:
                     (_) => DetailBloc(
                       dataManager: DataManager(
-                        networkApiClient: NetworkApiClient(
-                          dio,
-                          // baseUrl: ConstantResources.BASE_URL,
-                        ),
+                        networkApiClient: NetworkApiClient(dio),
                       ),
                     ),
               ),
@@ -144,7 +158,9 @@ class AppRouter {
                 create: (_) => FavoriteBloc(repository: FavoriteRepository()),
               ),
             ],
-            child: const DetailScreen(),
+            child: DetailScreen(
+              movieId: movieId != null ? int.parse(movieId) : null,
+            ),
           );
         },
       ),
@@ -166,14 +182,18 @@ class AppRouter {
                 create:
                     (_) => HomeBloc(
                       dataManager: DataManager(
-                        networkApiClient: NetworkApiClient(
-                          dio,
-                          // baseUrl: ConstantResources.BASE_URL,
-                        ),
+                        networkApiClient: NetworkApiClient(dio),
                       ),
                     )..add(LoadAllMoviesEvent()),
               ),
-              BlocProvider(create: (_) => SearchBloc()),
+              BlocProvider(
+                create:
+                    (_) => SearchBloc(
+                      dataManager: DataManager(
+                        networkApiClient: NetworkApiClient(dio),
+                      ),
+                    ),
+              ),
             ],
             child: const SearchScreen(),
           );

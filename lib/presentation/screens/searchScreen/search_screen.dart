@@ -13,6 +13,7 @@ import 'package:task11/presentation/router/route_constants.dart';
 
 import '../../../businessLogic/bloc/homebloc/home_bloc.dart';
 import '../../../businessLogic/bloc/searchbloc/search_event.dart';
+import '../../../helper/constant/constants_resource.dart';
 import '../../../helper/constant/images_resource.dart';
 import '../../widgets/custom_textfield.dart';
 
@@ -79,60 +80,52 @@ class _SearchScreen extends State<SearchScreen> {
                         Expanded(
                           child: BlocBuilder<SearchBloc, SearchState>(
                             builder: (context, state) {
-                              return Expanded(
-                                child: CustomTextField(
-                                  controller: _controller,
-                                  hintText: StringResources.STR_HINT_SEARCH,
-                                  style: TextStyle(
-                                    fontSize:
-                                        DimensionsResources.FONT_SIZE_SMALL.sp,
-                                    color: ColorsResource.WHITE_COLOR,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                  showBorder: false,
-                                  suffixIcon:
-                                      _controller.text.isNotEmpty
-                                          ? GestureDetector(
-                                            onTap: () {
-                                              _controller.clear();
-                                              context.read<SearchBloc>().add(
-                                                ClearSearch(),
-                                              );
-                                            },
-                                            child: SizedBox(
-                                              width: DimensionsResources.D_24.w,
+                              return CustomTextField(
+                                controller: _controller,
+                                hintText: StringResources.STR_HINT_SEARCH,
+                                style: TextStyle(
+                                  fontSize:
+                                      DimensionsResources.FONT_SIZE_SMALL.sp,
+                                  color: ColorsResource.WHITE_COLOR,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                showBorder: false,
+                                suffixIcon:
+                                    _controller.text.isNotEmpty
+                                        ? GestureDetector(
+                                          onTap: () {
+                                            _controller.clear();
+                                            context.read<SearchBloc>().add(
+                                              ClearSearch(),
+                                            );
+                                          },
+                                          child: SizedBox(
+                                            width: DimensionsResources.D_24.w,
+                                            height: DimensionsResources.D_24.h,
+                                            child: SvgPicture.asset(
+                                              ImageResource.ICON_CROSS,
+                                              width: DimensionsResources.D_14.w,
                                               height:
-                                                  DimensionsResources.D_24.h,
-                                              child: SvgPicture.asset(
-                                                ImageResource.ICON_CROSS,
-                                                width:
-                                                    DimensionsResources.D_14.w,
-                                                height:
-                                                    DimensionsResources.D_14.h,
-                                                colorFilter: ColorFilter.mode(
-                                                  ColorsResource.WHITE_COLOR,
-                                                  BlendMode.srcIn,
-                                                ),
+                                                  DimensionsResources.D_14.h,
+                                              colorFilter: ColorFilter.mode(
+                                                ColorsResource.WHITE_COLOR,
+                                                BlendMode.srcIn,
                                               ),
                                             ),
-                                          )
-                                          : null,
-                                  suffixIconConstraints: BoxConstraints(
-                                    minWidth: DimensionsResources.D_24.w,
-                                    minHeight: DimensionsResources.D_24.h,
-                                    maxWidth: DimensionsResources.D_24.w,
-                                    maxHeight: DimensionsResources.D_24.h,
-                                  ),
-                                  onChanged: (value) async {
-                                    final response = await context
-                                        .read<HomeBloc>()
-                                        .dataManager
-                                        .getMovies(DimensionsResources.INT_1);
-                                    context.read<SearchBloc>().add(
-                                      SearchMovies(value, response.results),
-                                    );
-                                  },
+                                          ),
+                                        )
+                                        : null,
+                                suffixIconConstraints: BoxConstraints(
+                                  minWidth: DimensionsResources.D_24.w,
+                                  minHeight: DimensionsResources.D_24.h,
+                                  maxWidth: DimensionsResources.D_24.w,
+                                  maxHeight: DimensionsResources.D_24.h,
                                 ),
+                                onChanged: (value) async {
+                                  context.read<SearchBloc>().add(
+                                    SearchMovies(value),
+                                  );
+                                },
                               );
                             },
                           ),
@@ -154,20 +147,21 @@ class _SearchScreen extends State<SearchScreen> {
               ),
 
               SizedBox(height: DimensionsResources.D_10),
-              BlocBuilder<HomeBloc, HomeState>(
-                builder: (context, state) {
-                  if (state is HomeLoading) {
-                    return Center(child: CircularProgressIndicator());
-                  } else if (state is HomeLoaded) {
-                    return BlocBuilder<SearchBloc, SearchState>(
-                      builder: (context, searchState) {
-                        final movies =
-                            (searchState is SearchLoaded &&
-                                    _controller.text.isNotEmpty)
-                                ? searchState.filteredMovies
-                                : state.popularMovies;
-                        return Expanded(
-                          child: Column(
+              Expanded(
+                child: BlocBuilder<HomeBloc, HomeState>(
+                  builder: (context, state) {
+                    if (state is HomeLoading) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (state is HomeLoaded) {
+                      return BlocBuilder<SearchBloc, SearchState>(
+                        builder: (context, searchState) {
+                          final movies =
+                              (searchState is SearchLoaded &&
+                                      _controller.text.isNotEmpty)
+                                  ? searchState.movies
+                                  : state.popularMovies;
+
+                          return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
@@ -187,7 +181,6 @@ class _SearchScreen extends State<SearchScreen> {
                                         ? DimensionsResources.D_10.h
                                         : DimensionsResources.D_20.h,
                               ),
-
                               Expanded(
                                 child: ListView.separated(
                                   itemCount: movies.length,
@@ -196,14 +189,21 @@ class _SearchScreen extends State<SearchScreen> {
                                     return ListTile(
                                       contentPadding: EdgeInsets.zero,
                                       onTap:
-                                          () =>
-                                              context.push(DETAIL_SCREEN_ROUTE),
+                                          () => context.push(
+                                            "$DETAIL_SCREEN_ROUTE?id=${movie.id}",
+                                          ),
                                       leading: ClipRRect(
-                                        child: Image.asset(
-                                          movie.posterPath,
+                                        borderRadius: BorderRadius.circular(8),
+                                        child: Image.network(
+                                          '${ConstantResources.IMAGE_URL}${movie.posterPath ?? ''}',
                                           width: DimensionsResources.D_60.w,
                                           height: DimensionsResources.D_70.h,
                                           fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (_, __, ___) => Icon(
+                                                Icons.broken_image,
+                                                color: ColorsResource.DARK_GREY,
+                                              ),
                                         ),
                                       ),
                                       title: Text(
@@ -218,7 +218,7 @@ class _SearchScreen extends State<SearchScreen> {
                                         ),
                                       ),
                                       subtitle: Text(
-                                        movie.releaseDate,
+                                        movie.releaseDate!,
                                         style: TextStyle(
                                           color: ColorsResource.DARK_GREY,
                                           fontSize:
@@ -269,13 +269,13 @@ class _SearchScreen extends State<SearchScreen> {
                                 ),
                               ),
                             ],
-                          ),
-                        );
-                      },
-                    );
-                  }
-                  return const SizedBox.shrink();
-                },
+                          );
+                        },
+                      );
+                    }
+                    return const SizedBox.shrink();
+                  },
+                ),
               ),
             ],
           ),

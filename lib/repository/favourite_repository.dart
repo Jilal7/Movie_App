@@ -9,7 +9,7 @@ class FavoriteRepository {
   final _auth = FirebaseAuth.instance;
   final _hiveBox = HiveUtils.getFavoritesBox();
 
-  Future<void> toggleFavorite(MovieDetailModel movie) async {
+  Future<void> toggleFavorite(MovieDetails movie) async {
     final userId = _auth.currentUser?.uid;
     final isFav = _hiveBox.containsKey(movie.id);
 
@@ -36,7 +36,7 @@ class FavoriteRepository {
     }
   }
 
-  Future<List<MovieDetailModel>> getFirebaseFavorites() async {
+  Future<List<MovieDetails>> getFirebaseFavorites() async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return [];
     final snapshot =
@@ -46,11 +46,11 @@ class FavoriteRepository {
             .collection(ConstantKeys.favoritesCollection)
             .get();
     return snapshot.docs
-        .map((doc) => MovieDetailModel.fromJson(doc.data()))
+        .map((doc) => MovieDetails.fromJson(doc.data()))
         .toList();
   }
 
-  List<MovieDetailModel> getLocalFavorites() {
+  List<MovieDetails> getLocalFavorites() {
     return _hiveBox.values.toList();
   }
 }

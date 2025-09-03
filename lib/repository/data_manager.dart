@@ -22,7 +22,7 @@ class DataManager implements DataManagerImp {
   }
 
   @override
-  Future<MovieDetailModel> getMovieDetail(int movieId) async {
+  Future<MovieDetails> getMovieDetail(int movieId) async {
     try {
       return await _networkApiClient.getMovieDetail(movieId);
     } catch (e) {
@@ -49,9 +49,53 @@ class DataManager implements DataManagerImp {
   }
 
   @override
+  Future<PopularMoviesResponseModel> getLastMonthMovies(
+    String startDate,
+    String endDate,
+  ) async {
+    try {
+      return await _networkApiClient.getLastMonthMovies(
+        startDate,
+        endDate,
+        "popularity.desc",
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<PopularMoviesResponseModel> getLastSixMonthMovies(
+    String startDate,
+    String endDate,
+  ) async {
+    try {
+      return await _networkApiClient.getLastSixMonthMovies(
+        startDate,
+        endDate,
+        "popularity.desc",
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
   Future<RelatedMovieResponseModel> getRelatedMovies(int movieId) async {
     try {
       return await _networkApiClient.getRelatedMovies(movieId);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<PopularMoviesResponseModel> searchMovies(
+    String query,
+    int page,
+  ) async {
+    try {
+      return _networkApiClient.searchMovies(query, false, 'en-US', page);
     } catch (e) {
       rethrow;
     }

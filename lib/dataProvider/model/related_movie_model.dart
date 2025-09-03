@@ -10,10 +10,10 @@ class RelatedMovieModel {
   final int id;
   final String title;
 
-  @JsonKey(name: "original_title")
+  @JsonKey(name: "original_title", defaultValue: "")
   final String originalTitle;
 
-  final List<String> overview;
+  final String overview; // <-- fix here
 
   @JsonKey(name: "poster_path", defaultValue: "")
   final String posterPath;
@@ -26,7 +26,7 @@ class RelatedMovieModel {
   @JsonKey(name: "original_language", defaultValue: "")
   final String originalLanguage;
 
-  @JsonKey(name: "genre_ids")
+  @JsonKey(name: "genre_ids", defaultValue: [])
   final List<int> genreIds;
 
   final double popularity;
@@ -47,7 +47,7 @@ class RelatedMovieModel {
     required this.id,
     required this.title,
     required this.originalTitle,
-    required this.overview,
+    required this.overview, // fixed
     required this.posterPath,
     required this.mediaType,
     required this.adult,

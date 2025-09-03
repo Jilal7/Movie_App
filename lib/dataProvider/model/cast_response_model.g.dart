@@ -11,10 +11,14 @@ CastResponse _$CastResponseFromJson(Map<String, dynamic> json) => CastResponse(
       cast: (json['cast'] as List<dynamic>)
           .map((e) => CastModel.fromJson(e as Map<String, dynamic>))
           .toList(),
+      crew: (json['crew'] as List<dynamic>)
+          .map((e) => CrewModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$CastResponseToJson(CastResponse instance) =>
     <String, dynamic>{
       'id': instance.id,
       'cast': instance.cast,
+      'crew': instance.crew,
     };

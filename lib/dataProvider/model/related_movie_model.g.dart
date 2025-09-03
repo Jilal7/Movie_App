@@ -11,16 +11,16 @@ RelatedMovieModel _$RelatedMovieModelFromJson(Map<String, dynamic> json) =>
       backdropPath: json['backdrop_path'] as String? ?? '',
       id: (json['id'] as num).toInt(),
       title: json['title'] as String,
-      originalTitle: json['original_title'] as String,
-      overview:
-          (json['overview'] as List<dynamic>).map((e) => e as String).toList(),
+      originalTitle: json['original_title'] as String? ?? '',
+      overview: json['overview'] as String,
       posterPath: json['poster_path'] as String? ?? '',
       mediaType: json['media_type'] as String? ?? '',
       adult: json['adult'] as bool,
       originalLanguage: json['original_language'] as String? ?? '',
-      genreIds: (json['genre_ids'] as List<dynamic>)
-          .map((e) => (e as num).toInt())
-          .toList(),
+      genreIds: (json['genre_ids'] as List<dynamic>?)
+              ?.map((e) => (e as num).toInt())
+              .toList() ??
+          [],
       popularity: (json['popularity'] as num).toDouble(),
       releaseDate: json['release_date'] as String? ?? '',
       video: json['video'] as bool,

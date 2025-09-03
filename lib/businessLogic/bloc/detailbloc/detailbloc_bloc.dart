@@ -31,8 +31,14 @@ class DetailBloc extends Bloc<DetailEvent, DetailState> {
     try {
       final movie = await dataManager.getMovieDetail(event.movieId);
       final castResponse = await dataManager.getMovieCast(event.movieId);
-      emit(DetailLoaded(movie: movie, cast: castResponse.cast));
-      add(FetchRelatedMovies());
+      emit(
+        DetailLoaded(
+          movie: movie,
+          cast: castResponse.cast,
+          crew: castResponse.crew,
+        ),
+      );
+      add(FetchRelatedMovies(event.movieId));
     } catch (e) {
       emit(DetailError(ConstantResources.MOVIE_DETAILED_ERROR));
     }
@@ -46,11 +52,12 @@ class DetailBloc extends Bloc<DetailEvent, DetailState> {
       final currentState = state;
       if (currentState is DetailLoaded) {
         emit(RelatedMoviesLoading());
-        final response = await dataManager.getRelatedMovies(315635);
+        final response = await dataManager.getRelatedMovies(event.movieId);
         emit(
           DetailLoaded(
             movie: currentState.movie,
             cast: currentState.cast,
+            crew: currentState.crew,
             relatedMovies: response.results,
           ),
         );

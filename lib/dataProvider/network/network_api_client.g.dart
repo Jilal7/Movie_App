@@ -90,12 +90,94 @@ class _NetworkApiClient implements NetworkApiClient {
   }
 
   @override
-  Future<MovieDetailModel> getMovieDetail(int movieId) async {
+  Future<PopularMoviesResponseModel> getLastMonthMovies(
+    String startDate,
+    String endDate,
+    String sortBy,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'primary_release_date.gte': startDate,
+      r'primary_release_date.lte': endDate,
+      r'sort_by': sortBy,
+    };
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PopularMoviesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'discover/movie',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PopularMoviesResponseModel _value;
+    try {
+      _value = PopularMoviesResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<PopularMoviesResponseModel> getLastSixMonthMovies(
+    String startDate,
+    String endDate,
+    String sortBy,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'primary_release_date.gte': startDate,
+      r'primary_release_date.lte': endDate,
+      r'sort_by': sortBy,
+    };
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PopularMoviesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'discover/movie',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PopularMoviesResponseModel _value;
+    try {
+      _value = PopularMoviesResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<MovieDetails> getMovieDetail(int movieId) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<MovieDetailModel>(Options(
+    final _options = _setStreamType<MovieDetails>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -112,9 +194,9 @@ class _NetworkApiClient implements NetworkApiClient {
           baseUrl,
         )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late MovieDetailModel _value;
+    late MovieDetails _value;
     try {
-      _value = MovieDetailModel.fromJson(_result.data!);
+      _value = MovieDetails.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -168,7 +250,7 @@ class _NetworkApiClient implements NetworkApiClient {
     )
         .compose(
           _dio.options,
-          'movie/${movieId}/similar',
+          'movie/${movieId}/recommendations',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -181,6 +263,49 @@ class _NetworkApiClient implements NetworkApiClient {
     late RelatedMovieResponseModel _value;
     try {
       _value = RelatedMovieResponseModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<PopularMoviesResponseModel> searchMovies(
+    String query,
+    bool includeAdult,
+    String language,
+    int page,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'query': query,
+      r'include_adult': includeAdult,
+      r'language': language,
+      r'page': page,
+    };
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PopularMoviesResponseModel>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'search/movie',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PopularMoviesResponseModel _value;
+    try {
+      _value = PopularMoviesResponseModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
